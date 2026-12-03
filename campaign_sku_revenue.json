@@ -10,9 +10,16 @@
    "Super Repuestos Honduras S.A.",
    "Grupo IS, S.A. (Autonova)"
   ],
-  "window": "02~09월",
-  "window_cut": "2026-09",
+  "window": "02~10월",
+  "window_cut": "2026-10",
   "by_year_full": {
+   "2023": {
+    "확정": {
+     "usd": 115864.46,
+     "qty": 19686,
+     "n_sku": 18
+    }
+   },
    "2024": {
     "확정": {
      "usd": 130618.74,
@@ -29,48 +36,48 @@
    },
    "2026": {
     "확정": {
-     "usd": 157100.9,
-     "qty": 29391,
+     "usd": 177766.5,
+     "qty": 32180,
      "n_sku": 23
     }
    }
   },
   "by_year_window": {
    "2024": {
-    "usd": 81157.69,
-    "qty": 14442,
-    "n_sku": 17
+    "usd": 92494.11,
+    "qty": 16503,
+    "n_sku": 18
    },
    "2025": {
-    "usd": 105043.55,
-    "qty": 18340,
+    "usd": 110494.21,
+    "qty": 19166,
     "n_sku": 21
    },
    "2026": {
-    "usd": 139694.06,
-    "qty": 25952,
+    "usd": 160359.66,
+    "qty": 28741,
     "n_sku": 23
    }
   },
   "by_customer_window": {
-   "RP INTERNATIONAL GROUP INC": 27177.84,
-   "REFAX PERU": 21008.13,
+   "REFAX PERU": 28536.07,
+   "RP INTERNATIONAL GROUP INC": 27282.16,
    "SUPER REPUESTOS": 20848.17,
+   "MARK'S AUTO SPARE": 12579.3,
    "AUTOMOVIL SUPPLY": 12095.69,
-   "COJAPAN": 9823.21,
-   "MARK'S AUTO SPARE": 6940.87,
+   "COJAPAN": 10458.48,
+   "GC IMP": 6213.05,
+   "HIVIMAR S.A.": 5951.65,
    "CLUTCHES DE GUATEMALA": 5413.95,
-   "HIVIMAR S.A.": 5064.98,
-   "GC IMP": 5035.55,
+   "RENUSA": 4676.12,
+   "UNIVERSAL DE REPUESTOS": 4190.07,
    "DISTRIBUIDORA VEGA/VEGA MOTORS S": 4101.42,
-   "UNIVERSAL DE REPUESTOS": 3609.77,
+   "NORIEGA S.A.C.": 3641.37,
    "R24 AUTOMOTIVE": 3152.35,
-   "RENUSA": 3070.88,
    "IMPORTADORA GIMPORT LYDA.": 2901.46,
    "CORVEN S.A.C.I.F.": 2454.65,
+   "IMPORTADORAS ASOCIADAS": 2343.08,
    "Super Repuestos Honduras S.A. de C.V.": 1766.5,
-   "IMPORTADORAS ASOCIADAS": 1737.69,
-   "NORIEGA S.A.C.": 1736.83,
    "SANKAR'S AUTOWORKS": 1275.94,
    "ARIAS MOTOR": 375.56,
    "Malb Parts Importacao, Exportacao e": 102.62
@@ -91,9 +98,16 @@
   "unmatched_customers": [
    "KULAN OIL"
   ],
-  "window": "03~09월",
-  "window_cut": "2026-09",
+  "window": "03~10월",
+  "window_cut": "2026-10",
   "by_year_full": {
+   "2023": {
+    "확정": {
+     "usd": 1916771.85,
+     "qty": 404947,
+     "n_sku": 121
+    }
+   },
    "2024": {
     "확정": {
      "usd": 1809970.11,
@@ -110,41 +124,41 @@
    },
    "2026": {
     "확정": {
-     "usd": 1922250.65,
-     "qty": 441234,
+     "usd": 2077543.06,
+     "qty": 481439,
      "n_sku": 135
     }
    }
   },
   "by_year_window": {
    "2024": {
-    "usd": 854304.57,
-    "qty": 182633,
-    "n_sku": 119
+    "usd": 1281342.6,
+    "qty": 278959,
+    "n_sku": 120
    },
    "2025": {
-    "usd": 1397791.77,
-    "qty": 317098,
-    "n_sku": 119
+    "usd": 1567121.66,
+    "qty": 351675,
+    "n_sku": 121
    },
    "2026": {
-    "usd": 1420956.59,
-    "qty": 335557,
-    "n_sku": 134
+    "usd": 1576249.0,
+    "qty": 375762,
+    "n_sku": 135
    }
   },
   "by_customer_window": {
-   "COMPLEX-AUTO": 232637.1,
-   "PHAETON KZ LLP": 230888.56,
-   "ROSSKO KZ": 215187.87,
+   "PHAETON KZ LLP": 280322.5,
+   "COMPLEX-AUTO": 279440.97,
+   "ROSSKO KZ": 248582.64,
    "ALLIANCE-MOTORS LLC": 135280.98,
    "BAUTEN": 122040.7,
    "TISS AUTO PARTS LLP": 111586.41,
    "AUTOTRADE KZ": 110240.74,
+   "YASHLYK TUG LLC": 93353.26,
    "BTT": 86387.13,
-   "YASHLYK TUG LLC": 75352.63,
    "SHATE M KZ": 45242.45,
-   "ES “RAHAT YOL”": 20232.66,
+   "ES “RAHAT YOL”": 27891.86,
    "AVTOKOM LLC": 17449.16,
    "ARMTEK KZ": 12754.99,
    "AUTOMIR": 5675.21
@@ -165,9 +179,16 @@
   "unmatched_customers": [
    "KULAN OIL"
   ],
-  "window": "03~09월",
-  "window_cut": "2026-09",
+  "window": "03~10월",
+  "window_cut": "2026-10",
   "by_year_full": {
+   "2023": {
+    "확정": {
+     "usd": 65410.92,
+     "qty": 9404,
+     "n_sku": 61
+    }
+   },
    "2024": {
     "확정": {
      "usd": 79388.42,
@@ -184,37 +205,37 @@
    },
    "2026": {
     "확정": {
-     "usd": 117034.39,
-     "qty": 20242,
-     "n_sku": 172
+     "usd": 122584.34,
+     "qty": 21289,
+     "n_sku": 173
     }
    }
   },
   "by_year_window": {
    "2024": {
-    "usd": 36990.5,
-    "qty": 5489,
-    "n_sku": 64
+    "usd": 64920.14,
+    "qty": 9983,
+    "n_sku": 74
    },
    "2025": {
-    "usd": 48052.37,
-    "qty": 7959,
+    "usd": 51905.58,
+    "qty": 8579,
     "n_sku": 92
    },
    "2026": {
-    "usd": 100736.03,
-    "qty": 17321,
-    "n_sku": 170
+    "usd": 106285.98,
+    "qty": 18368,
+    "n_sku": 171
    }
   },
   "by_customer_window": {
-   "ROSSKO KZ": 30091.22,
+   "ROSSKO KZ": 33943.08,
    "AUTOTRADE KZ": 23088.5,
    "ALLIANCE-MOTORS LLC": 20472.18,
-   "PHAETON KZ LLP": 14667.4,
+   "PHAETON KZ LLP": 16030.95,
    "SHATE M KZ": 4959.15,
    "TISS AUTO PARTS LLP": 4418.3,
-   "ES “RAHAT YOL”": 1602.03,
+   "ES “RAHAT YOL”": 1936.57,
    "ARMTEK KZ": 1437.25
   },
   "basis": "매출(출하·청구) · 대상 SKU ∩ 대상 고객사 ∩ 대상 국가. 같은 캠페인의 오더(수주)와 더하지 않음."
@@ -226,9 +247,16 @@
   "n_cust_total": 3,
   "n_cust_matched": 3,
   "unmatched_customers": [],
-  "window": "01~09월",
+  "window": "01~10월",
   "window_cut": "2026-09",
   "by_year_full": {
+   "2023": {
+    "확정": {
+     "usd": 1844.29,
+     "qty": 78,
+     "n_sku": 8
+    }
+   },
    "2024": {
     "확정": {
      "usd": 2364.61,

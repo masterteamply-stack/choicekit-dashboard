@@ -2,8 +2,8 @@
  "_readme": "SteerStar 추가 오더미션 중 SKU 기반인 셋. 금액·달성률은 SteerStar 공식 관리 파일(효과 분석 const SS)이 원본, 품번은 원장을 ctr_code 로 이어서 센다. 재생성: python3 scripts/sync_steerstar_missions.py",
  "_basis": "각 고객사 단독 미션 — ChoiceKit 연관 오더에 더하지 않는다.",
  "lead_target": 200,
- "ledger_src": "ORD_Progress_20261104.csv",
- "ledger_snap": "20261103",
+ "ledger_src": "ORD_Progress_20261201.csv",
+ "ledger_snap": "20261201",
  "mission_list_src": "SteerStar_Order_Mission_for_Bauten__Retems.xlsx",
  "line_src": [
   "export_CIS_1-6.XLSX",
@@ -43,8 +43,8 @@
      },
      {
       "y": 2026,
-      "amt": 85292.99,
-      "n": 16
+      "amt": 98307.25,
+      "n": 18
      }
     ],
     "timeline": [
@@ -173,6 +173,18 @@
       "amt": 1303.5,
       "qty": 254,
       "docs": 1
+     },
+     {
+      "d": "2026-11-16",
+      "amt": 6289.22,
+      "qty": 376,
+      "docs": 1
+     },
+     {
+      "d": "2026-11-23",
+      "amt": 6725.04,
+      "qty": 826,
+      "docs": 1
      }
     ],
     "lines": [
@@ -185,12 +197,52 @@
       "d": "2026-10-20"
      },
      {
-      "sku": "CB0197",
+      "sku": "CB0150",
       "name": "BALL JOINT",
-      "qty": 12,
-      "open_qty": 12,
-      "amt": 57.48,
-      "d": "2026-10-01"
+      "qty": 10,
+      "open_qty": 10,
+      "amt": 77.0,
+      "d": "2026-11-23"
+     },
+     {
+      "sku": "CB0153",
+      "name": "BALL JOINT",
+      "qty": 10,
+      "open_qty": 10,
+      "amt": 69.2,
+      "d": "2026-11-23"
+     },
+     {
+      "sku": "CB0155",
+      "name": "BALL JOINT",
+      "qty": 16,
+      "open_qty": 16,
+      "amt": 124.48,
+      "d": "2026-11-16"
+     },
+     {
+      "sku": "CB0257",
+      "name": "BALL JOINT",
+      "qty": 16,
+      "open_qty": 16,
+      "amt": 64.32,
+      "d": "2026-11-23"
+     },
+     {
+      "sku": "CB0277",
+      "name": "BALL JOINT",
+      "qty": 10,
+      "open_qty": 10,
+      "amt": 60.8,
+      "d": "2026-11-23"
+     },
+     {
+      "sku": "CB0332",
+      "name": "BALL JOINT",
+      "qty": 10,
+      "open_qty": 10,
+      "amt": 42.7,
+      "d": "2026-11-16"
      },
      {
       "sku": "CB0334",
@@ -209,12 +261,20 @@
       "d": "2026-10-20"
      },
      {
-      "sku": "CB0393",
+      "sku": "CB0402L",
       "name": "BALL JOINT",
       "qty": 10,
       "open_qty": 10,
-      "amt": 54.0,
-      "d": "2026-09-21"
+      "amt": 75.6,
+      "d": "2026-11-23"
+     },
+     {
+      "sku": "CB0402R",
+      "name": "BALL JOINT",
+      "qty": 10,
+      "open_qty": 10,
+      "amt": 75.5,
+      "d": "2026-11-23"
      },
      {
       "sku": "CB0418",
@@ -223,6 +283,14 @@
       "open_qty": 16,
       "amt": 110.08,
       "d": "2026-07-20"
+     },
+     {
+      "sku": "CB0418",
+      "name": "BALL JOINT",
+      "qty": 16,
+      "open_qty": 16,
+      "amt": 110.08,
+      "d": "2026-11-16"
      },
      {
       "sku": "CB0426",
@@ -281,12 +349,12 @@
       "d": "2026-10-20"
      },
      {
-      "sku": "CB0452L",
+      "sku": "CB0446",
       "name": "BALL JOINT",
-      "qty": 10,
-      "open_qty": 10,
-      "amt": 78.1,
-      "d": "2026-10-01"
+      "qty": 20,
+      "open_qty": 20,
+      "amt": 133.0,
+      "d": "2026-11-23"
      },
      {
       "sku": "CB0569",
@@ -329,6 +397,22 @@
       "d": "2026-10-01"
      },
      {
+      "sku": "CE0259",
+      "name": "OUTER TIE ROD",
+      "qty": 10,
+      "open_qty": 10,
+      "amt": 48.0,
+      "d": "2026-11-23"
+     },
+     {
+      "sku": "CE0260",
+      "name": "OUTER TIE ROD",
+      "qty": 10,
+      "open_qty": 10,
+      "amt": 48.0,
+      "d": "2026-11-23"
+     },
+     {
       "sku": "CE0289",
       "name": "OUTER TIE ROD",
       "qty": 18,
@@ -351,6 +435,14 @@
       "open_qty": 10,
       "amt": 55.3,
       "d": "2026-10-15"
+     },
+     {
+      "sku": "CE0328R",
+      "name": "OUTER TIE ROD",
+      "qty": 10,
+      "open_qty": 10,
+      "amt": 55.3,
+      "d": "2026-11-16"
      },
      {
       "sku": "CE0330L",
@@ -407,6 +499,14 @@
       "open_qty": 40,
       "amt": 228.0,
       "d": "2026-10-15"
+     },
+     {
+      "sku": "CE0483",
+      "name": "OUTER TIE ROD",
+      "qty": 10,
+      "open_qty": 10,
+      "amt": 52.5,
+      "d": "2026-11-23"
      },
      {
       "sku": "CE0674",
@@ -473,6 +573,14 @@
       "d": "2026-10-20"
      },
      {
+      "sku": "CE0917",
+      "name": "OUTER TIE ROD",
+      "qty": 10,
+      "open_qty": 10,
+      "amt": 71.1,
+      "d": "2026-11-23"
+     },
+     {
       "sku": "CE0941L",
       "name": "OUTER TIE ROD",
       "qty": 10,
@@ -502,23 +610,23 @@
       "qty": 12,
       "open_qty": 12,
       "amt": 44.76,
-      "d": "2026-10-01"
-     },
-     {
-      "sku": "CL0086",
-      "name": "STABILIZER LINK",
-      "qty": 12,
-      "open_qty": 12,
-      "amt": 44.76,
       "d": "2026-10-15"
      },
      {
-      "sku": "CL0120",
+      "sku": "CL0106L",
       "name": "STABILIZER LINK",
-      "qty": 24,
-      "open_qty": 24,
-      "amt": 105.6,
-      "d": "2026-07-20"
+      "qty": 40,
+      "open_qty": 40,
+      "amt": 173.2,
+      "d": "2026-11-23"
+     },
+     {
+      "sku": "CL0106R",
+      "name": "STABILIZER LINK",
+      "qty": 40,
+      "open_qty": 40,
+      "amt": 173.2,
+      "d": "2026-11-23"
      },
      {
       "sku": "CL0141",
@@ -537,20 +645,12 @@
       "d": "2026-10-20"
      },
      {
-      "sku": "CL0186",
+      "sku": "CL0201",
       "name": "STABILIZER LINK",
-      "qty": 20,
-      "open_qty": 20,
-      "amt": 62.0,
-      "d": "2026-09-21"
-     },
-     {
-      "sku": "CL0194",
-      "name": "STABILIZER LINK",
-      "qty": 20,
-      "open_qty": 20,
-      "amt": 62.0,
-      "d": "2026-09-21"
+      "qty": 10,
+      "open_qty": 10,
+      "amt": 46.8,
+      "d": "2026-11-23"
      },
      {
       "sku": "CL0215L",
@@ -601,22 +701,6 @@
       "d": "2026-10-01"
      },
      {
-      "sku": "CL0384",
-      "name": "STABILIZER LINK",
-      "qty": 18,
-      "open_qty": 18,
-      "amt": 55.44,
-      "d": "2026-09-21"
-     },
-     {
-      "sku": "CL0397",
-      "name": "STABILIZER LINK",
-      "qty": 10,
-      "open_qty": 10,
-      "amt": 33.6,
-      "d": "2026-10-01"
-     },
-     {
       "sku": "CL0420",
       "name": "STABILIZER LINK",
       "qty": 10,
@@ -649,22 +733,6 @@
       "d": "2026-10-20"
      },
      {
-      "sku": "CL0424",
-      "name": "STABILIZER LINK",
-      "qty": 12,
-      "open_qty": 12,
-      "amt": 46.44,
-      "d": "2026-09-21"
-     },
-     {
-      "sku": "CL0425L",
-      "name": "STABILIZER LINK",
-      "qty": 12,
-      "open_qty": 12,
-      "amt": 55.2,
-      "d": "2026-10-01"
-     },
-     {
       "sku": "CL0425L",
       "name": "STABILIZER LINK",
       "qty": 12,
@@ -678,15 +746,15 @@
       "qty": 12,
       "open_qty": 12,
       "amt": 55.2,
-      "d": "2026-10-01"
+      "d": "2026-10-15"
      },
      {
-      "sku": "CL0425R",
+      "sku": "CL0429",
       "name": "STABILIZER LINK",
       "qty": 12,
       "open_qty": 12,
-      "amt": 55.2,
-      "d": "2026-10-15"
+      "amt": 54.96,
+      "d": "2026-11-16"
      },
      {
       "sku": "CL0434",
@@ -697,28 +765,76 @@
       "d": "2026-09-21"
      },
      {
-      "sku": "CL0486",
+      "sku": "CL0460L",
+      "name": "STABILIZER LINK",
+      "qty": 12,
+      "open_qty": 12,
+      "amt": 57.0,
+      "d": "2026-11-16"
+     },
+     {
+      "sku": "CL0460R",
+      "name": "STABILIZER LINK",
+      "qty": 12,
+      "open_qty": 12,
+      "amt": 57.0,
+      "d": "2026-11-16"
+     },
+     {
+      "sku": "CL0525",
+      "name": "STABILIZER LINK",
+      "qty": 24,
+      "open_qty": 24,
+      "amt": 109.2,
+      "d": "2026-11-23"
+     },
+     {
+      "sku": "CL0541",
       "name": "STABILIZER LINK",
       "qty": 50,
       "open_qty": 50,
-      "amt": 295.0,
-      "d": "2026-09-21"
+      "amt": 266.0,
+      "d": "2026-11-23"
      },
      {
-      "sku": "CL0497",
+      "sku": "CL0574",
       "name": "STABILIZER LINK",
-      "qty": 60,
-      "open_qty": 60,
-      "amt": 270.6,
-      "d": "2026-09-21"
+      "qty": 100,
+      "open_qty": 100,
+      "amt": 434.0,
+      "d": "2026-11-23"
      },
      {
-      "sku": "CL0527",
+      "sku": "CL0575",
       "name": "STABILIZER LINK",
-      "qty": 36,
-      "open_qty": 36,
-      "amt": 118.8,
-      "d": "2026-10-01"
+      "qty": 100,
+      "open_qty": 100,
+      "amt": 460.0,
+      "d": "2026-11-23"
+     },
+     {
+      "sku": "CL0597",
+      "name": "STABILIZER LINK",
+      "qty": 24,
+      "open_qty": 24,
+      "amt": 94.08,
+      "d": "2026-11-16"
+     },
+     {
+      "sku": "CL0639",
+      "name": "STABILIZER LINK",
+      "qty": 40,
+      "open_qty": 40,
+      "amt": 223.6,
+      "d": "2026-11-23"
+     },
+     {
+      "sku": "CL0645",
+      "name": "STABILIZER LINK",
+      "qty": 16,
+      "open_qty": 16,
+      "amt": 99.36,
+      "d": "2026-11-16"
      },
      {
       "sku": "CL0664L",
@@ -737,20 +853,36 @@
       "d": "2026-10-20"
      },
      {
-      "sku": "CL0677L",
+      "sku": "CL0679L",
       "name": "STABILIZER LINK",
-      "qty": 10,
-      "open_qty": 10,
-      "amt": 38.0,
-      "d": "2026-09-21"
+      "qty": 24,
+      "open_qty": 24,
+      "amt": 141.6,
+      "d": "2026-11-23"
      },
      {
-      "sku": "CL0677R",
+      "sku": "CL0679R",
+      "name": "STABILIZER LINK",
+      "qty": 24,
+      "open_qty": 24,
+      "amt": 141.6,
+      "d": "2026-11-23"
+     },
+     {
+      "sku": "CL0749",
+      "name": "STABILIZER LINK",
+      "qty": 36,
+      "open_qty": 36,
+      "amt": 196.92,
+      "d": "2026-11-23"
+     },
+     {
+      "sku": "CL0823",
       "name": "STABILIZER LINK",
       "qty": 10,
       "open_qty": 10,
-      "amt": 38.0,
-      "d": "2026-09-21"
+      "amt": 84.6,
+      "d": "2026-11-16"
      },
      {
       "sku": "CL0830",
@@ -761,12 +893,28 @@
       "d": "2026-08-20"
      },
      {
-      "sku": "CQ0065L",
+      "sku": "CL0830",
+      "name": "STABILIZER LINK",
+      "qty": 10,
+      "open_qty": 10,
+      "amt": 58.2,
+      "d": "2026-11-16"
+     },
+     {
+      "sku": "CQ0057L",
       "name": "CONTROL ARM",
       "qty": 10,
       "open_qty": 10,
-      "amt": 243.8,
-      "d": "2026-08-20"
+      "amt": 212.6,
+      "d": "2026-11-16"
+     },
+     {
+      "sku": "CQ0057R",
+      "name": "CONTROL ARM",
+      "qty": 10,
+      "open_qty": 10,
+      "amt": 212.6,
+      "d": "2026-11-16"
      },
      {
       "sku": "CQ0065L",
@@ -775,14 +923,6 @@
       "open_qty": 10,
       "amt": 243.8,
       "d": "2026-10-15"
-     },
-     {
-      "sku": "CQ0065R",
-      "name": "CONTROL ARM",
-      "qty": 10,
-      "open_qty": 10,
-      "amt": 243.8,
-      "d": "2026-08-20"
      },
      {
       "sku": "CQ0065R",
@@ -798,7 +938,7 @@
       "qty": 12,
       "open_qty": 12,
       "amt": 237.24,
-      "d": "2026-10-01"
+      "d": "2026-11-16"
      },
      {
       "sku": "CQ0148R",
@@ -806,63 +946,7 @@
       "qty": 12,
       "open_qty": 12,
       "amt": 237.24,
-      "d": "2026-10-01"
-     },
-     {
-      "sku": "CQ0152L",
-      "name": "CONTROL ARM",
-      "qty": 10,
-      "open_qty": 10,
-      "amt": 157.8,
-      "d": "2026-09-21"
-     },
-     {
-      "sku": "CQ0152R",
-      "name": "CONTROL ARM",
-      "qty": 10,
-      "open_qty": 10,
-      "amt": 157.8,
-      "d": "2026-09-21"
-     },
-     {
-      "sku": "CQ0168L",
-      "name": "CONTROL ARM",
-      "qty": 12,
-      "open_qty": 12,
-      "amt": 454.08,
-      "d": "2026-10-01"
-     },
-     {
-      "sku": "CQ0168R",
-      "name": "CONTROL ARM",
-      "qty": 12,
-      "open_qty": 12,
-      "amt": 454.08,
-      "d": "2026-10-01"
-     },
-     {
-      "sku": "CQ0173L",
-      "name": "CONTROL ARM",
-      "qty": 12,
-      "open_qty": 12,
-      "amt": 378.24,
-      "d": "2026-09-21"
-     },
-     {
-      "sku": "CQ0173R",
-      "name": "CONTROL ARM",
-      "qty": 12,
-      "open_qty": 12,
-      "amt": 362.04,
-      "d": "2026-09-21"
-     },
-     {
-      "sku": "CQ0199",
-      "name": "CONTROL ARM",
-      "qty": 13,
-      "open_qty": 13,
-      "amt": 83.72,
-      "d": "2026-10-01"
+      "d": "2026-11-16"
      },
      {
       "sku": "CQ0204L",
@@ -873,12 +957,20 @@
       "d": "2026-09-21"
      },
      {
-      "sku": "CQ0204R",
+      "sku": "CQ0213L",
       "name": "CONTROL ARM",
       "qty": 10,
       "open_qty": 10,
-      "amt": 316.2,
-      "d": "2026-09-21"
+      "amt": 191.0,
+      "d": "2026-11-16"
+     },
+     {
+      "sku": "CQ0213R",
+      "name": "CONTROL ARM",
+      "qty": 10,
+      "open_qty": 10,
+      "amt": 191.0,
+      "d": "2026-11-16"
      },
      {
       "sku": "CQ0248L",
@@ -886,7 +978,7 @@
       "qty": 12,
       "open_qty": 12,
       "amt": 387.48,
-      "d": "2026-07-20"
+      "d": "2026-11-16"
      },
      {
       "sku": "CQ0248R",
@@ -894,7 +986,23 @@
       "qty": 12,
       "open_qty": 12,
       "amt": 387.48,
-      "d": "2026-07-20"
+      "d": "2026-11-16"
+     },
+     {
+      "sku": "CQ0255L",
+      "name": "CONTROL ARM",
+      "qty": 12,
+      "open_qty": 12,
+      "amt": 295.92,
+      "d": "2026-11-16"
+     },
+     {
+      "sku": "CQ0255R",
+      "name": "CONTROL ARM",
+      "qty": 12,
+      "open_qty": 12,
+      "amt": 295.92,
+      "d": "2026-11-16"
      },
      {
       "sku": "CQ0281L",
@@ -913,6 +1021,22 @@
       "d": "2026-10-01"
      },
      {
+      "sku": "CQ0294L",
+      "name": "CONTROL ARM",
+      "qty": 10,
+      "open_qty": 10,
+      "amt": 148.9,
+      "d": "2026-11-16"
+     },
+     {
+      "sku": "CQ0294R",
+      "name": "CONTROL ARM",
+      "qty": 10,
+      "open_qty": 10,
+      "amt": 148.9,
+      "d": "2026-11-16"
+     },
+     {
       "sku": "CQ0295X",
       "name": "CONTROL ARM",
       "qty": 12,
@@ -927,6 +1051,22 @@
       "open_qty": 12,
       "amt": 447.0,
       "d": "2026-10-01"
+     },
+     {
+      "sku": "CQ0300L",
+      "name": "CONTROL ARM",
+      "qty": 10,
+      "open_qty": 10,
+      "amt": 194.4,
+      "d": "2026-11-16"
+     },
+     {
+      "sku": "CQ0300R",
+      "name": "CONTROL ARM",
+      "qty": 10,
+      "open_qty": 10,
+      "amt": 194.4,
+      "d": "2026-11-16"
      },
      {
       "sku": "CQ0300X",
@@ -993,20 +1133,20 @@
       "d": "2026-05-20"
      },
      {
-      "sku": "CQ0318L",
+      "sku": "CQ0335L",
       "name": "CONTROL ARM",
       "qty": 10,
       "open_qty": 10,
-      "amt": 524.5,
-      "d": "2026-07-20"
+      "amt": 194.9,
+      "d": "2026-11-16"
      },
      {
-      "sku": "CQ0318R",
+      "sku": "CQ0335R",
       "name": "CONTROL ARM",
       "qty": 10,
       "open_qty": 10,
-      "amt": 524.5,
-      "d": "2026-07-20"
+      "amt": 194.9,
+      "d": "2026-11-16"
      },
      {
       "sku": "CQ0408L",
@@ -1022,22 +1162,6 @@
       "qty": 12,
       "open_qty": 12,
       "amt": 421.8,
-      "d": "2026-10-01"
-     },
-     {
-      "sku": "CQ0518L",
-      "name": "CONTROL ARM",
-      "qty": 10,
-      "open_qty": 10,
-      "amt": 196.0,
-      "d": "2026-10-01"
-     },
-     {
-      "sku": "CQ0518R",
-      "name": "CONTROL ARM",
-      "qty": 10,
-      "open_qty": 10,
-      "amt": 196.0,
       "d": "2026-10-01"
      },
      {
@@ -1063,6 +1187,14 @@
       "open_qty": 10,
       "amt": 362.0,
       "d": "2026-10-15"
+     },
+     {
+      "sku": "CQ0579",
+      "name": "CONTROL ARM",
+      "qty": 10,
+      "open_qty": 10,
+      "amt": 362.0,
+      "d": "2026-11-16"
      },
      {
       "sku": "CQ0588L",
@@ -1145,20 +1277,60 @@
       "d": "2026-09-21"
      },
      {
-      "sku": "CQ0899L",
+      "sku": "CQ0786L",
       "name": "CONTROL ARM",
-      "qty": 12,
-      "open_qty": 12,
-      "amt": 453.24,
-      "d": "2026-08-20"
+      "qty": 20,
+      "open_qty": 20,
+      "amt": 1081.4,
+      "d": "2026-11-23"
      },
      {
-      "sku": "CQ0899R",
+      "sku": "CQ0786R",
+      "name": "CONTROL ARM",
+      "qty": 20,
+      "open_qty": 20,
+      "amt": 1081.4,
+      "d": "2026-11-23"
+     },
+     {
+      "sku": "CQ0845L",
+      "name": "CONTROL ARM",
+      "qty": 10,
+      "open_qty": 10,
+      "amt": 261.7,
+      "d": "2026-11-23"
+     },
+     {
+      "sku": "CQ0845R",
+      "name": "CONTROL ARM",
+      "qty": 10,
+      "open_qty": 10,
+      "amt": 261.7,
+      "d": "2026-11-23"
+     },
+     {
+      "sku": "CQ0868L",
       "name": "CONTROL ARM",
       "qty": 12,
       "open_qty": 12,
-      "amt": 453.12,
-      "d": "2026-08-20"
+      "amt": 625.56,
+      "d": "2026-11-16"
+     },
+     {
+      "sku": "CQ0868R",
+      "name": "CONTROL ARM",
+      "qty": 12,
+      "open_qty": 12,
+      "amt": 625.56,
+      "d": "2026-11-16"
+     },
+     {
+      "sku": "CR0011",
+      "name": "INNER TIE ROD",
+      "qty": 10,
+      "open_qty": 10,
+      "amt": 66.3,
+      "d": "2026-11-16"
      },
      {
       "sku": "CR0190",
@@ -1169,12 +1341,20 @@
       "d": "2026-08-20"
      },
      {
-      "sku": "CR0375",
+      "sku": "CR0231",
       "name": "INNER TIE ROD",
       "qty": 10,
       "open_qty": 10,
-      "amt": 44.8,
-      "d": "2026-09-21"
+      "amt": 77.7,
+      "d": "2026-11-23"
+     },
+     {
+      "sku": "CR0286",
+      "name": "INNER TIE ROD",
+      "qty": 12,
+      "open_qty": 12,
+      "amt": 47.16,
+      "d": "2026-11-16"
      },
      {
       "sku": "CR0385",
@@ -1185,12 +1365,28 @@
       "d": "2026-08-20"
      },
      {
-      "sku": "CR0420",
+      "sku": "CR0434",
       "name": "INNER TIE ROD",
       "qty": 10,
       "open_qty": 10,
-      "amt": 43.7,
-      "d": "2026-08-20"
+      "amt": 57.1,
+      "d": "2026-11-23"
+     },
+     {
+      "sku": "CR0443",
+      "name": "INNER TIE ROD",
+      "qty": 10,
+      "open_qty": 10,
+      "amt": 46.7,
+      "d": "2026-11-23"
+     },
+     {
+      "sku": "CR0582",
+      "name": "INNER TIE ROD",
+      "qty": 12,
+      "open_qty": 12,
+      "amt": 65.4,
+      "d": "2026-11-23"
      },
      {
       "sku": "CR0665",
@@ -1201,6 +1397,14 @@
       "d": "2026-08-20"
      },
      {
+      "sku": "CR0684",
+      "name": "INNER TIE ROD",
+      "qty": 10,
+      "open_qty": 10,
+      "amt": 79.0,
+      "d": "2026-11-23"
+     },
+     {
       "sku": "CR0702",
       "name": "INNER TIE ROD",
       "qty": 10,
@@ -1209,24 +1413,72 @@
       "d": "2026-10-15"
      },
      {
+      "sku": "CR0703",
+      "name": "INNER TIE ROD",
+      "qty": 10,
+      "open_qty": 10,
+      "amt": 59.3,
+      "d": "2026-11-23"
+     },
+     {
+      "sku": "CR0739",
+      "name": "INNER TIE ROD",
+      "qty": 10,
+      "open_qty": 10,
+      "amt": 57.0,
+      "d": "2026-11-23"
+     },
+     {
+      "sku": "CR0768",
+      "name": "INNER TIE ROD",
+      "qty": 30,
+      "open_qty": 30,
+      "amt": 205.2,
+      "d": "2026-11-23"
+     },
+     {
+      "sku": "CR0842",
+      "name": "INNER TIE ROD",
+      "qty": 10,
+      "open_qty": 10,
+      "amt": 51.9,
+      "d": "2026-11-23"
+     },
+     {
       "sku": "GV0852",
       "name": "BUSH",
       "qty": 10,
       "open_qty": 10,
       "amt": 21.3,
       "d": "2026-10-01"
+     },
+     {
+      "sku": "PL0817L",
+      "name": "HYBRID STABILIZER LINK",
+      "qty": 20,
+      "open_qty": 20,
+      "amt": 99.2,
+      "d": "2026-11-23"
+     },
+     {
+      "sku": "PL0817R",
+      "name": "HYBRID STABILIZER LINK",
+      "qty": 20,
+      "open_qty": 20,
+      "amt": 99.2,
+      "d": "2026-11-23"
      }
     ],
     "first": "2024-10-21",
-    "batches": 21
+    "batches": 23
    },
-   "tot26": 85292.99,
+   "tot26": 98307.25,
    "tot25": 76384.81,
    "new_cust": false,
    "first_order": "2024-10-21",
    "prior_batches": 6,
    "ramp": false,
-   "share": 70.5,
+   "share": 61.1,
    "sku": {
     "mode": "full",
     "cut": "2026-10-20",
@@ -3424,8 +3676,9 @@
    "addable": 92888.9,
    "overlap_ck": {
     "n": 66,
-    "amt": 192764.0
-   }
+    "amt": 181507.3
+   },
+   "sku_src": "미션 목록 전체(TOP 200/80) + CIS SAP export 기준 · 2026-07-22"
   },
   {
    "key": "retems",
@@ -3885,8 +4138,10 @@
    "addable": 25810.2,
    "overlap_ck": {
     "n": 11,
-    "amt": 15037.02
-   }
+    "amt": 0
+   },
+   "sku_src": "미션 목록 전체(TOP 200/80) + CIS SAP export 기준 · 2026-07-20"
   }
- ]
+ ],
+ "sku_note": "금액·전체 오더는 전사 원장 20261201 기준. 품번 분석(목록 대비 전환)은 미션 목록 전체와 CIS SAP export 로 따로 센 값이라 기준일이 다를 수 있음 — 고객사별 sku_src 참조."
 }
