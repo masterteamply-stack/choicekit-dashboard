@@ -3,16 +3,16 @@
  "_basis": "연관 오더 = 캠페인 기간 · 대상 SKU 기준. 달성률 = 당해 ÷ (전년 동기 × 1.2). 셀아웃 실적·타깃은 달성률에 넣지 않음 — 마케팅 KPI 는 연관 오더만 봄.",
  "src": "promo_dashboard_v10_6.html",
  "cut": "2026-11-30",
- "cut_from": "2026-09-21",
- "a25": 3444123.35,
- "a26": 3616001.5,
- "yoy": 5.0,
+ "cut_from": "2026-09-23",
+ "a25": 3449913.96,
+ "a26": 3853761.5,
+ "yoy": 11.7,
  "target_mult": 1.2,
- "target": 4147685.16,
+ "target": 4154633.89,
  "target_fix": {
   "MENA|Portfolio Expansion Program": 30000.0
  },
- "achv": 87.1812,
+ "achv": 92.7581,
  "camps_started": 12,
  "camps_total": 12,
  "n_cust": 57,
@@ -117,6 +117,15 @@
    "s26": 3086
   },
   {
+   "region": "LATAM",
+   "program": "CTR MarketFit Campaign",
+   "a25": 29395.71,
+   "a26": 494388.62,
+   "cut": "2026-11-30",
+   "tgt": 35274.85,
+   "s26": null
+  },
+  {
    "region": "NA",
    "program": "Strategic Partner Program",
    "a25": 711181.0,
@@ -135,13 +144,13 @@
    "s26": 370
   },
   {
-   "region": "LATAM",
-   "program": "CTR MarketFit Campaign",
-   "a25": 29395.71,
-   "a26": 326230.31,
-   "cut": "2026-09-23",
-   "tgt": 35274.85,
-   "s26": null
+   "region": "KR",
+   "program": "Strategic Partner Program",
+   "a25": 132989.38,
+   "a26": 161194.13,
+   "cut": "2026-11-16",
+   "tgt": 159587.26,
+   "s26": 155
   },
   {
    "region": "CIS",
@@ -151,15 +160,6 @@
    "cut": "2026-11-23",
    "tgt": 105500.9,
    "s26": 176
-  },
-  {
-   "region": "KR",
-   "program": "Strategic Partner Program",
-   "a25": 127198.77,
-   "a26": 91592.44,
-   "cut": "2026-09-21",
-   "tgt": 152638.52,
-   "s26": 155
   },
   {
    "region": "LATAM",
