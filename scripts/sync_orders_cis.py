@@ -23,7 +23,8 @@ import argparse, collections, csv, os, sys
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 CSVF = os.path.join(ROOT, 'orders.csv')
 CATS = ('Asian vehicle', 'European vehicle')
-EXTRA = {'ARMTEK KZ': '200572'}      # orders.csv 에 아직 없던 고객사
+EXTRA = {'ARMTEK KZ': '200572',     # orders.csv 에 아직 없던 고객사
+         'PARDIS GROUP': '289382'}  # 타지키스탄 · 11월 European 첫 오더 (전사 원장 코드)
 COLS = ['CTR Code', 'order date', 'region', 'country', 'promotion_category',
         'promotion_theme', 'product', 'sku', 'part_no', 'position', 'make_model',
         'qty', 'unit_price', 'amount', 'currency', 'target', 'sell_type',

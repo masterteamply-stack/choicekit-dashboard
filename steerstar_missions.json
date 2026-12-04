@@ -6,8 +6,7 @@
  "ledger_snap": "20261201",
  "mission_list_src": "SteerStar_Order_Mission_for_Bauten__Retems.xlsx",
  "line_src": [
-  "export_CIS_1-6.XLSX",
-  "export_7-8_CTR.XLSX"
+  "BautenRetems_Order_0101-1202.xlsx"
  ],
  "missions": [
   {
@@ -3009,16 +3008,16 @@
    "share": 70.9,
    "sku": {
     "mode": "top",
-    "cut": "2026-07-22",
+    "cut": "2026-07-20",
     "base_label": "첫 오더(2025-09-24) 기준",
     "n25": 400,
     "a25": 257687.9,
-    "n26": 456,
-    "a26": 376605.71,
-    "new_n": 146,
-    "new_amt": 43791.7,
-    "rep_n": 310,
-    "rep_amt": 332814.01,
+    "n26": 157,
+    "a26": 274396.23,
+    "new_n": 27,
+    "new_amt": 11487.82,
+    "rep_n": 130,
+    "rep_amt": 262908.41,
     "top": [
      {
       "sku": "CL0557",
@@ -3244,31 +3243,32 @@
     "top_seen_n": 203,
     "top_unseen_n": 0,
     "top_hit": 157,
-    "top_amt": 273001.53,
+    "top_amt": 274396.23,
     "top_pct": 77.3,
     "top_pct_all": 77.3,
-    "off_n": 299,
-    "off_amt": 103604.18,
+    "off_n": null,
+    "off_amt": null,
+    "off_note": "이 고객사 export 가 미션 목록 품번만 담고 있어 목록 밖은 셀 수 없음",
     "l25": 180777.92,
-    "l26": 273001.53,
-    "l_inc": 92223.61,
+    "l26": 274396.23,
+    "l_inc": 93618.31,
     "cls": {
      "신규": 27,
-     "감소": 37,
-     "증가": 93,
+     "증가": 94,
      "미개척": 27,
+     "감소": 36,
      "이탈": 19
     },
     "cls_amt": {
      "신규": 11487.82,
-     "감소": -26451.67,
-     "증가": 120328.62,
+     "증가": 121711.62,
      "미개척": 0.0,
+     "감소": -26439.97,
      "이탈": -13141.16
     },
     "full_lines": true,
     "cov25": 110.2,
-    "cov26": 97.3,
+    "cov26": 70.9,
     "top_up": [
      {
       "sku": "CB0426",
@@ -3648,37 +3648,36 @@
       "GV0572R"
      ]
     },
-    "partial": false,
+    "partial": true,
     "ramp": true,
     "ramp_cls": {
      "첫 오더에 없던 품번을 새로 담음": 27,
-     "첫 오더에도 있었고 더 담음": 93,
+     "첫 오더에도 있었고 더 담음": 94,
      "첫 오더만큼 담음": 0,
-     "아직 재오더 안 됨": 56,
+     "아직 재오더 안 됨": 55,
      "한 번도 오더 없음": 27
     },
     "ramp_amt": {
      "new": 11487.82,
-     "up": 120328.62,
-     "grow": 131816.44
+     "up": 121711.62,
+     "grow": 133199.44
     },
-    "pending_n": 56,
+    "pending_n": 55,
     "span25": [
      "2025-09-24",
      "2025-09-24"
     ],
     "span26": [
      "2026-03-23",
-     "2026-07-22"
+     "2026-07-20"
     ]
    },
    "ck_counted": 181507.3,
    "addable": 92888.9,
    "overlap_ck": {
     "n": 66,
-    "amt": 181507.3
-   },
-   "sku_src": "미션 목록 전체(TOP 200/80) + CIS SAP export 기준 · 2026-07-22"
+    "amt": 161729.22
+   }
   },
   {
    "key": "retems",
@@ -3749,14 +3748,14 @@
    "share": 22.9,
    "sku": {
     "mode": "top",
-    "cut": "2026-07-20",
+    "cut": "2026-04-20",
     "base_label": "첫 오더(2026-04-20) 기준",
     "n25": 0,
     "a25": 0,
-    "n26": 314,
-    "a26": 110480.64,
-    "new_n": 314,
-    "new_amt": 110480.64,
+    "n26": 57,
+    "a26": 25810.18,
+    "new_n": 57,
+    "new_amt": 25810.18,
     "rep_n": 0,
     "rep_amt": 0,
     "top": [
@@ -3777,27 +3776,11 @@
       "kind": "신규"
      },
      {
-      "sku": "CQ0154",
-      "name": "ASSIST ARM ASSY-COMPLETE",
-      "y25": 0,
-      "y26": 1025.7,
-      "qty": 130,
-      "kind": "신규"
-     },
-     {
       "sku": "GZ0026",
       "name": "ENGINE BRACKET ASSY",
       "y25": 0,
       "y26": 1007.7,
       "qty": 30,
-      "kind": "신규"
-     },
-     {
-      "sku": "GV0097P",
-      "name": "CROSS AXIS BALL JOINT ASSY",
-      "y25": 0,
-      "y26": 956.92,
-      "qty": 188,
       "kind": "신규"
      },
      {
@@ -3809,51 +3792,67 @@
       "kind": "신규"
      },
      {
-      "sku": "CQ0714L",
-      "name": "LWR CONTROL ARM ASSY",
-      "y25": 0,
-      "y26": 952.2,
-      "qty": 30,
-      "kind": "신규"
-     },
-     {
-      "sku": "CQ0714R",
-      "name": "LWR CONTROL ARM ASSY",
-      "y25": 0,
-      "y26": 952.2,
-      "qty": 30,
-      "kind": "신규"
-     },
-     {
-      "sku": "CB0531",
-      "name": "BALL JOINT ASSY",
-      "y25": 0,
-      "y26": 947.0,
-      "qty": 100,
-      "kind": "신규"
-     },
-     {
-      "sku": "GZ0123",
+      "sku": "GZ0027",
       "name": "ENGINE BRACKET ASSY",
       "y25": 0,
-      "y26": 891.3,
+      "y26": 804.3,
       "qty": 30,
       "kind": "신규"
      },
      {
-      "sku": "CB0205",
-      "name": "BALL JOINT ASSY",
+      "sku": "CL0291",
+      "name": "STABILIZER LINK ASSY",
       "y25": 0,
-      "y26": 863.1,
-      "qty": 210,
+      "y26": 678.6,
+      "qty": 156,
       "kind": "신규"
      },
      {
-      "sku": "CQ0841L",
-      "name": "LWR CONTROL ARM ASSY",
+      "sku": "CE0331L",
+      "name": "OUTER TIE ROD ASSY",
       "y25": 0,
-      "y26": 853.8,
-      "qty": 20,
+      "y26": 659.52,
+      "qty": 96,
+      "kind": "신규"
+     },
+     {
+      "sku": "CE0331R",
+      "name": "OUTER TIE ROD ASSY",
+      "y25": 0,
+      "y26": 659.52,
+      "qty": 96,
+      "kind": "신규"
+     },
+     {
+      "sku": "GZ0005",
+      "name": "ENGINE BRACKET ASSY",
+      "y25": 0,
+      "y26": 651.6,
+      "qty": 30,
+      "kind": "신규"
+     },
+     {
+      "sku": "GV0072",
+      "name": "BUSH AM",
+      "y25": 0,
+      "y26": 622.08,
+      "qty": 192,
+      "kind": "신규"
+     },
+     {
+      "sku": "GV0322",
+      "name": "BUSH AM",
+      "y25": 0,
+      "y26": 614.4,
+      "qty": 192,
+      "kind": "신규"
+     },
+     {
+      "sku": "CL0357",
+      "name": "STABILIZER LINK ASSY",
+      "y25": 0,
+      "y26": 603.0,
+      "qty": 100,
       "kind": "신규"
      }
     ],
@@ -3987,8 +3986,9 @@
     "top_amt": 25810.18,
     "top_pct": 71.2,
     "top_pct_all": 71.2,
-    "off_n": 257,
-    "off_amt": 84670.46,
+    "off_n": null,
+    "off_amt": null,
+    "off_note": "이 고객사 export 가 미션 목록 품번만 담고 있어 목록 밖은 셀 수 없음",
     "l25": 0,
     "l26": 25810.18,
     "l_inc": 25810.18,
@@ -4002,7 +4002,7 @@
     },
     "full_lines": true,
     "cov25": null,
-    "cov26": 98.2,
+    "cov26": 22.9,
     "top_up": [],
     "list": {
      "codes": [
@@ -4110,7 +4110,7 @@
       "GV0592R"
      ]
     },
-    "partial": false,
+    "partial": true,
     "ramp": true,
     "ramp_cls": {
      "첫 오더에 없던 품번을 새로 담음": 57,
@@ -4131,17 +4131,15 @@
     ],
     "span26": [
      "2026-04-20",
-     "2026-07-20"
+     "2026-04-20"
     ]
    },
    "ck_counted": 0.0,
    "addable": 25810.2,
    "overlap_ck": {
     "n": 11,
-    "amt": 0
-   },
-   "sku_src": "미션 목록 전체(TOP 200/80) + CIS SAP export 기준 · 2026-07-20"
+    "amt": 2659.48
+   }
   }
- ],
- "sku_note": "금액·전체 오더는 전사 원장 20261201 기준. 품번 분석(목록 대비 전환)은 미션 목록 전체와 CIS SAP export 로 따로 센 값이라 기준일이 다를 수 있음 — 고객사별 sku_src 참조."
+ ]
 }

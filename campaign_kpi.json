@@ -2,24 +2,24 @@
  "_readme": "효과 분석 대시보드(promo_dashboard_v10_6.html)의 캠페인 KPI. 메인 대시보드(index.html)가 이 파일을 읽어 같은 값을 보여 줌 — 두 화면이 각자 계산하지 않게 하려는 것임. 재생성: python3 scripts/sync_kpi_bridge.py",
  "_basis": "연관 오더 = 캠페인 기간 · 대상 SKU 기준. 달성률 = 당해 ÷ (전년 동기 × 1.2). 셀아웃 실적·타깃은 달성률에 넣지 않음 — 마케팅 KPI 는 연관 오더만 봄.",
  "src": "promo_dashboard_v10_6.html",
- "cut": "2026-10-26",
+ "cut": "2026-11-23",
  "cut_from": "2026-09-21",
- "a25": 3281236.78,
- "a26": 3460240.3,
- "yoy": 5.5,
+ "a25": 3454362.13,
+ "a26": 3556106.88,
+ "yoy": 2.9,
  "target_mult": 1.2,
- "target": 3952221.28,
+ "target": 4159971.7,
  "target_fix": {
   "MENA|Portfolio Expansion Program": 30000.0
  },
- "achv": 87.5518,
+ "achv": 85.4839,
  "camps_started": 12,
  "camps_total": 12,
  "n_cust": 57,
  "sku_tgt": 1024,
- "sku_conv25": 306,
- "sku_conv26": 431,
- "ord_sku": 5316,
+ "sku_conv25": 343,
+ "sku_conv26": 436,
+ "ord_sku": 5321,
  "ord_sku_is_sum": true,
  "krw_per_usd": 1280,
  "cost_krw": 78125472.0,
@@ -100,10 +100,10 @@
   {
    "region": "CIS",
    "program": "Asian vehicle",
-   "a25": 1866984.79,
-   "a26": 1471598.79,
-   "cut": "2026-10-19",
-   "tgt": 2240381.75,
+   "a25": 2016635.68,
+   "a26": 1552396.68,
+   "cut": "2026-11-23",
+   "tgt": 2419962.82,
    "s26": 133
   },
   {
@@ -143,6 +143,15 @@
    "s26": null
   },
   {
+   "region": "CIS",
+   "program": "European vehicle",
+   "a25": 87917.42,
+   "a26": 103522.71,
+   "cut": "2026-11-23",
+   "tgt": 105500.9,
+   "s26": 176
+  },
+  {
    "region": "KR",
    "program": "Strategic Partner Program",
    "a25": 127198.77,
@@ -150,15 +159,6 @@
    "cut": "2026-09-21",
    "tgt": 152638.52,
    "s26": 155
-  },
-  {
-   "region": "CIS",
-   "program": "European vehicle",
-   "a25": 64442.96,
-   "a26": 88454.02,
-   "cut": "2026-10-19",
-   "tgt": 77331.55,
-   "s26": 171
   },
   {
    "region": "LATAM",

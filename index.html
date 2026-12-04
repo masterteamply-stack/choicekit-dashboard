@@ -14095,7 +14095,8 @@ function ssmLedgerHTML(m){
      +'<span class="skui-mut">(TOP '+N(s.top_n)+' + Pair)</span> 중 '
      +(s.top_unseen_n?('이 원장에 보이는 <b>'+N(s.top_seen_n)+'종</b> 가운데 '):'')
      +'<b>'+N(s.top_hit)+'종</b>이 오더로 전환 — <b>'+pct+'%</b> · '+M(s.top_amt)
-     +' <span class="skui-mut">· 목록 밖 품번 '+N(s.off_n)+'종 '+M(s.off_amt)+'</span></div>';
+     +(s.off_n!=null?(' <span class="skui-mut">· 목록 밖 품번 '+N(s.off_n)+'종 '+M(s.off_amt)+'</span>')
+        :(s.off_note?(' <span class="skui-mut">· '+skuiEsc(s.off_note)+'</span>'):''))+'</div>';
     if(s.full_lines) h+='<div class="skui-cls skui-mut" style="margin-top:4px">'
      +'SAP 오더 라인 전량으로 맞췄다 — ChoiceKit 대상 SKU 밖까지 들어 있어 목록 '
      +N(s.top_full_n)+'종 전체가 분모다.</div>';

@@ -80,11 +80,18 @@ def read_cis_exports(paths):
     import openpyxl
     mat2ctr, name = {}, {}
     rowsA, filesB = [], []
-    for path in paths:
+    # 한 파일에 고객사별 시트가 나뉘어 오기도 한다(Order_Bauten · Order_Retems).
+    # 첫 시트만 읽으면 뒤쪽 고객사가 통째로 빠지므로 전부 돈다.
+    for path, sheet in [(p0, sn) for p0 in paths
+                        for sn in openpyxl.load_workbook(p0, read_only=True,
+                                                         data_only=True).sheetnames]:
         wb = openpyxl.load_workbook(path, read_only=True, data_only=True)
-        ws = wb[wb.sheetnames[0]]
+        ws = wb[sheet]
         it = ws.iter_rows(values_only=True)
-        h = [str(x) for x in next(it)]
+        try:
+            h = [str(x) for x in next(it)]
+        except StopIteration:
+            wb.close(); continue
         if 'CTR Code' in h and '판매처(명)' in h:
             I = {c: h.index(c) for c in ('자재', 'CTR Code', '판매처(명)', '오더 수량',
                                          '정가(USD)', '생성일', '자재(명)')}
@@ -101,13 +108,16 @@ def read_cis_exports(paths):
                               float(r[I['정가(USD)']] or 0), int(r[I['오더 수량']] or 0), d))
             wb.close()
         else:
-            wb.close(); filesB.append(path)
+            wb.close(); filesB.append((path, sheet))
     rowsB = []
-    for path in filesB:
+    for path, sheet in filesB:
         wb = openpyxl.load_workbook(path, read_only=True, data_only=True)
-        ws = wb[wb.sheetnames[0]]
+        ws = wb[sheet]
         it = ws.iter_rows(values_only=True)
-        h = [str(x) for x in next(it)]
+        try:
+            h = [str(x) for x in next(it)]
+        except StopIteration:
+            wb.close(); continue
         need = ('생성일', '자재', '내역', '이름 2', '오더 수량', '주문_단가', '주문_단위수량')
         if not all(c in h for c in need):
             wb.close(); continue
@@ -562,7 +572,12 @@ def main():
                         # 안 샀다고 세게 된다
                         'top_pct': round(len(hit) / len(seen) * 100, 1) if seen else None,
                         'top_pct_all': round(len(hit) / len(full) * 100, 1) if full else None,
-                        'off_n': len(off), 'off_amt': round(sum(y26[k] for k in off), 2),
+                        # export 가 미션 목록으로 미리 걸러져 오면 '목록 밖' 을 셀 수가 없다.
+                        # 0 으로 적으면 '목록 밖을 안 샀다' 로 읽히므로 아예 비워 둔다.
+                        'off_n': (len(off) if off else None),
+                        'off_amt': (round(sum(y26[k] for k in off), 2) if off else None),
+                        'off_note': (None if off else
+                                     '이 고객사 export 가 미션 목록 품번만 담고 있어 목록 밖은 셀 수 없음'),
                         # 목록 전체의 전년 → 당해. 미션 효과는 이 성장으로 읽는다.
                         'l25': l25, 'l26': l26,
                         'l_inc': round(l26 - l25, 2),
