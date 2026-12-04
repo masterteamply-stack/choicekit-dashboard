@@ -3006,7 +3006,7 @@ function monthSummary(A){
   let k=A.kpis||{}; let h='';
   const _cc=cumCust(A._m);
   if(_cc&&(k.engaged!=null||k.ordering!=null)) k=Object.assign({},k,{engaged:_cc.target,ordering:_cc.ord,conversion:_cc.conv,active:_cc.run+'/'+_cc.total});
-  h+=`<div class="card"><div style="display:flex;align-items:center;gap:10px;margin-bottom:8px;flex-wrap:wrap"><span style="display:inline-block;width:6px;height:26px;background:var(--brand);border-radius:2px"></span><h3 style="margin:0;border:0;padding:0;font-size:20px">${A._m}월 Choice Kit 월간 요약</h3><span style="color:var(--muted);font-size:12px">· ${esc(A.generated_at||'')}</span></div><p class="note" style="padding-left:0;margin:0;line-height:1.6">${esc(A.headline||'')}</p></div>`;
+  h+=`<div class="card"><div style="display:flex;align-items:center;gap:10px;margin-bottom:8px;flex-wrap:wrap"><span style="display:inline-block;width:6px;height:26px;background:var(--brand);border-radius:2px"></span><h3 style="margin:0;border:0;padding:0;font-size:20px">${A._m}월 Choice Kit 월간 요약</h3><span style="color:var(--muted);font-size:12px">· ${esc(A.generated_at||'')}</span></div><p class="note" style="padding-left:0;margin:0;line-height:1.6">${esc(A.headline||'')}</p>${A.note?`<p class="note fn" style="padding-left:0;margin:9px 0 0;color:var(--muted);line-height:1.6"><b>기준</b> · ${esc(A.note)}</p>`:''}</div>`;
   const T=A.tiles?A.tiles.map(t=>(t[0]==='참여 → 오더 고객'&&_cc)?['참여 → 오더 고객',nf(_cc.target)+' → '+nf(_cc.ord)+'개사','누적 기준 · 전환 '+_cc.conv+'%']:t):[];
   if(!A.tiles){if(k.order_amount!=null)T.push(['캠페인 오더','$'+nf(k.order_amount),k.order_label||'',true]);
   if(k.order_target!=null)T.push(['Order Target','$'+nf(k.order_target),k.achievement!=null?('달성 '+k.achievement+'%'):(k.target_progress!=null?('진행 '+k.target_progress+'%'):'')]);
@@ -3909,7 +3909,58 @@ function octMonth(A){
   return h;
 }
 
-const MONTHLY_ACTIVITY = { 5: MAY_ACTIVITY, 6: JUNE_ACTIVITY, 7: JULY_ACTIVITY, 8: AUGUST_ACTIVITY, 9: SEPTEMBER_ACTIVITY, 10: OCTOBER_ACTIVITY };
+/* ══════════ 11월 리포트 ══════════
+   11월은 캠페인 원장이 아직 안 찼다. 연관 오더 원장(orders.csv)은 2026-10-26 까지라
+   11월 캠페인 오더·SKU 전환 수치가 없다. 그래서 11월 칸에 적은 금액은 전사 오더
+   원장(ORD_Progress_20261201 · 오더 ~2026-11-30)에서 캠페인 대상 고객사 63곳의
+   전 품목 오더를 뽑은 것이다. 대상 SKU 기준 연관 오더와 기준이 달라 더하지 않는다. */
+const NOVEMBER_ACTIVITY={_m:11,kind:'summary',generated_at:'2026-12-01 원장 기준',
+ headline:'11월은 수치보다 현장 집행의 달이었음. CIS 2개사 현장 이벤트를 집행했고(예상비 ₩26.0M · 실집행 아직 0), '
+  +'캠페인 연관 오더 원장이 10/26 까지라 그 효과는 12월 원장에서 확인해야 함. '
+  +'전사 원장으로 본 캠페인 대상 고객사 63곳의 11월 전 품목 오더는 $1,889,894 로 전년 11월 $2,400,838 대비 -21.3%, '
+  +'1~11월 누계는 $25,615,051 로 전년과 거의 같음(-0.2%).',
+ note:'11월 칸의 금액은 전사 오더 원장(ORD_Progress_20261201 · 오더 ~2026-11-30)에서 캠페인 대상 고객사 63곳의 '
+  +'전 품목 오더를 뽑은 것임. 대상 SKU 기준 연관 오더(원장 ~2026-10-26)와 기준이 달라 서로 더하지 않음. '
+  +'매출은 AM 실적표 확정 마감이 2026-10 이라 10월까지임. ASIA ChoiceKit 미션 금액은 2026-10-20 제공분 기준.',
+ summary:'CIS 현장 이벤트 2건 집행(진행 중) · 캠페인 대상 고객사 11월 오더 $1,889,894(전년 대비 -21.3%) · '
+  +'연관 오더 원장이 10/26 까지라 11월 캠페인 효과는 12월 원장에서 확인.',
+ tiles:[
+  ['11월 오더 · 캠페인 대상 고객사','$1,889,894','63곳 전 품목 · 전사 원장 · 전년 11월 $2,400,838 (-21.3%)',true],
+  ['1~11월 누계','$25,615,051','전년 동기 $25,659,207 (-0.2%)'],
+  ['연관 오더 (대상 SKU)','$3,460,240','원장 ~2026-10-26 · 전년 $3,281,237 (+5.5%) · 목표 대비 88%'],
+  ['11월 집행 활동','2건','CIS 현장 이벤트 · 예상비 ₩26.0M · 실집행 0 (진행 중)'],
+  ['ASIA ChoiceKit','78.8%','$2,029,311 / 타깃 $2,575,025 · 11월 신규 오더 $50,187'],
+  ['매출 확정','~2026-10','캠페인 참여 고객사 당해 $26.7M · 양쪽 다 있는 49곳 +25.9%']],
+ regions:[
+  {name:'CIS',sub:'11월 현장 집행 월',amount:443753,custs:null,
+   points:['현장 이벤트 2건 집행 — COMPLEX-AUTO(키르기스스탄) 예상비 ₩11.5M · PHAETON KZ(카자흐스탄) 예상비 ₩14.5M. 둘 다 11/01~11/30 진행이고 실집행비는 아직 안 올라옴.',
+     'Bauten(카자흐스탄) 테크세미나는 10/31 출장에서 진행 협의 완료.',
+     '11월 오더 $443,753 — 전년 11월 $734,248 대비 -39.6%. 1~11월 누계는 $6,833,793 로 전년 $6,794,886 과 거의 같음(+0.6%).',
+     '이벤트 효과는 11월 오더가 아니라 12월 원장에서 봐야 함 — 행사가 월 내내 걸쳐 있었고 연관 오더 원장도 10/26 까지임.']},
+  {name:'LATAM',sub:'11월 오더가 가장 큼',amount:1133135,
+   points:['11월 오더 $1,133,135 — 전년 11월 $1,006,833 대비 +12.5%. 캠페인 대상 고객사 중 11월 금액이 가장 큼.',
+     '1~11월 누계 $12,639,773 (전년 $12,558,211 · +0.6%).']},
+  {name:'ASIA',sub:'ChoiceKit 누계 78.8% · 11월은 비었음',
+   points:['ChoiceKit 12개사 누계 $2,029,311 / 타깃 $2,575,025 (78.8%) · 전년 동기 $1,705,115 대비 +19.0%.',
+     'ChoiceKit 12개사의 11월 신규 오더는 Mast·ATC·CSH·SERI 4곳 $50,187 뿐 — 전년 11월 $341,611 대비 크게 낮음. '
+     +'(이 권역 칸의 다른 금액과 고객사 묶음이 다름 — 위 타일의 63곳 기준으로는 ASIA 11월 $46,297)',
+     '전년 11월이 컸던 탓에 창을 11월까지 넓히면 YoY 가 +31.7%(1~10월)에서 +19.0%(1~11월)로 내려감. 누계 금액 자체가 줄어든 것은 아님.']},
+  {name:'MENA',sub:'감소 지속',amount:184527,
+   points:['11월 오더 $184,527 — 전년 11월 $286,085 대비 -35.5%.',
+     '1~11월 누계 $2,689,072 (전년 $3,337,201 · -19.4%) — 권역 중 감소폭이 가장 큼.']},
+  {name:'그 외 권역',sub:'북미 · 국내 · 아프리카',
+   points:['북미 11월 $56,512 (전년 $54,465) · 1~11월 $254,554 로 전년 $475,862 대비 -46.5%.',
+     '국내 11월 $25,669 (전년 $5,791) · 1~11월 $175,449 (+10.3%).',
+     '아프리카는 1~11월 $470,778 로 캠페인 대상 고객사에 올해 처음 들어옴.']}],
+ steerstar:[
+  {country:'호주',customer:'Kailos International',target:'$74,282',ytd:'$98,307',
+   note:'미션 실적 $60,111 (80.9%) · 전사 원장이 11월까지 차면서 YTD 가 $85,293 → $98,307 로 올라감'},
+  {country:'카자흐스탄',customer:'Bauten',target:'$100,000',ytd:'$387,209',
+   note:'미션 실적 $274,396 (274.4%) · 테크세미나 11월 진행 협의 완료'},
+  {country:'아제르바이잔',customer:'Retems Logistics',target:'$40,000',ytd:'$112,481',
+   note:'미션 실적 $25,810 (64.5%) · 목록 밖 품번이 $87K · 초도 물량 현지 도착 지연으로 현장 활동은 내년으로 연기'}]
+};
+const MONTHLY_ACTIVITY = { 5: MAY_ACTIVITY, 6: JUNE_ACTIVITY, 7: JULY_ACTIVITY, 8: AUGUST_ACTIVITY, 9: SEPTEMBER_ACTIVITY, 10: OCTOBER_ACTIVITY, 11: NOVEMBER_ACTIVITY };
 let sepSel = 10;
 /* ── 타깃 SKU 오더 전환 효과 · 종합 ───────────────────────────────────────
    단일 소스: sku_impact.json (scripts/sync_sku_impact.py).
@@ -5164,7 +5215,7 @@ function sellinGoal(c){ const f=sellinFix(c); if(f) return f.v; return (c.a25>0)
 function sepReport(sel){
   if(sel!==undefined) sepSel=sel;
   if(!MKLOADING){MKLOADING=true; mkLoad();}
-  const months=[1,2,3,4,5,6,7,8,9,10];
+  const months=[1,2,3,4,5,6,7,8,9,10,11];
   const have=months.filter(m=>MONTHLY_ACTIVITY[m]);
   if(sepSel!=='all' && !MONTHLY_ACTIVITY[sepSel]) sepSel=have.length?have[have.length-1]:'all';
   const opts=`<option value="all"${sepSel==='all'?' selected':''}>종합 (최종 누적)</option>`
