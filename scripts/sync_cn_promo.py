@@ -1,7 +1,9 @@
 #!/usr/bin/env python3
 """중국차 프로모션을 캠페인 한 줄로 만들어 ChoiceKit 합계에 넣음.
 
-  python3 scripts/sync_cn_promo.py --src <중국차 오더분석 xlsx>
+  python3 scripts/sync_cn_promo.py --src <중국차 오더분석 xlsx>     # 예전 237 CTR Code 기준 파일
+  (2026-12 부터는 BOM 기준 — scripts/sync_cn_bom.py 가 cn_promo.json 을 만들고
+   이 스크립트는 인자 없이 돌려 화면에 반영만 함)
   python3 scripts/sync_cn_promo.py                 # cn_promo.json 으로 반영만
   python3 scripts/sync_cn_promo.py ... --check
 
@@ -171,8 +173,11 @@ def main():
     # 권역 표의 '집계 대상'·'스코프 규칙' 칸이 비지 않게 scope 설명도 같이 넣음
     D.setdefault('scope_meta', {})['CN'] = {
         'label': '② 중국전용 품번 (중국차)',
-        'rule': '중국차 카탈로그 %d품번 중 중국 차종 전용만. ① 커버 전체(공용 포함)는 '
-                'ChoiceKit 대상 SKU 와 겹쳐 연관 오더에 더하지 않음.' % agg2['tgt_sku'],
+        'rule': (('중국차 제품리스트 BOM %d개 중 중국 차종 전용(ONLY) %d개만. ① 커버 전체(공용 포함)는 '
+                  'ChoiceKit 대상 SKU 와 겹쳐 연관 오더에 더하지 않음. 전년 동기는 2025 오더라인이 없어 미집계.'
+                  % (agg2.get('cover_bom') or 0, agg2['tgt_sku'])) if agg2.get('basis') == 'BOM' else
+                 ('중국차 카탈로그 %d품번 중 중국 차종 전용만. ① 커버 전체(공용 포함)는 '
+                  'ChoiceKit 대상 SKU 와 겹쳐 연관 오더에 더하지 않음.' % agg2['tgt_sku'])),
         'src': '카탈로그', 'n_list': agg2['tgt_sku'],
         'n_sku': max([r['cn26_sku'] for r in agg2['rows']] or [0]), 'share': None}
 
@@ -187,6 +192,8 @@ def main():
             'acts': 0, 'acts_run': 0, 'spans': [],
             'start': r['from'] + '-01', 'end': '2026-12-31',
             'obs_end': r['cut'], 'cut': r['cut'], 'started': started,
+            # 전년 오더라인이 없는 원장(BOM 기준)이면 전년·목표를 0 이 아니라 '미집계'로 보이게 표시
+            'noprev': bool(agg2.get('noprev')),
             'a25': r['cn25'], 'a26': r['cn26'],
             'all25': r['all25'], 'all26': r['all26'],
             'q25': r['cn25_q'], 'q26': r['cn26_q'],

@@ -35,12 +35,12 @@
  "drop_amt": 656896,
  "drop_ords": 1948,
  "cls": {
-  "증가": 161,
-  "감소": 121,
-  "신규": 132,
+  "증가": 137,
+  "감소": 111,
+  "신규": 127,
   "미전환": 6286,
-  "유지": 10,
-  "이탈": 16
+  "유지": 8,
+  "이탈": 9
  },
  "bundle": {
   "basis": "오더 번호가 없어 고객×주문일자를 오더 한 건으로 셈 · 중국차 프로모션은 원장이 따로라 여기서 빠짐",
@@ -59,9 +59,9 @@
   "new_amt_mix_pct": 95.0,
   "mixed_batch_amt": 695242
  },
- "new_amt": 38285,
- "up_amt": 133390,
- "dn_amt": -487798,
+ "new_amt": 62401,
+ "up_amt": 128400,
+ "dn_amt": -484427,
  "top": {
   "신규": [
    {
@@ -738,335 +738,270 @@
   {
    "p": "중국차 프로모션",
    "start": "2026-04",
-   "cut": "2026-10-26",
-   "n": 183,
-   "conv": 63,
-   "conv_prev": 43,
-   "new": 27,
-   "before": 10238.78,
-   "after": 19387.61,
-   "inc": 9148.83,
-   "yoy": 89.4,
-   "cust": 10,
+   "cut": "2026-11-30",
+   "n": 406,
+   "conv": 75,
+   "conv_prev": 0,
+   "new": 22,
+   "before": 0,
+   "after": 79282.23,
+   "inc": 79282.23,
+   "yoy": null,
+   "cust": 25,
    "region": [
     "LATAM",
     "MENA",
     "CIS"
    ],
-   "basis": "② 중국전용 품번 · 정가(USD) · 2026-04-01 ~ 2026-10-26 · 전년은 같은 날짜 구간",
-   "note": "품번 단위까지 집계됨 · 원장 중국차 오더분석 2026 r9",
+   "basis": "② 중국전용 BOM · 정가(USD) · 2026-04-01 ~ 2026-11-30 · 전년 라인 없음(신규 = 2025 까지 오더 이력이 없던 BOM)",
+   "note": "품번 단위까지 집계됨 · 원장 2026 Choice Kit 통합 · 중국차_2026_raw",
    "cls": {
-    "증가": 24,
-    "이탈": 7,
-    "신규": 27,
-    "유지": 2,
-    "감소": 10
+    "기존": 53,
+    "신규": 22
    },
-   "new_amt": 7540,
-   "up_amt": 4990,
-   "dn_amt": -3371,
+   "new_amt": 31656,
+   "up_amt": 0,
+   "dn_amt": 0,
    "top": {
-    "증가": [
+    "기존": [
      {
-      "sku": "CQ0896L",
-      "part": "CONTROL ARM",
-      "brand": "HAVAL",
+      "sku": "ROT2670",
+      "part": "OUTER TIE ROD",
+      "brand": "SAIC",
       "region": [
        "CIS",
        "LATAM"
       ],
-      "before": 82.08,
-      "after": 657.7,
-      "inc": 575.62,
-      "cust": 2,
-      "kind": "증가"
+      "before": 0,
+      "after": 8685.04,
+      "inc": 8685.04,
+      "cust": 5,
+      "kind": "기존"
      },
      {
-      "sku": "CQ0896R",
-      "part": "CONTROL ARM",
-      "brand": "HAVAL",
+      "sku": "ROT2671",
+      "part": "OUTER TIE ROD",
+      "brand": "SAIC",
       "region": [
        "CIS",
        "LATAM"
       ],
-      "before": 82.08,
-      "after": 657.7,
-      "inc": 575.62,
-      "cust": 2,
-      "kind": "증가"
+      "before": 0,
+      "after": 8685.04,
+      "inc": 8685.04,
+      "cust": 5,
+      "kind": "기존"
      },
      {
-      "sku": "CR1004",
+      "sku": "CBJ1297",
+      "part": "BALL JOINT",
+      "brand": "SAIC",
+      "region": [
+       "CIS",
+       "LATAM"
+      ],
+      "before": 0,
+      "after": 8494.72,
+      "inc": 8494.72,
+      "cust": 2,
+      "kind": "기존"
+     },
+     {
+      "sku": "CBH0540",
+      "part": "BUSH",
+      "brand": "MG",
+      "region": [
+       "CIS",
+       "LATAM",
+       "MENA"
+      ],
+      "before": 0,
+      "after": 1285.6,
+      "inc": 1285.6,
+      "cust": 11,
+      "kind": "기존"
+     },
+     {
+      "sku": "ROT2688",
+      "part": "OUTER TIE ROD",
+      "brand": "SAIC",
+      "region": [
+       "LATAM"
+      ],
+      "before": 0,
+      "after": 1187.2,
+      "inc": 1187.2,
+      "cust": 5,
+      "kind": "기존"
+     },
+     {
+      "sku": "ROT2689",
+      "part": "OUTER TIE ROD",
+      "brand": "SAIC",
+      "region": [
+       "LATAM"
+      ],
+      "before": 0,
+      "after": 1187.2,
+      "inc": 1187.2,
+      "cust": 5,
+      "kind": "기존"
+     },
+     {
+      "sku": "RIT1593",
+      "part": "INNER TIE ROD",
+      "brand": "WULING",
+      "region": [
+       "LATAM",
+       "MENA"
+      ],
+      "before": 0,
+      "after": 967.44,
+      "inc": 967.44,
+      "cust": 3,
+      "kind": "기존"
+     },
+     {
+      "sku": "RIT1586",
       "part": "INNER TIE ROD",
       "brand": "CHERY",
       "region": [
        "CIS",
        "LATAM"
       ],
-      "before": 330.3,
+      "before": 0,
       "after": 804.0,
-      "inc": 473.7,
+      "inc": 804.0,
       "cust": 4,
-      "kind": "증가"
+      "kind": "기존"
      },
      {
-      "sku": "CE1082L",
+      "sku": "ROT2622",
       "part": "OUTER TIE ROD",
       "brand": "CHERY",
       "region": [
+       "CIS",
        "LATAM"
       ],
-      "before": 80.6,
-      "after": 420.4,
-      "inc": 339.8,
+      "before": 0,
+      "after": 784.36,
+      "inc": 784.36,
       "cust": 3,
-      "kind": "증가"
+      "kind": "기존"
      },
      {
-      "sku": "CE1082R",
+      "sku": "ROT2623",
       "part": "OUTER TIE ROD",
       "brand": "CHERY",
       "region": [
+       "CIS",
        "LATAM"
       ],
-      "before": 80.6,
-      "after": 412.5,
-      "inc": 331.9,
+      "before": 0,
+      "after": 784.36,
+      "inc": 784.36,
       "cust": 3,
-      "kind": "증가"
-     },
-     {
-      "sku": "CE1080",
-      "part": "OUTER TIE ROD",
-      "brand": "CHERY",
-      "region": [
-       "LATAM"
-      ],
-      "before": 278.7,
-      "after": 555.68,
-      "inc": 276.98,
-      "cust": 3,
-      "kind": "증가"
-     },
-     {
-      "sku": "CS0054L",
-      "part": "SIDE ROD / TIE ROD ASSY",
-      "brand": "CHERY",
-      "region": [
-       "LATAM"
-      ],
-      "before": 159.0,
-      "after": 410.6,
-      "inc": 251.6,
-      "cust": 2,
-      "kind": "증가"
-     },
-     {
-      "sku": "CS0054R",
-      "part": "SIDE ROD / TIE ROD ASSY",
-      "brand": "CHERY",
-      "region": [
-       "LATAM"
-      ],
-      "before": 159.0,
-      "after": 410.6,
-      "inc": 251.6,
-      "cust": 2,
-      "kind": "증가"
-     },
-     {
-      "sku": "CB0659",
-      "part": "BALL JOINT",
-      "brand": "SOUEAST",
-      "region": [
-       "LATAM"
-      ],
-      "before": 151.2,
-      "after": 351.5,
-      "inc": 200.3,
-      "cust": 2,
-      "kind": "증가"
-     },
-     {
-      "sku": "CE1087L",
-      "part": "OUTER TIE ROD",
-      "brand": "CHERY",
-      "region": [
-       "LATAM"
-      ],
-      "before": 135.1,
-      "after": 309.8,
-      "inc": 174.7,
-      "cust": 2,
-      "kind": "증가"
-     }
-    ],
-    "이탈": [
-     {
-      "sku": "CB0671",
-      "part": "BALL JOINT",
-      "brand": "HAVAL / GREAT WALL",
-      "region": [
-       "LATAM"
-      ],
-      "before": 516.8,
-      "after": 0,
-      "inc": -516.8,
-      "cust": 2,
-      "kind": "이탈"
-     },
-     {
-      "sku": "CQ0897L",
-      "part": "CONTROL ARM",
-      "brand": "HAVAL",
-      "region": [
-       "LATAM"
-      ],
-      "before": 252.88,
-      "after": 0,
-      "inc": -252.88,
-      "cust": 1,
-      "kind": "이탈"
-     },
-     {
-      "sku": "CQ0897R",
-      "part": "CONTROL ARM",
-      "brand": "HAVAL",
-      "region": [
-       "LATAM"
-      ],
-      "before": 252.88,
-      "after": 0,
-      "inc": -252.88,
-      "cust": 1,
-      "kind": "이탈"
-     },
-     {
-      "sku": "CQ0893L",
-      "part": "CONTROL ARM",
-      "brand": "SOUEAST",
-      "region": [
-       "LATAM"
-      ],
-      "before": 249.76,
-      "after": 0,
-      "inc": -249.76,
-      "cust": 1,
-      "kind": "이탈"
-     },
-     {
-      "sku": "CQ0893R",
-      "part": "CONTROL ARM",
-      "brand": "SOUEAST",
-      "region": [
-       "LATAM"
-      ],
-      "before": 249.76,
-      "after": 0,
-      "inc": -249.76,
-      "cust": 1,
-      "kind": "이탈"
-     },
-     {
-      "sku": "CR1003",
-      "part": "INNER TIE ROD",
-      "brand": "CHERY",
-      "region": [
-       "LATAM"
-      ],
-      "before": 150.36,
-      "after": 0,
-      "inc": -150.36,
-      "cust": 2,
-      "kind": "이탈"
-     },
-     {
-      "sku": "CL0973",
-      "part": "STABILIZER LINK",
-      "brand": "HAVAL",
-      "region": [
-       "LATAM"
-      ],
-      "before": 140.4,
-      "after": 0,
-      "inc": -140.4,
-      "cust": 1,
-      "kind": "이탈"
+      "kind": "기존"
      }
     ],
     "신규": [
      {
-      "sku": "CE1095L",
-      "part": "OUTER TIE ROD",
-      "brand": "CHERY",
+      "sku": "CSL2560",
+      "part": "STABILIZER LINK",
+      "brand": "SAIC",
       "region": [
        "CIS",
        "LATAM"
       ],
       "before": 0,
-      "after": 784.36,
-      "inc": 784.36,
-      "cust": 3,
+      "after": 18152.84,
+      "inc": 18152.84,
+      "cust": 4,
       "kind": "신규"
      },
      {
-      "sku": "CE1095R",
+      "sku": "RIT1623",
+      "part": "INNER TIE ROD",
+      "brand": "SAIC",
+      "region": [
+       "CIS"
+      ],
+      "before": 0,
+      "after": 4947.55,
+      "inc": 4947.55,
+      "cust": 1,
+      "kind": "신규"
+     },
+     {
+      "sku": "ROT2668",
       "part": "OUTER TIE ROD",
-      "brand": "CHERY",
+      "brand": "SAIC",
       "region": [
        "CIS",
        "LATAM"
       ],
       "before": 0,
-      "after": 784.36,
-      "inc": 784.36,
+      "after": 1897.46,
+      "inc": 1897.46,
       "cust": 3,
       "kind": "신규"
      },
      {
-      "sku": "CB0675",
+      "sku": "ROT2669",
+      "part": "OUTER TIE ROD",
+      "brand": "SAIC",
+      "region": [
+       "CIS",
+       "LATAM"
+      ],
+      "before": 0,
+      "after": 1897.46,
+      "inc": 1897.46,
+      "cust": 3,
+      "kind": "신규"
+     },
+     {
+      "sku": "RIT1624",
+      "part": "INNER TIE ROD",
+      "brand": "SAIC",
+      "region": [
+       "CIS"
+      ],
+      "before": 0,
+      "after": 989.92,
+      "inc": 989.92,
+      "cust": 1,
+      "kind": "신규"
+     },
+     {
+      "sku": "CSL2647",
+      "part": "STABILIZER LINK",
+      "brand": "SAIC",
+      "region": [
+       "LATAM"
+      ],
+      "before": 0,
+      "after": 943.5,
+      "inc": 943.5,
+      "cust": 3,
+      "kind": "신규"
+     },
+     {
+      "sku": "CBJ1414",
       "part": "BALL JOINT",
-      "brand": "CHERY",
+      "brand": "CHANGAN",
       "region": [
-       "CIS",
-       "LATAM"
+       "LATAM",
+       "MENA"
       ],
       "before": 0,
-      "after": 554.9,
-      "inc": 554.9,
+      "after": 446.2,
+      "inc": 446.2,
       "cust": 3,
       "kind": "신규"
      },
      {
-      "sku": "CE1093L",
-      "part": "OUTER TIE ROD",
-      "brand": "CHERY",
-      "region": [
-       "CIS",
-       "LATAM"
-      ],
-      "before": 0,
-      "after": 537.16,
-      "inc": 537.16,
-      "cust": 4,
-      "kind": "신규"
-     },
-     {
-      "sku": "CE1093R",
-      "part": "OUTER TIE ROD",
-      "brand": "CHERY",
-      "region": [
-       "CIS",
-       "LATAM"
-      ],
-      "before": 0,
-      "after": 537.16,
-      "inc": 537.16,
-      "cust": 4,
-      "kind": "신규"
-     },
-     {
-      "sku": "CE1097L",
+      "sku": "ROT2627",
       "part": "OUTER TIE ROD",
       "brand": "MG",
       "region": [
@@ -1080,7 +1015,7 @@
       "kind": "신규"
      },
      {
-      "sku": "CE1097R",
+      "sku": "ROT2626",
       "part": "OUTER TIE ROD",
       "brand": "MG",
       "region": [
@@ -1094,21 +1029,7 @@
       "kind": "신규"
      },
      {
-      "sku": "CL0994",
-      "part": "STABILIZER LINK",
-      "brand": "CHERY",
-      "region": [
-       "CIS",
-       "LATAM"
-      ],
-      "before": 0,
-      "after": 326.14,
-      "inc": 326.14,
-      "cust": 3,
-      "kind": "신규"
-     },
-     {
-      "sku": "CB0677L",
+      "sku": "CBJ1395",
       "part": "BALL JOINT",
       "brand": "MG",
       "region": [
@@ -1116,219 +1037,61 @@
        "MENA"
       ],
       "before": 0,
-      "after": 310.92,
-      "inc": 310.92,
+      "after": 208.0,
+      "inc": 208.0,
       "cust": 2,
       "kind": "신규"
-     },
-     {
-      "sku": "CB0677R",
-      "part": "BALL JOINT",
-      "brand": "MG",
-      "region": [
-       "LATAM",
-       "MENA"
-      ],
-      "before": 0,
-      "after": 310.92,
-      "inc": 310.92,
-      "cust": 2,
-      "kind": "신규"
-     }
-    ],
-    "유지": [
-     {
-      "sku": "CE1081L",
-      "part": "OUTER TIE ROD",
-      "brand": "SOUEAST",
-      "region": [
-       "LATAM"
-      ],
-      "before": 264.0,
-      "after": 259.0,
-      "inc": -5.0,
-      "cust": 1,
-      "kind": "유지"
-     },
-     {
-      "sku": "CE1081R",
-      "part": "OUTER TIE ROD",
-      "brand": "SOUEAST",
-      "region": [
-       "LATAM"
-      ],
-      "before": 264.0,
-      "after": 259.0,
-      "inc": -5.0,
-      "cust": 1,
-      "kind": "유지"
-     }
-    ],
-    "감소": [
-     {
-      "sku": "CL0974",
-      "part": "STABILIZER LINK",
-      "brand": "CHERY",
-      "region": [
-       "LATAM"
-      ],
-      "before": 433.2,
-      "after": 102.95,
-      "inc": -330.25,
-      "cust": 1,
-      "kind": "감소"
-     },
-     {
-      "sku": "CL0975",
-      "part": "STABILIZER LINK",
-      "brand": "CHERY",
-      "region": [
-       "LATAM"
-      ],
-      "before": 430.38,
-      "after": 162.0,
-      "inc": -268.38,
-      "cust": 1,
-      "kind": "감소"
-     },
-     {
-      "sku": "CL0976L",
-      "part": "STABILIZER LINK",
-      "brand": "JAC",
-      "region": [
-       "LATAM"
-      ],
-      "before": 367.2,
-      "after": 138.2,
-      "inc": -229.0,
-      "cust": 2,
-      "kind": "감소"
-     },
-     {
-      "sku": "CL0976R",
-      "part": "STABILIZER LINK",
-      "brand": "JAC",
-      "region": [
-       "LATAM"
-      ],
-      "before": 367.2,
-      "after": 138.2,
-      "inc": -229.0,
-      "cust": 2,
-      "kind": "감소"
-     },
-     {
-      "sku": "CE1084L",
-      "part": "OUTER TIE ROD",
-      "brand": "CHERY",
-      "region": [
-       "LATAM"
-      ],
-      "before": 195.6,
-      "after": 87.92,
-      "inc": -107.68,
-      "cust": 1,
-      "kind": "감소"
-     },
-     {
-      "sku": "CE1084R",
-      "part": "OUTER TIE ROD",
-      "brand": "CHERY",
-      "region": [
-       "LATAM"
-      ],
-      "before": 195.6,
-      "after": 87.92,
-      "inc": -107.68,
-      "cust": 1,
-      "kind": "감소"
-     },
-     {
-      "sku": "CE1085",
-      "part": "OUTER TIE ROD",
-      "brand": "CHERY",
-      "region": [
-       "LATAM"
-      ],
-      "before": 134.2,
-      "after": 30.0,
-      "inc": -104.2,
-      "cust": 1,
-      "kind": "감소"
-     },
-     {
-      "sku": "CR1001",
-      "part": "INNER TIE ROD",
-      "brand": "CHERY",
-      "region": [
-       "LATAM"
-      ],
-      "before": 388.0,
-      "after": 309.4,
-      "inc": -78.6,
-      "cust": 3,
-      "kind": "감소"
-     },
-     {
-      "sku": "CR1002",
-      "part": "INNER TIE ROD",
-      "brand": "CHERY",
-      "region": [
-       "LATAM"
-      ],
-      "before": 206.4,
-      "after": 135.2,
-      "inc": -71.2,
-      "cust": 1,
-      "kind": "감소"
-     },
-     {
-      "sku": "CR0997",
-      "part": "INNER TIE ROD",
-      "brand": "CHERY",
-      "region": [
-       "LATAM"
-      ],
-      "before": 178.08,
-      "after": 145.6,
-      "inc": -32.48,
-      "cust": 1,
-      "kind": "감소"
      }
     ]
    },
    "by_brand": [
     {
-     "k": "CHERY",
-     "n": 34,
-     "new": 8,
-     "before": 5871.64,
-     "after": 11754.69,
-     "yoy": 100.2
+     "k": "SAIC",
+     "n": 12,
+     "new": 6,
+     "before": 0.0,
+     "after": 57781.73,
+     "yoy": null
     },
     {
-     "k": "HAVAL",
-     "n": 9,
+     "k": "CHERY",
+     "n": 29,
      "new": 0,
-     "before": 1937.22,
-     "after": 2897.66,
-     "yoy": 49.6
+     "before": 0.0,
+     "after": 11124.26,
+     "yoy": null
     },
     {
      "k": "MG",
-     "n": 13,
-     "new": 13,
+     "n": 17,
+     "new": 9,
      "before": 0.0,
-     "after": 2820.84,
+     "after": 4502.12,
+     "yoy": null
+    },
+    {
+     "k": "HAVAL",
+     "n": 6,
+     "new": 0,
+     "before": 0.0,
+     "after": 2897.66,
+     "yoy": null
+    },
+    {
+     "k": "WULING",
+     "n": 1,
+     "new": 0,
+     "before": 0.0,
+     "after": 967.44,
      "yoy": null
     },
     {
      "k": "SOUEAST",
-     "n": 5,
+     "n": 3,
      "new": 0,
-     "before": 1178.72,
+     "before": 0.0,
      "after": 869.5,
-     "yoy": -26.2
+     "yoy": null
     },
     {
      "k": "BYD",
@@ -1339,186 +1102,194 @@
      "yoy": null
     },
     {
-     "k": "JAC",
-     "n": 2,
-     "new": 0,
-     "before": 734.4,
-     "after": 276.4,
-     "yoy": -62.4
-    },
-    {
-     "k": "MG / SAIC",
+     "k": "CHANGAN",
      "n": 1,
      "new": 1,
      "before": 0.0,
-     "after": 208.0,
+     "after": 446.2,
      "yoy": null
     },
     {
-     "k": "HAVAL / GREAT WALL",
+     "k": "GEELY",
      "n": 1,
-     "new": 0,
-     "before": 516.8,
-     "after": 0.0,
-     "yoy": -100.0
+     "new": 1,
+     "before": 0.0,
+     "after": 132.8,
+     "yoy": null
     }
    ],
    "by_region": [
     {
      "k": "LATAM",
-     "n": 69,
-     "new": 26,
-     "before": 10238.78,
-     "after": 19193.21,
-     "yoy": 87.5
+     "n": 71,
+     "new": 18,
+     "before": 0.0,
+     "after": 73017.56,
+     "yoy": null
     },
     {
      "k": "CIS",
-     "n": 14,
+     "n": 24,
      "new": 6,
-     "before": 2072.76,
-     "after": 7882.93,
-     "yoy": 280.3
+     "before": 0.0,
+     "after": 63131.56,
+     "yoy": null
     },
     {
      "k": "MENA",
-     "n": 9,
-     "new": 9,
+     "n": 13,
+     "new": 7,
      "before": 0.0,
-     "after": 2359.94,
+     "after": 5191.98,
      "yoy": null
     }
    ],
    "by_part": [
     {
      "k": "OUTER TIE ROD",
-     "n": 28,
-     "new": 13,
-     "before": 2618.96,
-     "after": 8042.88,
-     "yoy": 207.1
-    },
-    {
-     "k": "INNER TIE ROD",
-     "n": 17,
-     "new": 6,
-     "before": 2719.4,
-     "after": 4628.1,
-     "yoy": 70.2
-    },
-    {
-     "k": "BALL JOINT",
-     "n": 11,
-     "new": 7,
-     "before": 1674.6,
-     "after": 3712.54,
-     "yoy": 121.7
-    },
-    {
-     "k": "CONTROL ARM",
-     "n": 6,
-     "new": 0,
-     "before": 1169.44,
-     "after": 1315.4,
-     "yoy": 12.5
+     "n": 30,
+     "new": 10,
+     "before": 0.0,
+     "after": 30776.84,
+     "yoy": null
     },
     {
      "k": "STABILIZER LINK",
-     "n": 6,
-     "new": 1,
-     "before": 1738.38,
-     "after": 867.49,
-     "yoy": -50.1
+     "n": 4,
+     "new": 3,
+     "before": 0.0,
+     "after": 19555.28,
+     "yoy": null
     },
     {
-     "k": "SIDE ROD / TIE ROD ASSY",
+     "k": "BALL JOINT",
+     "n": 13,
+     "new": 5,
+     "before": 0.0,
+     "after": 12735.06,
+     "yoy": null
+    },
+    {
+     "k": "INNER TIE ROD",
+     "n": 21,
+     "new": 4,
+     "before": 0.0,
+     "after": 12581.05,
+     "yoy": null
+    },
+    {
+     "k": "CONTROL ARM",
      "n": 2,
      "new": 0,
-     "before": 318.0,
+     "before": 0.0,
+     "after": 1315.4,
+     "yoy": null
+    },
+    {
+     "k": "BUSH",
+     "n": 1,
+     "new": 0,
+     "before": 0.0,
+     "after": 1285.6,
+     "yoy": null
+    },
+    {
+     "k": "TIE ROD",
+     "n": 2,
+     "new": 0,
+     "before": 0.0,
      "after": 821.2,
-     "yoy": 158.2
+     "yoy": null
+    },
+    {
+     "k": "LINK",
+     "n": 2,
+     "new": 0,
+     "before": 0.0,
+     "after": 211.8,
+     "yoy": null
     }
    ],
    "veh_by_region": {
     "LATAM": [
      {
-      "k": "CHERY Tiggo 8 2018",
-      "amt": 4032.31,
-      "n": 7
+      "k": "SAIC SAIL Ⅲ",
+      "amt": 2374.4,
+      "n": 2
      },
      {
-      "k": "CHERY Tiggo 7 2020",
-      "amt": 2908.7,
-      "n": 7
+      "k": "CHERY Arrizo3",
+      "amt": 2120.28,
+      "n": 6
      },
      {
-      "k": "CHERY Arrizo 3 2014 to 20",
-      "amt": 2282.28,
-      "n": 7
-     },
-     {
-      "k": "CHERY Omoda 5 2022",
-      "amt": 2176.35,
+      "k": "CHERY Tiggo8",
+      "amt": 2065.9,
       "n": 5
      },
      {
-      "k": "Haval H6 2020",
-      "amt": 1634.6,
-      "n": 3
+      "k": "SAIC SAIL",
+      "amt": 1657.3,
+      "n": 2
+     },
+     {
+      "k": "CHERY Omoda5",
+      "amt": 1555.3,
+      "n": 4
      }
     ],
     "CIS": [
      {
-      "k": "CHERY Tiggo 8 2018",
-      "amt": 3402.71,
-      "n": 5
-     },
-     {
-      "k": "CHERY Tiggo 7 2020",
-      "amt": 2679.55,
-      "n": 5
-     },
-     {
-      "k": "CHERY Omoda 5 2022",
-      "amt": 1875.55,
+      "k": "SAIC SAIC TRACKER",
+      "amt": 29009.18,
       "n": 4
      },
      {
-      "k": "Haval H6 2020",
-      "amt": 1634.6,
-      "n": 3
+      "k": "SAIC SAIC ONIX",
+      "amt": 15913.48,
+      "n": 2
      },
      {
-      "k": "CHERY Tiggo 2 2016",
-      "amt": 1531.6,
-      "n": 2
+      "k": "SAIC TRACKER (우즈벡)",
+      "amt": 4947.55,
+      "n": 1
+     },
+     {
+      "k": "SAIC TRACKER CHINA",
+      "amt": 989.92,
+      "n": 1
+     },
+     {
+      "k": "MG MG ZS",
+      "amt": 764.42,
+      "n": 1
      }
     ],
     "MENA": [
      {
-      "k": "MG ZS 2017",
-      "amt": 1554.94,
-      "n": 5
+      "k": "MG MG ZS",
+      "amt": 666.44,
+      "n": 6
      },
      {
-      "k": "MG 3 2011 to 24",
-      "amt": 936.0,
-      "n": 3
+      "k": "WULING Cortez",
+      "amt": 394.2,
+      "n": 1
      },
      {
-      "k": "MG 3 2017",
-      "amt": 936.0,
-      "n": 3
+      "k": "MG MG3",
+      "amt": 194.4,
+      "n": 1
      },
      {
-      "k": "MG 3 Xross 2011",
-      "amt": 936.0,
-      "n": 3
+      "k": "CHANGAN CS55 Plus",
+      "amt": 150.6,
+      "n": 1
      },
      {
-      "k": "MG ZS 2021",
-      "amt": 933.1,
-      "n": 3
+      "k": "MG MG EP EV",
+      "amt": 137.2,
+      "n": 2
      }
     ]
    },
@@ -1526,71 +1297,81 @@
     "LATAM": [
      {
       "k": "OUTER TIE ROD",
-      "amt": 8042.88,
-      "n": 28
+      "amt": 10779.6,
+      "n": 30
      },
      {
       "k": "INNER TIE ROD",
-      "amt": 4628.1,
-      "n": 17
+      "amt": 6026.34,
+      "n": 19
      },
      {
       "k": "BALL JOINT",
-      "amt": 3518.14,
-      "n": 10
-     },
-     {
-      "k": "CONTROL ARM",
-      "amt": 1315.4,
-      "n": 6
+      "amt": 3716.9,
+      "n": 12
      },
      {
       "k": "STABILIZER LINK",
-      "amt": 867.49,
-      "n": 6
+      "amt": 1942.1,
+      "n": 3
+     },
+     {
+      "k": "TIE ROD",
+      "amt": 821.2,
+      "n": 2
      }
     ],
     "CIS": [
      {
       "k": "OUTER TIE ROD",
-      "amt": 2643.04,
-      "n": 4
-     },
-     {
-      "k": "INNER TIE ROD",
-      "amt": 2315.85,
-      "n": 5
-     },
-     {
-      "k": "CONTROL ARM",
-      "amt": 1315.4,
-      "n": 2
-     },
-     {
-      "k": "BALL JOINT",
-      "amt": 1282.5,
-      "n": 2
+      "amt": 19553.84,
+      "n": 8
      },
      {
       "k": "STABILIZER LINK",
-      "amt": 326.14,
+      "amt": 17516.78,
+      "n": 3
+     },
+     {
+      "k": "BALL JOINT",
+      "amt": 8354.52,
+      "n": 3
+     },
+     {
+      "k": "INNER TIE ROD",
+      "amt": 6095.81,
+      "n": 7
+     },
+     {
+      "k": "BUSH",
+      "amt": 764.42,
       "n": 1
      }
     ],
     "MENA": [
      {
       "k": "BALL JOINT",
-      "amt": 1232.24,
-      "n": 5
-     },
-     {
-      "k": "OUTER TIE ROD",
-      "amt": 936.2,
-      "n": 3
+      "amt": 663.64,
+      "n": 6
      },
      {
       "k": "INNER TIE ROD",
-      "amt": 191.5,
+      "amt": 458.9,
+      "n": 2
+     },
+     {
+      "k": "OUTER TIE ROD",
+      "amt": 443.4,
+      "n": 3
+     },
+     {
+      "k": "STABILIZER LINK",
+      "amt": 96.4,
+      "n": 1
+     },
+     {
+      "k": "BUSH",
+      "amt": 42.3,
       "n": 1
      }
     ]
@@ -1599,56 +1380,82 @@
     "LATAM": [
      {
       "k": "CHERY",
-      "amt": 11754.69,
-      "n": 34
+      "amt": 10582.34,
+      "n": 29
      },
      {
-      "k": "HAVAL",
-      "amt": 2897.66,
-      "n": 9
+      "k": "SAIC",
+      "amt": 6921.6,
+      "n": 10
      },
      {
       "k": "MG",
-      "amt": 2626.44,
-      "n": 12
+      "amt": 2674.26,
+      "n": 16
+     },
+     {
+      "k": "HAVAL",
+      "amt": 2104.36,
+      "n": 6
      },
      {
       "k": "SOUEAST",
       "amt": 869.5,
-      "n": 5
-     },
-     {
-      "k": "BYD",
-      "amt": 560.52,
-      "n": 5
+      "n": 3
      }
     ],
     "CIS": [
      {
-      "k": "CHERY",
-      "amt": 5530.77,
-      "n": 9
+      "k": "SAIC",
+      "amt": 50860.13,
+      "n": 8
      },
      {
       "k": "HAVAL",
-      "amt": 2352.16,
+      "amt": 793.3,
       "n": 5
+     },
+     {
+      "k": "MG",
+      "amt": 764.42,
+      "n": 1
+     },
+     {
+      "k": "CHERY",
+      "amt": 541.92,
+      "n": 9
+     },
+     {
+      "k": "GEELY",
+      "amt": 36.4,
+      "n": 1
      }
     ],
     "MENA": [
      {
       "k": "MG",
-      "amt": 2151.94,
-      "n": 8
+      "amt": 1063.44,
+      "n": 10
      },
      {
-      "k": "MG / SAIC",
-      "amt": 208.0,
+      "k": "WULING",
+      "amt": 394.2,
+      "n": 1
+     },
+     {
+      "k": "CHANGAN",
+      "amt": 150.6,
+      "n": 1
+     },
+     {
+      "k": "GEELY",
+      "amt": 96.4,
       "n": 1
      }
     ]
    },
-   "rule": "RUS 제외 · 우크라이나는 EU · LATAM·MENA·CIS 만"
+   "rule": "RUS 제외 · 우크라이나는 EU · 중국 본토는 ASIA · LATAM·MENA·CIS 만",
+   "noprev": true
   }
  ],
  "aside": [
@@ -7524,10 +7331,10 @@
   "cover_pct": 45.6,
   "note": "캠페인 태그가 붙은 오더에 실제로 등장한 품번(합집합). 대상 SKU 지정 캠페인은 전환된 품번, 전 품목 캠페인은 오더가 난 품번 전부."
  },
- "tgt_all": 6839,
- "conv_all": 424,
- "before_all": 2073422.26,
- "after_all": 1757641.91,
- "delta_all": -315780.35,
- "yoy_all": -15.2
+ "tgt_all": 7062,
+ "conv_all": 436,
+ "before_all": 2063183.48,
+ "after_all": 1817536.53,
+ "delta_all": -245646.95,
+ "yoy_all": -11.9
 }

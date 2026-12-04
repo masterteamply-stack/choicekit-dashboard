@@ -435,12 +435,16 @@ def main():
                              part_by_region=K.get('part_by_region'),
                              brand_by_region=K.get('brand_by_region'),
                              basis=K.get('basis'), rule=K.get('rule'),
+                             # BOM 기준 원장은 2025 오더라인이 없다 — 화면이 '집행 전'을 0 이 아니라 미집계로 적게 함
+                             noprev=bool(K.get('noprev')),
                              note='품번 단위까지 집계됨 · 원장 %s' % K.get('src'))
                 else:
                     print('cn_sku_impact.json 이 cn_promo.json 과 어긋나 품번 단위는 붙이지 않음')
             _xe = D['extra'][-1]
             if _xe.get('cls'):
                 for k, v in (_xe['cls'] or {}).items():
+                    # 전년 라인이 없는 원장은 '기존'(증감 미상) 분류를 쓴다 — 전체 분류표에는 섞지 않음
+                    if k not in D['cls']: continue
                     D['cls'][k] = (D['cls'].get(k) or 0) + v
                 D['new_amt'] = (D['new_amt'] or 0) + (_xe.get('new_amt') or 0)
                 D['up_amt'] = (D['up_amt'] or 0) + (_xe.get('up_amt') or 0)
