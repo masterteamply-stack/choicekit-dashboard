@@ -1,70 +1,79 @@
 {
  "_readme": "ASIA Sell-out 원장(영업사원·매장·딜러 단위) 요약. 재생성: python3 scripts/sync_asia_trade.py --src <xlsx>",
  "_basis": "프로그램 단위 원장이라 한 고객사가 두 프로그램에 걸리면 같은 판매가 두 번 잡힘. 고객사 단위 합계(중복 제거)는 asia_sellout.json 을 봐야 함.",
- "src": "CTR_Trade_promotion_Nov_1111_updated.xlsx",
- "lines": 1520,
- "usd": 1083138.35,
+ "src": "2026_Choice_Kit_1204.xlsx",
+ "lines": 1621,
+ "usd": 1266307.36,
  "months": {
-  "2026-05": 195886.49,
-  "2026-06": 240029.72,
-  "2026-07": 275624.41,
-  "2026-08": 182130.65,
-  "2026-09": 163125.48,
-  "2026-10": 26147.28,
-  "2026-11": 194.32
+  "2026-05": 196563.26,
+  "2026-06": 240957.66,
+  "2026-07": 275707.83,
+  "2026-08": 181554.92,
+  "2026-09": 201590.67,
+  "2026-10": 169933.02,
+  "2026-11": 0.0
  },
  "programs": [
   {
    "k": "Sales Champion Award",
-   "usd": 825465.58,
-   "n": 476
+   "usd": 1000934.29,
+   "n": 550
   },
   {
    "k": "Order to Earn POSM",
-   "usd": 137850.56,
-   "n": 727
+   "usd": 137274.83,
+   "n": 726
   },
   {
    "k": "Long-Term Loyalty",
-   "usd": 119822.21,
-   "n": 317
+   "usd": 128098.24,
+   "n": 345
   }
  ],
  "levels": [
   {
    "k": "Sales Rep",
-   "usd": 642904.78,
-   "n": 234
+   "usd": 814589.09,
+   "n": 288
   },
   {
    "k": "Sub-dealer",
-   "usd": 207758.68,
-   "n": 361
+   "usd": 214348.06,
+   "n": 396
   },
   {
    "k": "Dealer",
-   "usd": 137531.11,
-   "n": 264
+   "usd": 143002.15,
+   "n": 277
   },
   {
    "k": "Store",
-   "usd": 94943.79,
-   "n": 661
+   "usd": 94368.06,
+   "n": 660
   }
  ],
  "customers": [
   {
    "k": "Mast",
-   "usd": 343309.82,
-   "n": 756,
+   "usd": 465484.42,
+   "n": 790,
    "levels": [
     "Sales Rep",
     "Store"
    ]
   },
   {
+   "k": "GTA",
+   "usd": 201268.15,
+   "n": 90,
+   "levels": [
+    "Dealer",
+    "Sales Rep"
+   ]
+  },
+  {
    "k": "GP",
-   "usd": 186053.62,
+   "usd": 187741.74,
    "n": 170,
    "levels": [
     "Dealer",
@@ -72,18 +81,9 @@
    ]
   },
   {
-   "k": "GTA",
-   "usd": 178951.27,
-   "n": 86,
-   "levels": [
-    "Dealer",
-    "Sales Rep"
-   ]
-  },
-  {
    "k": "Nam Bac",
-   "usd": 153141.13,
-   "n": 87,
+   "usd": 179758.23,
+   "n": 102,
    "levels": [
     "Sales Rep"
    ]
@@ -98,18 +98,26 @@
   },
   {
    "k": "CSH",
-   "usd": 26421.47,
-   "n": 85,
+   "usd": 30205.87,
+   "n": 105,
    "levels": [
     "Sub-dealer"
    ]
   },
   {
    "k": "PT Densocentra",
-   "usd": 25197.87,
-   "n": 119,
+   "usd": 28002.86,
+   "n": 134,
    "levels": [
     "Sub-dealer"
+   ]
+  },
+  {
+   "k": "Marboro",
+   "usd": 17706.76,
+   "n": 73,
+   "levels": [
+    "Dealer"
    ]
   },
   {
@@ -118,14 +126,6 @@
    "n": 10,
    "levels": [
     "Sub-dealer"
-   ]
-  },
-  {
-   "k": "Marboro",
-   "usd": 13923.84,
-   "n": 60,
-   "levels": [
-    "Dealer"
    ]
   },
   {
@@ -139,25 +139,53 @@
  ],
  "top_entities": [
   {
-   "k": "GTA",
+   "k": "Mast",
    "p": "Sales Champion Award",
    "level": "Sales Rep",
-   "name": "Cong",
-   "usd": 44583.86
+   "name": "Vũ Ngọc Hân",
+   "usd": 52565.99
   },
   {
    "k": "GTA",
    "p": "Sales Champion Award",
    "level": "Sales Rep",
    "name": "Hieu",
-   "usd": 43587.45
+   "usd": 51141.68
+  },
+  {
+   "k": "GTA",
+   "p": "Sales Champion Award",
+   "level": "Sales Rep",
+   "name": "Cong",
+   "usd": 50514.66
+  },
+  {
+   "k": "Mast",
+   "p": "Sales Champion Award",
+   "level": "Sales Rep",
+   "name": "Dương Ngữ",
+   "usd": 46466.34
+  },
+  {
+   "k": "Mast",
+   "p": "Sales Champion Award",
+   "level": "Sales Rep",
+   "name": "Vi Hoàng Vũ",
+   "usd": 40539.31
+  },
+  {
+   "k": "GTA",
+   "p": "Sales Champion Award",
+   "level": "Sales Rep",
+   "name": "Tuoi",
+   "usd": 33801.37
   },
   {
    "k": "Nam Bac",
    "p": "Sales Champion Award",
    "level": "Sales Rep",
    "name": "Hoài Cao Nguyên",
-   "usd": 31994.36
+   "usd": 33333.88
   },
   {
    "k": "GP",
@@ -174,46 +202,39 @@
    "usd": 28630.59
   },
   {
-   "k": "GTA",
-   "p": "Sales Champion Award",
-   "level": "Sales Rep",
-   "name": "Tuoi",
-   "usd": 28213.21
-  },
-  {
-   "k": "Mast",
-   "p": "Sales Champion Award",
-   "level": "Sales Rep",
-   "name": "Vi Hoàng Vũ",
-   "usd": 27299.62
-  },
-  {
-   "k": "Mast",
-   "p": "Sales Champion Award",
-   "level": "Sales Rep",
-   "name": "Dương Ngữ",
-   "usd": 23014.66
-  },
-  {
-   "k": "Mast",
-   "p": "Sales Champion Award",
-   "level": "Sales Rep",
-   "name": "Vũ Ngọc Hân",
-   "usd": 22479.79
-  },
-  {
    "k": "Nam Bac",
    "p": "Sales Champion Award",
    "level": "Sales Rep",
    "name": "Nguyễn Thanh Chánh",
-   "usd": 22205.8
+   "usd": 26627.5
   },
   {
    "k": "Nam Bac",
    "p": "Sales Champion Award",
    "level": "Sales Rep",
    "name": "Hoang Thanh Nga",
-   "usd": 20284.29
+   "usd": 23458.09
+  },
+  {
+   "k": "GTA",
+   "p": "Sales Champion Award",
+   "level": "Sales Rep",
+   "name": "Nam",
+   "usd": 22903.66
+  },
+  {
+   "k": "Mast",
+   "p": "Sales Champion Award",
+   "level": "Sales Rep",
+   "name": "Nguyễn Duy Mạnh",
+   "usd": 22347.71
+  },
+  {
+   "k": "Mast",
+   "p": "Sales Champion Award",
+   "level": "Sales Rep",
+   "name": "Dương Văn Khanh",
+   "usd": 21801.8
   },
   {
    "k": "GP",
@@ -223,13 +244,6 @@
    "usd": 20141.22
   },
   {
-   "k": "GTA",
-   "p": "Sales Champion Award",
-   "level": "Sales Rep",
-   "name": "Nam",
-   "usd": 19659.98
-  },
-  {
    "k": "Chuan Lam",
    "p": "Sales Champion Award",
    "level": "Sub-dealer",
@@ -237,46 +251,32 @@
    "usd": 19637.42
   },
   {
-   "k": "Nam Bac",
-   "p": "Sales Champion Award",
-   "level": "Sales Rep",
-   "name": "Lai Chí Lương",
-   "usd": 17739.85
-  },
-  {
    "k": "Mast",
    "p": "Sales Champion Award",
    "level": "Sales Rep",
-   "name": "Nguyễn Duy Mạnh",
-   "usd": 17368.78
-  },
-  {
-   "k": "GP",
-   "p": "Sales Champion Award",
-   "level": "Sales Rep",
-   "name": "วสุพงศ์ เทียนเวช",
-   "usd": 16946.11
-  },
-  {
-   "k": "GP",
-   "p": "Sales Champion Award",
-   "level": "Sales Rep",
-   "name": "อภิศักดิ์ ข่วงทิพย์",
-   "usd": 16322.93
+   "name": "Nguyễn Thành Nhân",
+   "usd": 19192.39
   },
   {
    "k": "Mast",
    "p": "Sales Champion Award",
    "level": "Sales Rep",
    "name": "Phạm Thanh Vy",
-   "usd": 16322.6
+   "usd": 19100.18
   },
   {
-   "k": "Chuan Lam",
+   "k": "Mast",
    "p": "Sales Champion Award",
-   "level": "Sub-dealer",
-   "name": "#1",
-   "usd": 16292.5
+   "level": "Sales Rep",
+   "name": "Phạm Thế Lượng",
+   "usd": 17827.35
+  },
+  {
+   "k": "Nam Bac",
+   "p": "Sales Champion Award",
+   "level": "Sales Rep",
+   "name": "Lai Chí Lương",
+   "usd": 17739.85
   }
  ]
 }

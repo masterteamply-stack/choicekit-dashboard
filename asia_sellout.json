@@ -1,6 +1,6 @@
 {
  "_readme": "ASIA Sell-out 원자료(고객사별 월별). 값 수정 후 `python3 scripts/sync_asia_sellout.py` 한 번이면 promo_dashboard_v10_6.html 의 const AO 가 갱신됨.",
- "source_file": "CTR_Trade_promotion_Nov_1111_updated.xlsx",
+ "source_file": "2026_Choice_Kit_1204.xlsx",
  "asof": "2026-10",
  "months": [
   "2026-05",
@@ -8,7 +8,8 @@
   "2026-07",
   "2026-08",
   "2026-09",
-  "2026-10"
+  "2026-10",
+  "2026-11"
  ],
  "target_src": "5.Sell-out by Customer · 고객사 요약(C) 표의 목표 합계",
  "target": 822901,
@@ -29,17 +30,18 @@
     61361,
     50438,
     56571,
-    18855,
+    57400,
+    84460,
     0
    ],
-   "usd": 249693,
-   "last": "2026-09",
+   "usd": 372698,
+   "last": "2026-10",
    "tgt": 246153.85,
    "si_tgt": 699952.02,
    "si_act": 443891.2,
    "period": "2026.05.01~10.31",
    "code": "200371",
-   "status": "Order to Earn POSM · Sales Champion Award · 자료 2026-09까지"
+   "status": "Order to Earn POSM · Sales Champion Award · 자료 2026-10까지"
   },
   {
    "k": "Nam Bac",
@@ -56,42 +58,17 @@
     30758,
     28551,
     32280,
+    26672,
     0
    ],
-   "usd": 153459,
-   "last": "2026-09",
+   "usd": 180131,
+   "last": "2026-10",
    "tgt": 246153.85,
    "si_tgt": 312021.0,
    "si_act": 244932.56,
    "period": "2026.05.01~10.31",
    "code": "200464",
-   "status": "Order to Earn POSM · Sales Champion Award · 자료 2026-09까지"
-  },
-  {
-   "k": "Chuan Lam",
-   "country": "필리핀",
-   "cur": "PHP",
-   "fx": 57.0,
-   "programs": [
-    "CTR Display & Visibility",
-    "Sales Champion Award"
-   ],
-   "m": [
-    0,
-    43105,
-    36898,
-    17237,
-    42954,
-    0
-   ],
-   "usd": 140194,
-   "last": "2026-09",
-   "tgt": 87719.3,
-   "si_tgt": 332551.65,
-   "si_act": 299620.9,
-   "period": "2026.06.01~10.31",
-   "code": "200241",
-   "status": "CTR Display & Visibility · Sales Champion Award · 자료 2026-09까지"
+   "status": "Order to Earn POSM · Sales Champion Award · 자료 2026-10까지"
   },
   {
    "k": "GTA",
@@ -108,20 +85,48 @@
     37760,
     24069,
     28981,
+    22363,
     0
    ],
-   "usd": 136326,
-   "last": "2026-09",
+   "usd": 158689,
+   "last": "2026-10",
    "tgt": 100000.0,
    "si_tgt": 179233.5,
-   "si_act": 285467.0,
+   "si_act": 285466.8,
    "period": "2026.05.01~10.31",
    "code": "289997",
    "codes": [
     "289997",
     "200770"
    ],
-   "status": "Order to Earn POSM · Sales Champion Award · 자료 2026-09까지"
+   "status": "Order to Earn POSM · Sales Champion Award · 자료 2026-10까지"
+  },
+  {
+   "k": "Chuan Lam",
+   "country": "필리핀",
+   "cur": "PHP",
+   "fx": 57.0,
+   "programs": [
+    "CTR Display & Visibility",
+    "Sales Champion Award"
+   ],
+   "m": [
+    0,
+    43105,
+    36898,
+    17237,
+    42954,
+    0,
+    0
+   ],
+   "usd": 140194,
+   "last": "2026-09",
+   "tgt": 87719.3,
+   "si_tgt": 332551.65,
+   "si_act": 299620.9,
+   "period": "2026.06.01~10.31",
+   "code": "200241",
+   "status": "CTR Display & Visibility · Sales Champion Award · 자료 2026-09까지"
   },
   {
    "k": "GP",
@@ -134,14 +139,15 @@
     "Sales Champion Award"
    ],
    "m": [
-    14869,
+    15571,
     19316,
     21720,
     20325,
     17536,
-    15621
+    15621,
+    0
    ],
-   "usd": 109387,
+   "usd": 110089,
    "last": "2026-10",
    "tgt": 32543.44,
    "si_tgt": 221329.5,
@@ -164,16 +170,17 @@
     8892,
     6017,
     4518,
+    3929,
     0
    ],
-   "usd": 27432,
-   "last": "2026-09",
+   "usd": 31361,
+   "last": "2026-10",
    "tgt": 15797.79,
    "si_tgt": 35591.0,
    "si_act": 39722.72,
    "period": "2026.05.01~10.31",
    "code": "200691",
-   "status": "Sales Champion Award · 자료 2026-09까지"
+   "status": "Sales Champion Award · 자료 2026-10까지"
   },
   {
    "k": "PT Densocentra",
@@ -189,15 +196,42 @@
     3824,
     3215,
     4751,
-    199
+    3198,
+    0
    ],
-   "usd": 25004,
+   "usd": 28003,
    "last": "2026-10",
    "tgt": 22567.16,
    "si_tgt": 116028.0,
-   "si_act": 49463.0,
+   "si_act": 49463.01,
    "period": "2026.05.01~11.30",
    "code": "288291",
+   "status": "Long-Term Loyalty · 자료 2026-10까지"
+  },
+  {
+   "k": "Marboro",
+   "country": "말레이시아",
+   "cur": "MYR",
+   "fx": 3.9,
+   "programs": [
+    "Long-Term Loyalty"
+   ],
+   "m": [
+    0,
+    4093,
+    3864,
+    3982,
+    2499,
+    3919,
+    0
+   ],
+   "usd": 18357,
+   "last": "2026-10",
+   "tgt": 12307.69,
+   "si_tgt": 107807.52,
+   "si_act": 50698.56,
+   "period": "2026.06.01~11.30",
+   "code": "200264",
    "status": "Long-Term Loyalty · 자료 2026-10까지"
   },
   {
@@ -214,41 +248,17 @@
     14855,
     0,
     0,
+    0,
     0
    ],
    "usd": 14855,
    "last": "2026-07",
    "tgt": 43859.65,
    "si_tgt": 66072.5,
-   "si_act": 13059.16,
+   "si_act": 36137.46,
    "period": "2026.06.01~10.31",
    "code": "200242",
    "status": "Sales Champion Award · 자료 2026-07까지"
-  },
-  {
-   "k": "Marboro",
-   "country": "말레이시아",
-   "cur": "MYR",
-   "fx": 3.9,
-   "programs": [
-    "Long-Term Loyalty"
-   ],
-   "m": [
-    0,
-    4093,
-    3864,
-    3982,
-    2499,
-    0
-   ],
-   "usd": 14438,
-   "last": "2026-09",
-   "tgt": 12307.69,
-   "si_tgt": 107807.52,
-   "si_act": 50698.56,
-   "period": "2026.06.01~11.30",
-   "code": "200264",
-   "status": "Long-Term Loyalty · 자료 2026-09까지"
   },
   {
    "k": "ATC",
@@ -261,6 +271,7 @@
    ],
    "m": [
     1131,
+    0,
     0,
     0,
     0,
@@ -290,13 +301,14 @@
     0,
     0,
     0,
+    0,
     0
    ],
    "usd": 0,
    "last": "",
    "tgt": 0.0,
    "si_tgt": 237640.0,
-   "si_act": 233651.9,
+   "si_act": 233769.1,
    "period": "2026.07.01~11.30",
    "code": "289248",
    "status": "CTR Display & Visibility · 자료 미수령"
@@ -315,13 +327,14 @@
     0,
     0,
     0,
+    0,
     0
    ],
    "usd": 0,
    "last": "",
    "tgt": 0.0,
    "si_tgt": 90827.0,
-   "si_act": 0.0,
+   "si_act": 51520.24,
    "period": "2026.07.01~11.30",
    "code": "200335",
    "status": "CTR Display & Visibility · 자료 미수령"

@@ -40,6 +40,16 @@ def rows_of(ws):
     return [list(r) for r in ws.iter_rows(values_only=True)]
 
 
+def sheet(wb, *names):
+    """시트 이름이 판마다 바뀜 — 2026-11 판은 '1.Performance Summary · 5.Sell-out by Customer ·
+    4.Raw Data', 2026-12 판은 '1.Performance by Program · 2.Performance by Customer · 5.Raw Data'.
+    앞 번호는 무시하고 이름으로 찾는다."""
+    low = {re.sub(r'^\d+\.\s*', '', n).strip().lower(): n for n in wb.sheetnames}
+    for n in names:
+        if n.lower() in low: return wb[low[n.lower()]]
+    sys.exit('시트를 찾지 못했음: %s (있는 시트: %s)' % (' / '.join(names), ', '.join(wb.sheetnames)))
+
+
 def header(G, key, limit=6):
     """머리글 행을 찾음 — 시트마다 제목 줄이 한두 개 있어 고정 위치로 보지 않음."""
     for i, r in enumerate(G[:limit]):
@@ -58,7 +68,7 @@ def main():
     wb = openpyxl.load_workbook(a.src, data_only=True)
 
     # ── 1) 프로그램 × 고객사
-    G = rows_of(wb['1.Performance Summary'])
+    G = rows_of(sheet(wb, 'Performance Summary', 'Performance by Program'))
     hi, h = header(G, 'Program')
     I = {k: h.index(k) for k in h if k}
     col = lambda r, *cands: next((r[I[c]] for c in cands if c in I and I[c] < len(r)), None)
@@ -87,7 +97,7 @@ def main():
     # ── 2) 고객사별 월별 (중복 걷어낸 값)
     # 이 시트에는 표가 여럿 있음(A 현지통화 · B USD · C 고객사 요약).
     # 이미 USD 로 환산된 B 표를 씀 — 환율을 우리가 다시 적용하지 않음.
-    G5 = rows_of(wb['5.Sell-out by Customer'])
+    G5 = rows_of(sheet(wb, 'Sell-out by Customer', 'Performance by Customer'))
     hi5 = next((i for i, r in enumerate(G5)
                 if r and any(str(x or '').strip() == 'Total (USD)' for x in r)), -1)
     if hi5 < 0: sys.exit("5.Sell-out by Customer 에서 'Total (USD)' 표를 찾지 못했음.")
@@ -146,7 +156,7 @@ def main():
         sys.exit("5.Sell-out by Customer 의 고객사 요약(C) 표를 찾지 못했음.")
 
     # ── 3) 원장(Raw Data) — 결과 탭의 상세
-    GR = rows_of(wb['4.Raw Data'])
+    GR = rows_of(sheet(wb, 'Raw Data'))
     hir, hr = header(GR, 'Customer', 8)
     K = {c: i for i, c in enumerate(hr) if c}
     need = ('Country', 'Customer', 'Program', 'Period', 'Level', 'Sales (USD)')
