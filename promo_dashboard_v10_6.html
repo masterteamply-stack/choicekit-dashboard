@@ -3053,6 +3053,24 @@ function monthSummary(A){
      +A.programs.map(pr=>`<tr><td style="text-align:left">${esc(pr.name)}</td><td class="num">$${nf(pr.amount)}</td><td class="num sub3">${nf(pr.orders)}</td><td class="num sub3">${nf(pr.pcs)}</td><td class="num sub3">${pr.custs}</td><td class="num sub3">${nf(pr.sku)}</td><td style="text-align:left;font-size:12px">${esc(pr.note||'')}</td></tr>`).join('')
      +`</tbody></table></div></div>`;
   }
+  /* 캠페인별 원장 마감이 제각각이라, 어느 캠페인이 어디까지 찼는지 같이 보여 준다.
+     월 리포트에서 '11월 수치'라고 적어 두면 전 권역이 11월인 줄 읽히기 때문. */
+  if(A.campTable&&typeof camps==='function'){
+    const cs=camps().slice().sort((x,y)=>(y.a26||0)-(x.a26||0));
+    const cut=c=>c.cut||((c.wins&&c.wins.length)?c.wins[c.wins.length-1][1]:'');
+    const yo=(x,y)=>x>0?`<span class="${cls((y-x)/x*100)}">${fmtPC((y-x)/x*100)}</span>`:(y>0?'<span class="pill na">신규</span>':'–');
+    h+=rhdr('캠페인별 현황','원장 마감일이 캠페인마다 다름 — 그 날짜까지의 누계임');
+    h+=`<div class="card"><div class="tblwrap"><table class="lts" style="font-size:12px"><thead><tr>`
+     +`<th>권역</th><th style="text-align:left">캠페인</th><th>원장 마감</th><th>전년</th><th>당해</th><th>YoY</th></tr></thead><tbody>`
+     +cs.map(c=>`<tr><td>${esc(c.region||'')}</td><td style="text-align:left">${esc(c.program||c.name||'')}</td>`
+       +`<td class="num sub3">${esc(cut(c))}</td><td class="num sub3">${fmtC(c.a25||0)}</td>`
+       +`<td class="num"><b>${fmtC(c.a26||0)}</b></td><td class="num">${yo(c.a25||0,c.a26||0)}</td></tr>`).join('')
+     +`</tbody></table></div></div>`;
+  }
+  if(A.skuBlock&&typeof skuImpactHTML==='function'){
+    const _sk=skuImpactHTML();
+    if(_sk) h+=rhdr('SKU 기반 오더 전환 효과','드롭다운과 무관한 고정 집계 — 가장 최근 원장 기준')+_sk;
+  }
   if(A.steerstar&&A.steerstar.length){
     h+=rhdr('SteerStar Ambassador','');
     const hasReg=A.steerstar.some(r=>r.region);
@@ -3945,6 +3963,7 @@ const NOVEMBER_ACTIVITY={_m:11,kind:'summary',generated_at:'캠페인 원장 ~20
    points:['ASIA Sell-out 09-25 · LATAM 09-21 · MENA 10-20 · NA 09-19 · KOREA 08-20 에서 각각 멈춰 있어 11월 캠페인 오더가 없음.',
      '전사 오더 원장(~2026-11-30)으로 보면 캠페인 대상 고객사 63곳의 11월 전 품목 오더는 $1,889,894 (전년 11월 $2,400,838 · -21.3%). 대상 SKU 기준이 아니라 참고용임.',
      'ASIA ChoiceKit 12개사의 11월 신규 오더는 Mast·ATC·CSH·SERI 4곳 $50,187 — 전년 11월 $341,611 대비 크게 낮음.']}],
+ campTable:true, skuBlock:true,
  steerstar:[
   {country:'호주',customer:'Kailos International',target:'$74,282',ytd:'$98,307',
    note:'미션 실적 $60,111 (80.9%)'},
