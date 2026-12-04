@@ -20,7 +20,9 @@
 import argparse, collections, csv, gzip, json, os, re
 
 HTML = 'promo_dashboard_v10_6.html'
-NORM = re.compile(r'[^A-Z0-9]+')
+# 한글을 지우면 국내 고객사 이름이 통째로 빈 문자열이 돼 엉뚱한 매출처에 전부 붙는다.
+# (세종파츠플러스가 국내 매출처 25곳 합계로 잡혀 있었음) 그래서 한글은 남긴다.
+NORM = re.compile(r'[^0-9A-Z\uac00-\ud7a3]+')
 norm = lambda s: NORM.sub('', (s or '').upper().replace('“', '"').replace('”', '"'))
 ALIAS = {'GTAVIETNAM': ['551-021']}      # 매출표에는 'CONG TY TNHH THUONG MAI GTA VIET NAM'
 
@@ -71,6 +73,7 @@ def main():
         """원장과 매출표의 이름 표기가 조금씩 다름. 앞이 길게 겹치면 같은 곳으로 보되,
         'SUPER REPUESTOS' 와 'Super Repuestos Honduras' 처럼 앞이 겹치는 다른 회사가
         있으므로 짧은 쪽 이름의 대부분을 덮을 때만 인정함."""
+        if not n: return None          # 이름이 통째로 날아간 경우는 맞추지 않는다
         if n in ALIAS: return ALIAS[n]
         if n in buyers: return buyers[n]
         best, bn = 0, None
