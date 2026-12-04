@@ -62,13 +62,30 @@ def fix_D(D):
     na['a25'] = na['all25'] = float(cum25); na['a26'] = na['all26'] = float(cum26); na['yoy'] = na['yoyA'] = yoy
     for x in na['mser']:
         if x['m'].startswith('2026'): x['cur'] = float(o26[int(x['m'][5:]) - 1])
+    # 원장이 뒤로 늘어나면 새 달을 덧붙이고 마감일도 마지막 오더일로 옮김
+    import calendar, datetime
+    have = {x['m'] for x in na['mser']}
+    for i in range(int(na['start'][5:7]) - 1, L):
+        ym = '2026-%02d' % (i + 1)
+        if ym not in have and o26[i]:
+            dd = calendar.monthrange(2026, i + 1)[1]
+            na['mser'].append({'m': ym, 'cur': float(o26[i]), 'prv': 0, 'yoy': None, 'days': dd, 'mdays': dd})
+    na['mser'].sort(key=lambda x: x['m'])
+    lod = src.get('last_order_date')
+    if lod and lod > (na.get('cut') or ''):
+        w0 = (na.get('wins') or [[na['start'], lod]])[0][0]
+        od = (datetime.date.fromisoformat(lod) - datetime.date.fromisoformat(w0)).days + 1
+        na.update(cut=lod, obs_end=lod, wins=[[w0, lod]], obs_days=od,
+                  progress=round(od / na['days'] * 100, 1) if na.get('days') else na.get('progress'))
     na['d26'] = float(sum(o26)); na['mo_ord'] = float(o26[L - 1])
     for r in D['cust_delta']:
         if r['name'].strip() == src['customer']: r['a25'] = float(cum25); r['a26'] = float(cum26)
 t = edit_json(t, 'D', fix_D)
 def fix_SS(SS):
     for r in SS['rows']:
-        if r['name'].strip() == src['customer']: r['yoy'] = round(yoy, 1)
+        if r['name'].strip() == src['customer']:
+            r['yoy'] = round(yoy, 1)
+            if 'o25' in r: r['o25'], r['o26'], r['last'] = cum25, cum26, L
 t = edit_json(t, 'SS', fix_SS)
 
 # CD.custs 의 lordco 도 같이 맞춤. sync_customer_orders.py 는 Sell-out 원장인 Lordco 를
