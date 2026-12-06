@@ -234,6 +234,12 @@ th .up{color:#7be3b8}
 :root[data-theme="dark"]{ --pos:var(--s1); --neg:var(--brand); }
 .kpis.k6{grid-template-columns:1.4fr repeat(5,1fr)}
 .kpis.k8{grid-template-columns:1.5fr repeat(3,1fr)}
+.kpis.k8.k8one{grid-template-columns:2.25fr 1.35fr 1.05fr 1.15fr .85fr .85fr;gap:8px}   /* 월간 리포트 핵심 지표 — 여섯 타일을 한 줄에 */
+.kpis.k8.k8one .tile{padding-left:12px;padding-right:12px}
+.kpis.k8.k8one .tile .val{font-size:clamp(17px,1.5vw,23px);white-space:nowrap}
+.kpis.k8.k8one .tile.hero .val{font-size:clamp(20px,1.95vw,29px)}
+.kpis.k8.k8one .tile .sub2{font-size:11.5px}
+@media(max-width:1280px){.kpis.k8.k8one{grid-template-columns:repeat(3,1fr)}}
 .kpis.keq{grid-template-columns:repeat(auto-fit,minmax(0,1fr))}
 .kpis.keq .tile{min-width:0}
 @media(max-width:1320px){.kpis.k6{grid-template-columns:repeat(3,1fr)}}
@@ -1567,6 +1573,38 @@ function lordcoCard(lo){const C25='var(--s1)',C26b='var(--brand)';
    +`</tbody></table></div></div><div><div class="sub3" style="margin:6px 0 2px">월별 오더 막대 (2025 vs 2026)</div>`
    +gbar(ML,[{name:'2025',color:C25,vals:lo.y25},{name:'2026',color:C26b,vals:lo.y26}],{W:500,H:220,delta:1,fmtV:v=>v?'$'+Math.round(v/1000)+'K':''})
    +`</div></div>`
+   +(()=>{const so=lo.sellout; if(!so) return '';
+     /* Lordco 매장 판매(Sell-out) — 오더·매출과 다른 자료. 수량이 원자료이고 금액은 매입가 환산 참고값. */
+     const W=ML.map((_,i)=>i).filter(i=>i>=so.first-1&&i<so.last), n=x=>(x||0).toLocaleString();
+     const qy=so.qcum25?(so.qcum26/so.qcum25-1)*100:null;
+     /* 2025 는 입점 초기라 첫 넉 달 판매가 거의 없음 — 판매가 자리 잡은 7월부터 따로 봄 */
+     const H2=W.filter(i=>i>=6), h25=H2.reduce((a,i)=>a+(so.q25[i]||0),0), h26=H2.reduce((a,i)=>a+(so.q26[i]||0),0), hy=h25?(h26/h25-1)*100:null;
+     const cd=so.cut?`${+so.cut.slice(5,7)}/${+so.cut.slice(8)}`:'';
+     return `<h4 class="soh">Sell-out · Lordco 매장 판매 수량 (${so.first}~${so.last}월)</h4>`
+      +`<p class="note fn" style="margin:2px 0 8px;padding-left:0;color:var(--muted)">Lordco 가 보낸 매장 판매 원자료(${esc(so.src)}) · ~${esc(so.cut)} · 위 오더(Lordco → CTR 발주)와 다른 자료임. 금액 열이 없어 수량으로 보고, 환산 금액은 수량 × Lordco 매입가(UnitCost · USD)로 낸 참고값임.</p>`
+      +kgrid([{lab:`Sell-out 수량 (${so.first}~${so.last}월 · 전년 → 당해)`,hero:true,
+          val:`${n(so.qcum25)} <span style="color:var(--muted);font-weight:400">→</span> ${n(so.qcum26)}`,
+          sub:`전년 대비 <span class="${cls(qy)}">${fmtPC(qy)}</span> · 2025 는 3~6월이 입점 초기`},
+        {lab:`${H2.length?H2[0]+1:7}~${so.last}월만 비교`,val:fmtPC(hy),cls:hy>=0?'up':'dn',sub:`${n(h25)} → ${n(h26)}개 · 판매가 자리 잡은 뒤 같은 구간`},
+        {lab:'매입가 환산 금액',val:`${fmtC(so.vcum25)} <span style="color:var(--muted);font-weight:400">→</span> ${fmtC(so.vcum26)}`,sub:`판매 품번 ${n(so.n25)} → ${n(so.n26)}종`},
+        {lab:'Lordco 재고 (QOH)',val:n(so.inv.qoh)+'개',sub:`재고 품번 ${n(so.inv.stocked)}종 · 재고액 ${fmtC(so.inv.val)} · 최근 12개월 판매 ${n(so.inv.m12)}개`}],'k4')
+      +`<div class="grid2"><div><div class="sub3" style="margin:6px 0 2px">월별 Sell-out 수량 · 전년 대비</div>`
+      +`<div class="tblwrap"><table class="lts" style="font-size:12px"><thead><tr><th>월</th><th>2025</th><th>2026</th><th>증감</th><th>환산 금액 25→26</th></tr></thead><tbody>`
+      +ML.map((mn,i)=>{const a=so.q25[i],b=so.q26[i]; if(a==null&&b==null) return '';
+         const part=(i===so.last-1&&cd);
+         return `<tr><td style="text-align:left">${mn}${part?`<div class="sub3" style="font-size:10px;font-weight:400">~${cd}</div>`:''}</td>
+           <td class="num sub3">${a==null?'–':n(a)}</td><td class="num">${b==null?'<span class="sub3">미도래</span>':n(b)}</td>
+           <td class="num">${a!=null&&b!=null?`<span class="${cls(b-a)}">${(b-a>=0?'+':'')+n(b-a)}</span>`:'<span class="sub3">–</span>'}</td>
+           <td class="num sub3">${so.v25[i]==null?'–':fmtC(so.v25[i])} → ${so.v26[i]==null?'–':fmtC(so.v26[i])}</td></tr>`;}).join('')
+      +`<tr style="border-top:2px solid var(--ring)"><td><b>${so.first}~${so.last}월 동기</b></td><td class="num sub3"><b>${n(so.qcum25)}</b></td><td class="num"><b>${n(so.qcum26)}</b></td><td class="num"><span class="${cls(qy)}"><b>${fmtPC(qy)}</b></span></td><td class="num sub3"><b>${fmtC(so.vcum25)} → ${fmtC(so.vcum26)}</b></td></tr>`
+      +`</tbody></table></div></div><div><div class="sub3" style="margin:6px 0 2px">월별 Sell-out 수량 막대 (2025 vs 2026)</div>`
+      +gbar(ML,[{name:'2025',color:C25,vals:so.q25.map(x=>x||0)},{name:'2026',color:C26b,vals:so.q26.map(x=>x||0)}],{W:500,H:220,fmtV:v=>v?(v>=1000?(v/1000).toFixed(1)+'K':String(v)):''})
+      +`<div class="sub3" style="margin:10px 0 2px">많이 팔린 품번 · ${so.first}~${so.last}월 수량</div>`
+      +`<div class="tblwrap"><table class="lts" style="font-size:12px"><thead><tr><th style="text-align:left">품번</th><th style="text-align:left">품목</th><th>2025</th><th>2026</th></tr></thead><tbody>`
+      +(so.top||[]).map(t=>`<tr><td style="text-align:left"><b>${esc(t.ctr||t.p)}</b></td><td style="text-align:left">${esc(t.d)}</td><td class="num sub3">${n(t.q25)}</td><td class="num">${n(t.q26)}</td></tr>`).join('')
+      +`</tbody></table></div>`
+      +`<p class="note fn" style="margin:4px 0 0;padding-left:0;color:var(--muted)">제품 그룹 ${(so.pg||[]).map(g=>`${esc(g.k)} ${n(g.q25)} → ${n(g.q26)}`).join(' · ')} · 재고는 있는데 최근 12개월 판매가 없는 품번 ${n(so.inv.nosale)}종</p>`
+      +`</div></div>`;})()
    +`<h4 class="soh">월별 매출 · 전년 1:1 (출하·청구 기준)</h4>`
    /* 2025 매출이 음수인 건 유치 lift 가 그해 매출에서 차감됐기 때문임.
       따로 박스를 세우지 않고 표 위에 한 줄로만 적음 — 표 안의 'lift 차감' 표시가 어느 달인지 알려 줌. */
@@ -2676,7 +2714,7 @@ const SEPTEMBER_ACTIVITY = {
     steerstar:{
       refatrix:{ order_2025:33527.07, order_2026:114595.62, yoy:2.418, survey_count:157, survey_note:"RUJAC 전시회 현장 설문 157건 집계 완료", rujac:{"n":157,"aware_none":56,"after_pos":69,"ds":80,"factors":[{"l":"품질 / 내구성","p":64},{"l":"가격","p":27},{"l":"재고 가용성","p":17},{"l":"보증","p":11},{"l":"정확한 적합성","p":10}],"motiv":[{"l":"경쟁력 있는 가격","p":45},{"l":"검증된 품질","p":43},{"l":"보증","p":17},{"l":"정비사 추천","p":7}],"support":[{"l":"기술 교육","p":38},{"l":"카탈로그","p":25},{"l":"샘플","p":13},{"l":"보증","p":13},{"l":"설치 영상","p":10}],"promo":[{"l":"교육","p":27},{"l":"제품 시연","p":25},{"l":"할인","p":15},{"l":"패키지 프로모션","p":14},{"l":"인센티브 / 사은품","p":13},{"l":"무료 샘플","p":10}],"problem":[{"l":"낮은 내구성","p":38},{"l":"소음 / 진동","p":27},{"l":"일관되지 않은 품질","p":12}],"exp15":62} },
       brabham:{ order_2025:80488.13, order_2026:70268.22, yoy:-0.127, issue:"INMETRO 인증 미확보로 Survey / 판매 제한",
-        status:"9월 Shock Absorber INMETRO 인증 절차 착수 · 연말까지 진행 상황 확인" }, lordco:{"y25":[0,0,337496,0,16663,44776,0,22462,0,0,54465,92935],"y26":[32631,0,0,31435,35803,0,38691,42277,17184,0,56512,0],"s25":[52482,-87387,0,2480,0,35454,32273,-569,-258247,97702,-711,-9025],"s26":[0,36345,172993,77516,46215,-2599,71339,-1427,78057,-1580,0,0],"q25":[6827,0,0,364,0,47714,1966,8,0,10847,0,0],"q26":[0,2667,16399,6437,3917,0,5702,0,5942,0,0,0],"last26":11,"cum25":475862,"cum26":254533,"slast26":9,"scum25":-223514,"scum26":478439,"qcum25":56879,"qcum26":41064,"annual25":568797,"sannual25":-135548,"ytd26":254533,"prod":[{"k":"CONTROL ARM","y25":224121,"y26":139636,"d":-84485},{"k":"OUTER TIE ROD","y25":90349,"y26":28931,"d":-61418},{"k":"STABILIZER LINK","y25":110042,"y26":55038,"d":-55004},{"k":"INNER TIE ROD","y25":48798,"y26":6906,"d":-41892},{"k":"BALL JOINT","y25":60875,"y26":20397,"d":-40478},{"k":"BUSH","y25":24146,"y26":1673,"d":-22473},{"k":"ASSIST ARM","y25":4120,"y26":706,"d":-3414},{"k":"TIE ROD","y25":3783,"y26":428,"d":-3355},{"k":"LINK","y25":1114,"y26":221,"d":-893},{"k":"IDLER ARM","y25":982,"y26":244,"d":-738},{"k":"SHOCK ABSORBER MOUNT","y25":465,"y26":352,"d":-113}],"note_sales":"2025 매출 합계가 마이너스인 것은 Lordco 를 유치하면서 지급한 lift(입점·판매 장려금)가 그해 매출에서 차감 반영됐기 때문임. 출하가 없었다는 뜻이 아니라, 그해 출하액보다 차감액이 커서 합계가 음수로 남은 것임. 그래서 2025 를 기준으로 한 증감률은 뜻이 없고, 금액은 2026 실적과 매출 수량으로 봐야 함.","lift_m25":[2,9,11,12],"lift25":-355370,"ship25":220391,"note_oct26":"2026-10 은 Lordco 오더·매출 모두 발생하지 않음. 원장에 남은 10월 매출 -1,580 은 지난 달 건의 정산 조정이라 실적으로 보지 않고, 매출 비교 구간은 1~9월로 둠. 오더는 SAP 수주오더(정가 USD) 기준 1~11월이고 11월에 3건 $56,512 가 들어옴 — 매출 파일과 기준이 달라 오더와 매출 금액을 나란히 비교하지 않음."} } },
+        status:"9월 Shock Absorber INMETRO 인증 절차 착수 · 연말까지 진행 상황 확인" }, lordco:{"y25":[0,0,337496,0,16663,44776,0,22462,0,0,54465,92935],"y26":[32631,0,0,31435,35803,0,38691,42277,17184,0,56512,0],"s25":[52482,-87387,0,2480,0,35454,32273,-569,-258247,97702,-711,-9025],"s26":[0,36345,172993,77516,46215,-2599,71339,-1427,78057,-1580,0,0],"q25":[6827,0,0,364,0,47714,1966,8,0,10847,0,0],"q26":[0,2667,16399,6437,3917,0,5702,0,5942,0,0,0],"last26":11,"cum25":475862,"cum26":254533,"slast26":9,"scum25":-223514,"scum26":478439,"qcum25":56879,"qcum26":41064,"annual25":568797,"sannual25":-135548,"ytd26":254533,"prod":[{"k":"CONTROL ARM","y25":224121,"y26":139636,"d":-84485},{"k":"OUTER TIE ROD","y25":90349,"y26":28931,"d":-61418},{"k":"STABILIZER LINK","y25":110042,"y26":55038,"d":-55004},{"k":"INNER TIE ROD","y25":48798,"y26":6906,"d":-41892},{"k":"BALL JOINT","y25":60875,"y26":20397,"d":-40478},{"k":"BUSH","y25":24146,"y26":1673,"d":-22473},{"k":"ASSIST ARM","y25":4120,"y26":706,"d":-3414},{"k":"TIE ROD","y25":3783,"y26":428,"d":-3355},{"k":"LINK","y25":1114,"y26":221,"d":-893},{"k":"IDLER ARM","y25":982,"y26":244,"d":-738},{"k":"SHOCK ABSORBER MOUNT","y25":465,"y26":352,"d":-113}],"note_sales":"2025 매출 합계가 마이너스인 것은 Lordco 를 유치하면서 지급한 lift(입점·판매 장려금)가 그해 매출에서 차감 반영됐기 때문임. 출하가 없었다는 뜻이 아니라, 그해 출하액보다 차감액이 커서 합계가 음수로 남은 것임. 그래서 2025 를 기준으로 한 증감률은 뜻이 없고, 금액은 2026 실적과 매출 수량으로 봐야 함.","lift_m25":[2,9,11,12],"lift25":-355370,"ship25":220391,"note_oct26":"2026-10 은 Lordco 오더·매출 모두 발생하지 않음. 원장에 남은 10월 매출 -1,580 은 지난 달 건의 정산 조정이라 실적으로 보지 않고, 매출 비교 구간은 1~9월로 둠. 오더는 SAP 수주오더(정가 USD) 기준 1~11월이고 11월에 3건 $56,512 가 들어옴 — 매출 파일과 기준이 달라 오더와 매출 금액을 나란히 비교하지 않음.","sellout":{"src":"Lordco_L12_QOH_RAWdata_rec_102926.xlsx","cut":"2026-10-27","first":3,"last":10,"basis":"Lordco 매장 판매 수량(Sell-out) · 금액은 수량 × UnitCost(USD · Lordco 매입가) 환산 참고값","q25":[null,null,96,126,90,239,1531,2629,2530,3494,3094,2310],"q26":[2372,2100,2771,3371,3908,3971,3299,3215,3081,2696,null,null],"v25":[null,null,1102,1316,1215,2219,18251,31122,31907,43183,38472,27095],"v26":[28644,24819,31630,38740,49400,48540,39314,37729,36427,32945,null,null],"qcum25":10735,"qcum26":26312,"vcum25":130315,"vcum26":314725,"pg":[{"k":"CCH","q25":8836,"q26":21803},{"k":"CCA","q25":1899,"q26":4509}],"n25":853,"n26":951,"top":[{"p":"CTRCL0284","ctr":"CL0284","d":"Stabilizer Bar Link Kit","g":"CCH","q25":156,"q26":311},{"p":"CTRCL0538","ctr":"CL0538","d":"Stabilizer Bar Link Kit","g":"CCH","q25":102,"q26":255},{"p":"CTRCL0410","ctr":"CL0410","d":"Stabilizer Bar Link Kit","g":"CCH","q25":132,"q26":227},{"p":"CTRCL0120","ctr":"CL0120","d":"Stabilizer Bar Link Kit","g":"CCH","q25":104,"q26":215},{"p":"CTRCL0195","ctr":"CL0195","d":"Stabilizer Bar Link Kit","g":"CCH","q25":101,"q26":207},{"p":"CTRCL0477","ctr":"CL0477","d":"Stabilizer Bar Link Kit","g":"CCH","q25":93,"q26":184},{"p":"CTRCB0355","ctr":"CB0355","d":"Ball Joint","g":"CCH","q25":74,"q26":173},{"p":"CTRCB0208","ctr":"CB0208","d":"Ball Joint","g":"CCH","q25":68,"q26":172},{"p":"CTRCL0037","ctr":"CL0037","d":"Stabilizer Bar Link Kit","g":"CCH","q25":167,"q26":168},{"p":"CTRCL0557","ctr":"CL0557","d":"Stabilizer Bar Link Kit","g":"CCH","q25":55,"q26":167}],"inv":{"listed":5528,"stocked":1042,"qoh":60723,"val":589637,"m12":36930,"sold12":982,"nosale":70}}} } },
   action_plan:[
     {region:"CIS", action:"Free Replacement Event / Tech Seminar 진행 (3개사 확정)", owner:"**Complex Auto** · Tech Seminar - **Bauten** · **Alliance Motors**", kpi:"행사 일정 확정 · Catalogue 후속 반응 · 오더 전환", timing:"11월"},
     {region:"CIS", action:"Mechanic Support Kits 입고 및 고객사 컨테이너 발송", owner:"CIS 리테일 고객사", kpi:"발송 고객사 · 도착 일정 · 현장 활용", timing:"10월"},
@@ -3204,7 +3242,7 @@ function cisOct(){
        `Asian ${fmtC(CQ.a25)} → ${fmtC(CQ.a26)} · European ${fmtC(CQ.e25)} → ${fmtC(CQ.e26)}`,1)
     +cisTile('오더 집계 고객',`${CQ.n}개사`,
        `4개국 · 상위 5곳이 ${CQ.t26?(CQ.list.slice(0,5).reduce((a,o)=>a+o.t26,0)/CQ.t26*100).toFixed(1):'–'}%`)
-    +cisTile('오더 발생 SKU',`${C.n_sku}<span style="font-size:15px;color:var(--muted);font-weight:400"> / ${TN}종</span>`,`대상 SKU 전환율 ${cisConv(C.n_sku,TN)}` + `${C.n_sku>TG?` · 대상 외 ${C.n_sku-TG}종 포함`:''}` + `<br>Asian ${C.target.A.got}/${C.target.A.n} · European ${C.target.E.got}/${C.target.E.n}`)
+    +cisTile('오더 발생 SKU',`${C.n_sku}<span style="font-size:15px;color:var(--muted);font-weight:400"> / ${TN}종</span>`,`대상 SKU 전환율 ${cisConv(C.n_sku,TN)}` + `${C.n_sku>TG?` · 대상 외 ${C.n_sku-TG}종 포함`:''}` + `<br>Asian ${C.target.A.got}/${C.target.A.n} (${cisConv(C.target.A.got,C.target.A.n)}) · European ${C.target.E.got}/${C.target.E.n} (${cisConv(C.target.E.got,C.target.E.n)})`)
     +cisTile('Mechanic Kit 지원',`${C.kit.kpi.cust}개사`,`${CISQ(C.kit.kpi.total_set)}세트 · 11월부터 발송 예정`)
     +cisTile('Catalogue 다운로드',CISQ(C.cat.rows[1][2]),`웹사이트 조회 ${CISQ(C.cat.rows[0][2])} · 콘텐츠 ${esc(C.cat.sns_oct)}`+(C.ads?`<br>Meta 광고 클릭 ${CISQ(C.ads.tot.clk)} · CTR ${C.ads.tot.ctr}%`:''))
     +`</div>`;
@@ -3982,9 +4020,8 @@ function octMonth(A){
        return _t ? {lab:_t.lab, val:_t.n.toLocaleString()+'종', sub:_t.sub}
                  : {lab:'캠페인 연관 오더 발생 SKU', val:_gosku.toLocaleString()+'종',
                     sub:'캠페인별 합 · 한 품번이 두 캠페인에 걸리면 두 번 셈'};})(),
-     {lab:'순증액',val:fmtC(_g26-_g25)},
-     {lab:'집행 캠페인',val:`${Tov.run} / ${Tov.n}`,sub:`대상 고객 ${Tov.cust.size.toLocaleString()}곳`},
-     {lab:'성장 권역',val:`${_gr.filter(r=>r.a26>r.a25).length} / ${_gr.length}`}].filter(Boolean),'k8')
+     {lab:'순증액',val:fmtC(_g26-_g25),sub:`연관 오더 당해 − 전년<br>전년보다 늘어난 금액`},
+     {lab:'집행 캠페인',val:`${Tov.run} / ${Tov.n}`,sub:`대상 고객 ${Tov.cust.size.toLocaleString()}곳`}].filter(Boolean),'k8 k8one')
    +`<div style="margin:12px 0 0"></div>`
    +campTable()
    +`</div>`;

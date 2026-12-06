@@ -33,7 +33,9 @@ lo = {'y25': o25, 'y26': o26, 's25': s25, 's26': s26, 'q25': q25, 'q26': q26, 'l
       # 2025 매출이 음수인 까닭 — 유치 당시 지급한 lift 가 매출에서 차감된 것
       'note_sales': src.get('note_sales', ''), 'lift_m25': src.get('lift_months25', []),
       'lift25': src.get('lift_sum25', 0), 'ship25': src.get('ship_sum25', 0),
-      'note_oct26': src.get('note_oct26', '')}
+      'note_oct26': src.get('note_oct26', ''),
+      # Lordco 매장 판매(Sell-out) 수량 · 재고 — scripts/sync_lordco_sellout.py 가 채움
+      'sellout': src.get('sellout')}
 # lordco:{...} 는 키가 늘어도 깨지지 않게 괄호를 세어 끝을 찾음
 def _obj_end(s, i):
     d = 0; q = None; j = i

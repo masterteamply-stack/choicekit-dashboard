@@ -175,5 +175,177 @@
  "note_oct26": "2026-10 은 Lordco 오더·매출 모두 발생하지 않음. 원장에 남은 10월 매출 -1,580 은 지난 달 건의 정산 조정이라 실적으로 보지 않고, 매출 비교 구간은 1~9월로 둠. 오더는 SAP 수주오더(정가 USD) 기준 1~11월이고 11월에 3건 $56,512 가 들어옴 — 매출 파일과 기준이 달라 오더와 매출 금액을 나란히 비교하지 않음.",
  "last_order_date": "2026-11-24",
  "order_source_file": "Lordco_2026_수주오더.xlsx",
- "order_basis": "SAP 수주오더 · 정가(USD) · 생성일 기준 (2026-12 전환 — 그 전에는 Lordco Order & Sales data 의 오더 금액을 썼고 같은 달이 약 1.7배였음)"
+ "order_basis": "SAP 수주오더 · 정가(USD) · 생성일 기준 (2026-12 전환 — 그 전에는 Lordco Order & Sales data 의 오더 금액을 썼고 같은 달이 약 1.7배였음)",
+ "sellout": {
+  "src": "Lordco_L12_QOH_RAWdata_rec_102926.xlsx",
+  "cut": "2026-10-27",
+  "first": 3,
+  "last": 10,
+  "basis": "Lordco 매장 판매 수량(Sell-out) · 금액은 수량 × UnitCost(USD · Lordco 매입가) 환산 참고값",
+  "q25": [
+   null,
+   null,
+   96,
+   126,
+   90,
+   239,
+   1531,
+   2629,
+   2530,
+   3494,
+   3094,
+   2310
+  ],
+  "q26": [
+   2372,
+   2100,
+   2771,
+   3371,
+   3908,
+   3971,
+   3299,
+   3215,
+   3081,
+   2696,
+   null,
+   null
+  ],
+  "v25": [
+   null,
+   null,
+   1102,
+   1316,
+   1215,
+   2219,
+   18251,
+   31122,
+   31907,
+   43183,
+   38472,
+   27095
+  ],
+  "v26": [
+   28644,
+   24819,
+   31630,
+   38740,
+   49400,
+   48540,
+   39314,
+   37729,
+   36427,
+   32945,
+   null,
+   null
+  ],
+  "qcum25": 10735,
+  "qcum26": 26312,
+  "vcum25": 130315,
+  "vcum26": 314725,
+  "pg": [
+   {
+    "k": "CCH",
+    "q25": 8836,
+    "q26": 21803
+   },
+   {
+    "k": "CCA",
+    "q25": 1899,
+    "q26": 4509
+   }
+  ],
+  "n25": 853,
+  "n26": 951,
+  "top": [
+   {
+    "p": "CTRCL0284",
+    "ctr": "CL0284",
+    "d": "Stabilizer Bar Link Kit",
+    "g": "CCH",
+    "q25": 156,
+    "q26": 311
+   },
+   {
+    "p": "CTRCL0538",
+    "ctr": "CL0538",
+    "d": "Stabilizer Bar Link Kit",
+    "g": "CCH",
+    "q25": 102,
+    "q26": 255
+   },
+   {
+    "p": "CTRCL0410",
+    "ctr": "CL0410",
+    "d": "Stabilizer Bar Link Kit",
+    "g": "CCH",
+    "q25": 132,
+    "q26": 227
+   },
+   {
+    "p": "CTRCL0120",
+    "ctr": "CL0120",
+    "d": "Stabilizer Bar Link Kit",
+    "g": "CCH",
+    "q25": 104,
+    "q26": 215
+   },
+   {
+    "p": "CTRCL0195",
+    "ctr": "CL0195",
+    "d": "Stabilizer Bar Link Kit",
+    "g": "CCH",
+    "q25": 101,
+    "q26": 207
+   },
+   {
+    "p": "CTRCL0477",
+    "ctr": "CL0477",
+    "d": "Stabilizer Bar Link Kit",
+    "g": "CCH",
+    "q25": 93,
+    "q26": 184
+   },
+   {
+    "p": "CTRCB0355",
+    "ctr": "CB0355",
+    "d": "Ball Joint",
+    "g": "CCH",
+    "q25": 74,
+    "q26": 173
+   },
+   {
+    "p": "CTRCB0208",
+    "ctr": "CB0208",
+    "d": "Ball Joint",
+    "g": "CCH",
+    "q25": 68,
+    "q26": 172
+   },
+   {
+    "p": "CTRCL0037",
+    "ctr": "CL0037",
+    "d": "Stabilizer Bar Link Kit",
+    "g": "CCH",
+    "q25": 167,
+    "q26": 168
+   },
+   {
+    "p": "CTRCL0557",
+    "ctr": "CL0557",
+    "d": "Stabilizer Bar Link Kit",
+    "g": "CCH",
+    "q25": 55,
+    "q26": 167
+   }
+  ],
+  "inv": {
+   "listed": 5528,
+   "stocked": 1042,
+   "qoh": 60723,
+   "val": 589637,
+   "m12": 36930,
+   "sold12": 982,
+   "nosale": 70
+  }
+ }
 }
