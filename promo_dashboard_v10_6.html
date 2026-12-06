@@ -3064,7 +3064,23 @@ function monthSummary(A){
   const _cc=cumCust(A._m);
   if(_cc&&(k.engaged!=null||k.ordering!=null)) k=Object.assign({},k,{engaged:_cc.target,ordering:_cc.ord,conversion:_cc.conv,active:_cc.run+'/'+_cc.total});
   h+=`<div class="card"><div style="display:flex;align-items:center;gap:10px;margin-bottom:8px;flex-wrap:wrap"><span style="display:inline-block;width:6px;height:26px;background:var(--brand);border-radius:2px"></span><h3 style="margin:0;border:0;padding:0;font-size:20px">${A._m}월 Choice Kit 월간 요약</h3><span style="color:var(--muted);font-size:12px">· ${esc(A.generated_at||'')}</span></div><p class="note" style="padding-left:0;margin:0;line-height:1.6">${esc(A.headline||'')}</p>${A.note?`<p class="note fn" style="padding-left:0;margin:9px 0 0;color:var(--muted);line-height:1.6"><b>기준</b> · ${esc(A.note)}</p>`:''}</div>`;
-  const T=A.tiles?A.tiles.map(t=>(t[0]==='참여 → 오더 고객'&&_cc)?['참여 → 오더 고객',nf(_cc.target)+' → '+nf(_cc.ord)+'개사','누적 기준 · 전환 '+_cc.conv+'%']:t):[];
+  /* '@rel' · '@sku' 타일은 글자로 박아 두지 않고 D.campaigns 에서 바로 셈 — 원장이 바뀔 때마다
+     리포트 문구를 손으로 고치다 어긋나는 일을 없애려는 것. sync_kpi_bridge.py 와 같은 식임. */
+  const _rk=(()=>{ const cs=(typeof camps==='function'?camps():[]).filter(c=>c.started);
+    const a25=cs.reduce((a,c)=>a+(c.a25||0),0), a26=cs.reduce((a,c)=>a+(c.a26||0),0);
+    const goal=cs.reduce((a,c)=>a+(sellinGoal(c)||0),0), tc=cs.filter(c=>c.tgt_sku>0);
+    return {a25,a26,goal,yoy:a25>0?(a26-a25)/a25*100:null,ach:goal>0?a26/goal*100:null,
+      tgt:tc.reduce((a,c)=>a+(c.tgt_sku||0),0),s25:tc.reduce((a,c)=>a+(c.s25||0),0),s26:tc.reduce((a,c)=>a+(c.s26||0),0),n:tc.length}; })();
+  const _usd=v=>'$'+Math.round(v).toLocaleString();
+  const _dyn=t=>{
+    if(t[0]==='@rel') return ['연관 오더 누계 · 전년 대비',
+      _usd(_rk.a26)+(_rk.yoy==null?'':` <span class="${cls(_rk.yoy)}" style="margin-left:.25em;white-space:nowrap">${(_rk.yoy>=0?'+':'')+_rk.yoy.toFixed(1)}%</span>`),
+      '전년 동기 '+_usd(_rk.a25)+(_rk.ach!=null?' · 목표 '+_usd(_rk.goal)+' 대비 '+_rk.ach.toFixed(1)+'%':'')+(t[1]?' · '+t[1]:''),true];
+    if(t[0]==='@sku') return ['오더 전환 SKU · 전환 / 대상',
+      nf(_rk.s26)+`<span style="font-size:.6em;color:var(--muted);font-weight:400"> / ${nf(_rk.tgt)}종</span>`,
+      '전환율 '+(_rk.tgt?(_rk.s26/_rk.tgt*100).toFixed(1):'–')+'% · 전년 '+nf(_rk.s25)+'종 · 대상 SKU 가 지정된 캠페인 '+_rk.n+'개의 합'+(t[1]?' · '+t[1]:'')];
+    return t; };
+  const T=A.tiles?A.tiles.map(t=>(t[0]==='참여 → 오더 고객'&&_cc)?['참여 → 오더 고객',nf(_cc.target)+' → '+nf(_cc.ord)+'개사','누적 기준 · 전환 '+_cc.conv+'%']:_dyn(t)):[];
   if(!A.tiles){if(k.order_amount!=null)T.push(['캠페인 오더','$'+nf(k.order_amount),k.order_label||'',true]);
   if(k.order_target!=null)T.push(['Order Target','$'+nf(k.order_target),k.achievement!=null?('달성 '+k.achievement+'%'):(k.target_progress!=null?('진행 '+k.target_progress+'%'):'')]);
   if(k.sellout_target!=null)T.push(['Sell-out Target','$'+nf(k.sellout_target),'ASIA sell-out']);
@@ -4070,23 +4086,27 @@ const NOVEMBER_ACTIVITY={_m:11,kind:'summary',generated_at:'캠페인 원장 ~20
  summary:'CIS 현장 이벤트 2개사가 11월 캠페인 오더 1·2위($62,923 · 11월의 66%) · '
   +'CIS 11월 캠페인 오더 $95,867 · 연관 오더 누계 $3,762,074(달성률 97.2%).',
  tiles:[
-  ['11월 캠페인 오더','$95,867','CIS 원장 ~11-23 · 323행 · 고객 5곳 · Asian $80,798 + European $15,069',true],
-  ['그중 이벤트 2개사','$62,923','11월의 66% · COMPLEX-AUTO $33,197 · PHAETON KZ $29,726'],
-  ['연관 오더 누계','$3,762,074','전년 동기 $3,214,595 (+17.0%) · 목표 $3,872,251 대비 97.2% · 중국차·MarketFit 은 전년이 같은 구간이 아님 · Lordco 는 SAP 수주오더 기준으로 바꿈'],
-  ['11월 집행 활동','2건','CIS 현장 이벤트 · 예상비 ₩26.0M · 실집행 아직 0'],
-  ['ASIA ChoiceKit','78.8%','$2,029,311 / 타깃 $2,575,025 · 11월 신규 오더 $50,187'],
-  ['매출 확정','~2026-10','캠페인 참여 고객사 1~10월 $24.5M · 양쪽 다 있는 49곳 +25.2%']],
+  ['@rel','중국차·MarketFit 은 전년이 같은 구간이 아님'],
+  ['11월 캠페인 오더','$95,867','CIS 원장 ~11-23 · 323행 · 고객 5곳 · Asian $80,798 + European $15,069'],
+  ['@sku'],
+  ['11월 집행 활동','2건','CIS 현장 이벤트 · 예상비 ₩26.0M · 실집행 아직 0']],
  regions:[
   {name:'CIS',sub:'현장 이벤트가 오더로 바로 이어짐',amount:95867,custs:5,
    points:['11월 캠페인 오더 $95,867 (Asian $80,798 · European $15,069) · 323행 · 고객 5곳.',
-     '이벤트를 집행한 두 곳이 1·2위 — COMPLEX-AUTO(키르기스스탄) $33,197 · PHAETON KZ(카자흐스탄) $29,726. 둘이 11월의 66%.',
+     '그중 이벤트 2개사 $62,923 (11월의 66%) — 이벤트를 집행한 COMPLEX-AUTO(키르기스스탄) $33,197 · PHAETON KZ(카자흐스탄) $29,726 이 11월 캠페인 오더 1·2위.',
      '나머지는 ROSSKO KZ $13,491 · ARMTEK KZ $13,169 · PARDIS GROUP(타지키스탄) $6,283. PARDIS GROUP 은 11월이 첫 캠페인 오더임.',
      '누계로 보면 Asian 은 전년 $2,016,636 → $1,552,397 (-23.0%), European 은 $87,917 → $103,523 (+17.7%).',
      '행사비 ₩26.0M 은 아직 실집행으로 안 올라옴 — 비용·회수는 12월에 정산해서 다시 봐야 함.']},
+  {name:'ASIA',sub:'ChoiceKit 누계 78.8%',
+   points:['ASIA ChoiceKit 12개사 누계 $2,029,311 / 타깃 $2,575,025 (78.8%) · 미션 금액은 2026-10-20 제공분 기준.',
+     '11월 신규 오더는 Mast·ATC·CSH·SERI 4곳 $50,187 — 전년 11월 $341,611 대비 크게 낮음.',
+     'Sell-out 원장은 09-25 에서 멈춰 있어 11월 캠페인 오더가 없음.']},
+  {name:'매출 확정',sub:'AM 실적표 ~2026-10 · 전 캠페인 공통',
+   points:['캠페인 참여 고객사 1~10월 매출 $24.5M · 전년 같은 구간에 매출이 다 있는 49곳 기준 +25.2%.',
+     '매출(출하·청구)은 오더(수주)와 기준이 달라 연관 오더에 더하지 않음. 11월분은 AM 실적표가 확정되면 들어옴.']},
   {name:'그 외 권역',sub:'11월 원장이 아직 없음',
-   points:['ASIA Sell-out 09-25 · LATAM Sell-out·Mexico 09-21 · MENA 10-20 에서 각각 멈춰 있어 11월 캠페인 오더가 없음. LATAM MarketFit 은 ~11-30, 북미 Lordco 는 ~11-24, 국내 세종파츠는 ~11-16 까지 들어옴.',
-     '전사 오더 원장(~2026-11-30)으로 보면 캠페인 대상 고객사 63곳의 11월 전 품목 오더는 $1,889,894 (전년 11월 $2,400,838 · -21.3%). 대상 SKU 기준이 아니라 참고용임.',
-     'ASIA ChoiceKit 12개사의 11월 신규 오더는 Mast·ATC·CSH·SERI 4곳 $50,187 — 전년 11월 $341,611 대비 크게 낮음.']}],
+   points:['LATAM Sell-out·Mexico 09-21 · MENA 10-20 에서 각각 멈춰 있어 11월 캠페인 오더가 없음. LATAM MarketFit 은 ~11-30, 북미 Lordco 는 ~11-24, 국내 세종파츠는 ~11-16 까지 들어옴.',
+     '전사 오더 원장(~2026-11-30)으로 보면 캠페인 대상 고객사 63곳의 11월 전 품목 오더는 $1,889,894 (전년 11월 $2,400,838 · -21.3%). 대상 SKU 기준이 아니라 참고용임.']}],
  campTable:true, skuBlock:true,
  steerstar:[
   {country:'호주',customer:'Kailos International',target:'$74,282',ytd:'$98,307',
