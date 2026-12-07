@@ -578,6 +578,8 @@ const FX=(D.fx||1280);   /* 고정 환율(2026 경영환율) — 화면에서 �
 const SS_DONE_AT={Kailos:90};
 const ssDoneAt=r=>{const k=Object.keys(SS_DONE_AT).find(k=>String(r&&r.name||'').indexOf(k)>=0);return k?SS_DONE_AT[k]:100;};
 const ssDone=r=>!!(r&&r.tgt>0&&(r.got||0)/r.tgt*100>=ssDoneAt(r));
+/* 12개 캠페인 원장에는 없지만 Choice Kit 참여 고객으로 세는 곳 */
+const CK_EXTRA_CUST=[{name:'Kailos International Pty Ltd',region:'OCEANIA'}];
 const cvr=(v,d)=>(v==null||!isFinite(v))?'–':`<b class="cvr">${(+v).toFixed(d==null?1:d)}%</b>`;   /* 전환율 강조 표기 */
 const esc=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 function fmtC(v){const a=Math.abs(v);
@@ -4031,10 +4033,13 @@ function octMonth(A){
                     sub:'캠페인별 합 · 한 품번이 두 캠페인에 걸리면 두 번 셈'};})(),
      {lab:'집행 캠페인',val:`${Tov.run} / ${Tov.n}`,
       /* 대상 고객을 권역별로 나눠 적음 — 한 고객은 처음 걸린 캠페인의 권역 하나로만 셈(합 = 대상 고객 수) */
-      sub:`대상 고객 ${Tov.cust.size.toLocaleString()}곳`,
-      sub2:(()=>{const rg={};camps().forEach(c=>(c.custs||[]).forEach(k=>{if(!(k in rg))rg[k]=c.region;}));
+      ...(()=>{const rg={};camps().forEach(c=>(c.custs||[]).forEach(k=>{if(!(k in rg))rg[k]=c.region;}));
+        /* Kailos(호주)는 Choice Kit 통합 파일의 '한국·일본 확장' 참여 고객인데 12개 캠페인 원장에는 캠페인이 따로 없어
+           목록에서 빠져 있었음 — 고객 수에는 넣음(오더 금액은 SteerStar 미션 쪽에서 따로 봄). */
+        CK_EXTRA_CUST.forEach(x=>{if(!(x.name in rg))rg[x.name]=x.region;});
         const n={};Object.values(rg).forEach(r=>{n[r]=(n[r]||0)+1;});
-        return Object.entries(n).sort((x,y)=>y[1]-x[1]).map(([r,v])=>`${esc(r)} <b>${v}</b>곳`).join(' · ');})()}].filter(Boolean),'k8 k8one')
+        return {sub:`대상 고객 ${Object.keys(rg).length.toLocaleString()}곳`,
+                sub2:Object.entries(n).sort((x,y)=>y[1]-x[1]).map(([r,v])=>`${esc(r==='OCEANIA'?'OC':r)} <b>${v}</b>곳`).join(' · ')};})()}].filter(Boolean),'k8 k8one')
    +`<div style="margin:12px 0 0"></div>`
    +campTable()
    +`</div>`;
