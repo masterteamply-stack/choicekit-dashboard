@@ -2079,13 +2079,14 @@ function latamBlock(){
       +(yoy!=null?`<span style="display:inline-block;margin-left:.3em;font-size:.68em;vertical-align:.14em" class="${cls(yoy)}">${yoy>999?'>+999%':(yoy>=0?'+':'')+yoy.toFixed(0)+'%'}</span>`:'')+`</span>`,
     sub:`캠페인 ${CS.length}개 합계 · 캠페인 기간 기준`
        +(()=>{const n=cnRegionShare('LATAM');return n?`<br>그중 중국차 프로모션 <b>${fmtC(n.a26)}</b> · 오더 품번 ${n.sku} / ${n.tgt}종 · 고객 ${n.cust}곳`:'';})()},
-   {lab:'참여 고객사',val:`${cust}개사`,
-    sub:CS.map(c=>`${esc(c.program.replace(' Campaign','').replace(' Promotion',''))} ${c.n_cust}곳`).join(' · ')},
+   /* 순서: 연관 오더 → 전 품목 오더 → 대상 SKU 전환 → 참여 고객사 */
+   oct.ytd?{lab:`전 품목 오더 (1~${+COCT.month.slice(5)}월 누계)`,val:fmtC(oct.ytd),
+    sub:`${oct.ytdq.toLocaleString()}개 · 고객 ${oct.n}곳 · 그 고객사의 모든 오더 — 캠페인 대상으로 좁히지 않음`}:null,
    tt?{lab:'대상 SKU 오더 전환',
     val:`${to}<span style="font-size:15px;color:var(--muted);font-weight:400"> / ${tt}종</span>`,
     sub:`전환율 ${cvr(to/tt*100)} · 대상 SKU 가 지정된 ${tg.length}개 캠페인만`}:null,
-   oct.ytd?{lab:`전 품목 오더 (1~${+COCT.month.slice(5)}월 누계)`,val:fmtC(oct.ytd),
-    sub:`${oct.ytdq.toLocaleString()}개 · 고객 ${oct.n}곳 · 그 고객사의 모든 오더 — 캠페인 대상으로 좁히지 않음`}:null
+   {lab:'참여 고객사',val:`${cust}개사`,
+    sub:CS.map(c=>`${esc(c.program.replace(' Campaign','').replace(' Promotion',''))} ${c.n_cust}곳`).join(' · ')}
  ].filter(Boolean);
  const pc=v=>v==null?'<span class="sub3">–</span>'
    :`<span class="${cls(v)}">${v>999?'>+999%':(v>=0?'+':'')+v.toFixed(0)+'%'}</span>`;
