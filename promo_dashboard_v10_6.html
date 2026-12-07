@@ -2160,7 +2160,9 @@ function mfTable(){
    {lab:'오더 전환 SKU',
     val:`${T.hit}<span style="font-size:15px;color:var(--muted);font-weight:400"> / ${T.n}종</span>`,
     sub:`대상 SKU 전환율 ${cvr(T.hit/T.n*100)} · 게시일 이후 오더만`}];
- return `<div style="margin:26px 0 10px;border-left:6px solid var(--brand);padding:3px 0 3px 12px"><span style="font-size:20px;font-weight:800;letter-spacing:-0.5px">LATAM · CTR MarketFit</span> <span style="font-size:12.5px;color:var(--ink2)">· 국가·고객사별 전환 현황</span></div><div class="card">`
+ /* 같은 LATAM 권역이라 따로 큰 머리글을 세우지 않고 LATAM 섹션 안의 하위 구간으로 묶음(머리글을 한 단계 낮추고 들여 씀).
+    기존 공유 링크(#p7:sec-rpt-latam-ctr-marketfit)는 그대로 살림. */
+ return `<div style="margin:14px 0 8px 16px;border-left:3px solid var(--brand);padding:1px 0 1px 10px"><span class="rsubh" id="sec-rpt-latam-ctr-marketfit" style="font-size:15.5px;font-weight:800;letter-spacing:-0.3px"><span style="color:var(--ink2);font-weight:600">LATAM ›</span> CTR MarketFit</span> <span style="font-size:12.5px;color:var(--ink2)">· 국가·고객사별 전환 현황</span></div><div class="card" style="margin-left:16px">`
   +`<div class="kpis k4" style="margin:0 0 12px">`
   +K.map(k=>`<div class="tile${k.hero?' hero':''}"><div class="lab">${k.lab}</div><div class="val">${k.val}</div><div class="sub2">${k.sub}</div></div>`).join('')
   +`</div>`
@@ -5938,8 +5940,8 @@ function copyTabLink(pg){var url=tabLinkURL(pg);var ok=function(){toast('탭 링
     });
     /* 월간 리포트의 권역 머리글(CIS · LATAM · MENA · ASIA · SteerStar · 특별 이슈 …)은 카드 h3 가 아니라
        왼쪽에 굵은 줄이 있는 머리글 줄이라 위에서 안 잡힘 — 같은 방식으로 앵커와 「🔗」를 붙임. */
-    document.querySelectorAll('.page div[style*="border-left:6px solid var(--brand)"] > span:first-child').forEach(function(h){
-      if(h.querySelector('.sec-anchor')||!/font-size:20px/.test(h.getAttribute('style')||'')) return;
+    document.querySelectorAll('.page div[style*="border-left:6px solid var(--brand)"] > span:first-child, .page .rsubh').forEach(function(h){
+      if(h.querySelector('.sec-anchor')||!(h.classList.contains('rsubh')||/font-size:20px/.test(h.getAttribute('style')||''))) return;
       if(!h.id){
         var base='sec-rpt-'+(slug(h.textContent)||'n'), k=2, id=base;   /* 다른 탭의 같은 이름 카드와 안 겹치게 rpt 를 붙임 */
         while(document.getElementById(id)) id=base+'-'+(k++);
