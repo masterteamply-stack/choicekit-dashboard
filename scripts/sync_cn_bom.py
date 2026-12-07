@@ -23,7 +23,7 @@
   그때 채운다.
 
 프로모션에 넣는 것 — 예전 규칙 그대로
-  ② 중국전용만 연관 오더에 더함 · LATAM·MENA·CIS · 2026-04(카탈로그 배포)부터
+  ② 중국전용만 연관 오더에 더함 · LATAM·MENA·CIS · 카탈로그 배포(2026-04) 다음 달인 5월 오더부터
   러시아(CTR RUS LLC · 내부거래)는 RUS 로 떼고 우크라이나는 EU, 중국 본토 고객은 ASIA.
   아프리카 판매 구역은 MENA 로 묶는다(예전 원장도 토고를 MENA 에 두었음).
   세 권역에는 내부거래 법인이 없어 프로모션 수치는 전부 외부 고객이다.
@@ -45,11 +45,12 @@ ZONE = {'남아메리카': 'LATAM', '중동': 'MENA', '아프리카': 'MENA', 'C
 CTY_REGION = {'RU': 'RUS', 'UA': 'EU', 'CN': 'ASIA'}
 ORDER = ['CIS', 'RUS', 'ASIA', 'MENA', 'LATAM', 'NA', 'EU', 'OC']
 KEEP = ('LATAM', 'MENA', 'CIS')
-FROM = '2026-04'
+PUB = '2026-04'       # 카탈로그 배포 달
+FROM = '2026-05'      # 오더 집계 시작 — 카탈로그가 나간 다음 달(5월 오더)부터 취합하기로 함
 PLAN = {
     'LATAM': '4월 카탈로그 배포 · 10월 프로모션 콘텐츠 본격 배포',
     'MENA':  '4월 카탈로그 배포 · 10월 프로모션 콘텐츠 본격 배포',
-    'CIS':   '4월 카탈로그 배포 · 11월 이메일 인포그래픽·카탈로그 예정',
+    'CIS':   '4월 카탈로그 배포 · 11월 프로모션 시작 (이메일 인포그래픽·카탈로그)',
 }
 NEED = ('고객 참조일', '월', 'BOM', 'CTR Code', '자재', 'BRAND', 'MODEL', '중국전용', '신규 SKU', '판매처(명)', 'Cty',
         '국가(명)', '판매 구역(명)', '거래 구분', '분석 포함', '자재(명)', '오더 수량', '정가(USD)')
@@ -159,12 +160,12 @@ def main():
           % (len(rows), skipped, cut))
     print('  커버 BOM %d개 · 중국전용 %d개' % (n_cov, n_only))
 
-    # ── 1. cn_promo.json — LATAM · MENA · CIS, 4월부터, ② 중국전용만 합산 ────────
+    # ── 1. cn_promo.json — LATAM · MENA · CIS, 5월 오더부터, ② 중국전용만 합산 ────────
     cur = ['2026-%s' % m for m in months if '2026-%s' % m >= FROM]
     pre = ['%d%s' % (int(m[:4]) - 1, m[4:]) for m in cur]
     prows, u26 = [], set()
     for reg in KEEP:
-        d = {'region': reg, 'program': PROGRAM, 'publish': FROM, 'from': FROM, 'why': PLAN[reg],
+        d = {'region': reg, 'program': PROGRAM, 'publish': PUB, 'from': FROM, 'why': PLAN[reg],
              'cut': cut, 'months': cur, 'months_prev': pre, 'started': True}
         sel = [r for r in rows if r['rg'] == reg and '2026-' + r['mm'] in cur]
         for tag, f in (('cn', lambda r: r['only']), ('all', lambda r: True)):
@@ -205,7 +206,7 @@ def main():
           % (overlap['n'], format(round(overlap['usd']), ','), overlap['who']))
     CNP = {
         'union26': len(u26), 'union25': 0, 'overlap': overlap,
-        '_readme': '중국차 프로모션 — 4월 카탈로그 배포부터의 오더. a26(합산 대상)는 ② 중국전용, '
+        '_readme': '중국차 프로모션 — 4월 카탈로그 배포 뒤 5월부터의 오더. a26(합산 대상)는 ② 중국전용, '
                    'all26 은 ① 커버 전체(참고). 재생성: python3 scripts/sync_cn_bom.py --src <xlsx>',
         '_basis': '① 커버 전체는 공용 부품이 섞여 ChoiceKit 대상 SKU 와 겹치므로 연관 오더에 더하지 않음.',
         'src': '2026 Choice Kit 통합 · 중국차_2026_raw', 'cut': cut, 'tgt_sku': n_only,
@@ -276,7 +277,7 @@ def main():
         'note_region': '러시아(RUS · CTR RUS LLC)·유럽(EU · CTR EUROPE)·북미 일부(CTR America)는 법인 내부거래임. '
                        '우크라이나는 유럽(EU), 중국 본토 고객은 ASIA, 아프리카는 MENA 에 넣었음.'}
 
-    # ── 3. cn_sku_impact.json — 프로모션 범위(세 권역 · 중국전용 · 4월~)의 품번 단위 ─
+    # ── 3. cn_sku_impact.json — 프로모션 범위(세 권역 · 중국전용 · 5월~)의 품번 단위 ─
     sel = [r for r in rows if r['rg'] in KEEP and r['only'] and '2026-' + r['mm'] in cur]
     amt = collections.defaultdict(float); cu = collections.defaultdict(set)
     rgn = collections.defaultdict(set); meta = {}; veh = collections.defaultdict(set)

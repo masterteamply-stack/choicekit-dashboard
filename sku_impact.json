@@ -737,15 +737,15 @@
  "extra": [
   {
    "p": "중국차 프로모션",
-   "start": "2026-04",
+   "start": "2026-05",
    "cut": "2026-11-30",
    "n": 406,
    "conv": 75,
    "conv_prev": 0,
    "new": 22,
    "before": 0,
-   "after": 79282.23,
-   "inc": 79282.23,
+   "after": 77817.88,
+   "inc": 77817.88,
    "yoy": null,
    "cust": 25,
    "region": [
@@ -753,7 +753,7 @@
     "MENA",
     "CIS"
    ],
-   "basis": "② 중국전용 BOM · 정가(USD) · 2026-04-01 ~ 2026-11-30 · 전년 라인 없음(신규 = 2025 까지 오더 이력이 없던 BOM)",
+   "basis": "② 중국전용 BOM · 정가(USD) · 2026-05-01 ~ 2026-11-30 · 전년 라인 없음(신규 = 2025 까지 오더 이력이 없던 BOM)",
    "note": "품번 단위까지 집계됨 · 원장 2026 Choice Kit 통합 · 중국차_2026_raw",
    "cls": {
     "기존": 53,
@@ -764,34 +764,6 @@
    "dn_amt": 0,
    "top": {
     "기존": [
-     {
-      "sku": "ROT2670",
-      "part": "OUTER TIE ROD",
-      "brand": "SAIC",
-      "region": [
-       "CIS",
-       "LATAM"
-      ],
-      "before": 0,
-      "after": 8685.04,
-      "inc": 8685.04,
-      "cust": 5,
-      "kind": "기존"
-     },
-     {
-      "sku": "ROT2671",
-      "part": "OUTER TIE ROD",
-      "brand": "SAIC",
-      "region": [
-       "CIS",
-       "LATAM"
-      ],
-      "before": 0,
-      "after": 8685.04,
-      "inc": 8685.04,
-      "cust": 5,
-      "kind": "기존"
-     },
      {
       "sku": "CBJ1297",
       "part": "BALL JOINT",
@@ -804,6 +776,34 @@
       "after": 8494.72,
       "inc": 8494.72,
       "cust": 2,
+      "kind": "기존"
+     },
+     {
+      "sku": "ROT2670",
+      "part": "OUTER TIE ROD",
+      "brand": "SAIC",
+      "region": [
+       "CIS",
+       "LATAM"
+      ],
+      "before": 0,
+      "after": 8083.04,
+      "inc": 8083.04,
+      "cust": 4,
+      "kind": "기존"
+     },
+     {
+      "sku": "ROT2671",
+      "part": "OUTER TIE ROD",
+      "brand": "SAIC",
+      "region": [
+       "CIS",
+       "LATAM"
+      ],
+      "before": 0,
+      "after": 8083.04,
+      "inc": 8083.04,
+      "cust": 4,
       "kind": "기존"
      },
      {
@@ -1050,7 +1050,7 @@
      "n": 12,
      "new": 6,
      "before": 0.0,
-     "after": 57781.73,
+     "after": 56577.73,
      "yoy": null
     },
     {
@@ -1058,7 +1058,7 @@
      "n": 29,
      "new": 0,
      "before": 0.0,
-     "after": 11124.26,
+     "after": 11031.51,
      "yoy": null
     },
     {
@@ -1066,7 +1066,7 @@
      "n": 17,
      "new": 9,
      "before": 0.0,
-     "after": 4502.12,
+     "after": 4372.92,
      "yoy": null
     },
     {
@@ -1074,7 +1074,7 @@
      "n": 6,
      "new": 0,
      "before": 0.0,
-     "after": 2897.66,
+     "after": 2859.26,
      "yoy": null
     },
     {
@@ -1121,10 +1121,10 @@
    "by_region": [
     {
      "k": "LATAM",
-     "n": 71,
+     "n": 70,
      "new": 18,
      "before": 0.0,
-     "after": 73017.56,
+     "after": 71487.81,
      "yoy": null
     },
     {
@@ -1132,7 +1132,7 @@
      "n": 24,
      "new": 6,
      "before": 0.0,
-     "after": 63131.56,
+     "after": 61889.16,
      "yoy": null
     },
     {
@@ -1140,7 +1140,7 @@
      "n": 13,
      "new": 7,
      "before": 0.0,
-     "after": 5191.98,
+     "after": 5062.78,
      "yoy": null
     }
    ],
@@ -1150,7 +1150,7 @@
      "n": 30,
      "new": 10,
      "before": 0.0,
-     "after": 30776.84,
+     "after": 29350.89,
      "yoy": null
     },
     {
@@ -1174,7 +1174,7 @@
      "n": 21,
      "new": 4,
      "before": 0.0,
-     "after": 12581.05,
+     "after": 12542.65,
      "yoy": null
     },
     {
@@ -1218,14 +1218,14 @@
       "n": 2
      },
      {
-      "k": "CHERY Arrizo3",
-      "amt": 2120.28,
-      "n": 6
-     },
-     {
       "k": "CHERY Tiggo8",
       "amt": 2065.9,
       "n": 5
+     },
+     {
+      "k": "CHERY Arrizo3",
+      "amt": 2027.53,
+      "n": 6
      },
      {
       "k": "SAIC SAIL",
@@ -1297,12 +1297,12 @@
     "LATAM": [
      {
       "k": "OUTER TIE ROD",
-      "amt": 10779.6,
-      "n": 30
+      "amt": 9353.65,
+      "n": 29
      },
      {
       "k": "INNER TIE ROD",
-      "amt": 6026.34,
+      "amt": 5987.94,
       "n": 19
      },
      {
@@ -1380,22 +1380,22 @@
     "LATAM": [
      {
       "k": "CHERY",
-      "amt": 10582.34,
+      "amt": 10489.59,
       "n": 29
      },
      {
       "k": "SAIC",
-      "amt": 6921.6,
+      "amt": 5717.6,
       "n": 10
      },
      {
       "k": "MG",
-      "amt": 2674.26,
-      "n": 16
+      "amt": 2545.06,
+      "n": 15
      },
      {
       "k": "HAVAL",
-      "amt": 2104.36,
+      "amt": 2065.96,
       "n": 6
      },
      {
@@ -7351,7 +7351,7 @@
  "tgt_all": 7062,
  "conv_all": 436,
  "before_all": 2063183.48,
- "after_all": 1817536.53,
- "delta_all": -245646.95,
- "yoy_all": -11.9
+ "after_all": 1816072.18,
+ "delta_all": -247111.3,
+ "yoy_all": -12.0
 }
