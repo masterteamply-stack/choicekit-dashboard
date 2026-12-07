@@ -172,8 +172,11 @@ def main():
                       if c.get('program') not in (PROGRAM, 'Chinese Vehicle Promotion')]
     # 권역 표의 '집계 대상'·'스코프 규칙' 칸이 비지 않게 scope 설명도 같이 넣음
     D.setdefault('scope_meta', {})['CN'] = {
-        'label': '② 중국전용 품번 (중국차)',
-        'rule': (('중국차 제품리스트 BOM %d개 중 중국 차종 전용(ONLY) %d개만. ① 커버 전체(공용 포함)는 '
+        'label': ('① 중국차 커버 전체 BOM · 외부 고객' if agg2.get('promo_basis') == 'cover_ext' else '② 중국전용 품번 (중국차)'),
+        'rule': (('중국차 제품리스트 BOM %d개(공용 포함)의 외부 고객 오더 · 5월부터. CTR 법인 내부거래와 '
+                  '기존 캠페인 오더 원장과 고객·품번이 같은 줄은 뺌. 전년 동기는 2025 오더라인이 없어 미집계.'
+                  % (agg2.get('cover_bom') or 0)) if agg2.get('promo_basis') == 'cover_ext' else
+                 ('중국차 제품리스트 BOM %d개 중 중국 차종 전용(ONLY) %d개만. ① 커버 전체(공용 포함)는 '
                   'ChoiceKit 대상 SKU 와 겹쳐 연관 오더에 더하지 않음. 전년 동기는 2025 오더라인이 없어 미집계.'
                   % (agg2.get('cover_bom') or 0, agg2['tgt_sku'])) if agg2.get('basis') == 'BOM' else
                  ('중국차 카탈로그 %d품번 중 중국 차종 전용만. ① 커버 전체(공용 포함)는 '
@@ -183,10 +186,11 @@ def main():
 
     print(f"중국차 프로모션 · 원장 ~{agg2['cut']} · 카탈로그 대상 품번 {agg2['tgt_sku']}종")
     for r in agg2['rows']:
+        if not r['cn26'] and r.get('int26'): continue     # 내부거래뿐인 권역(RUS)은 캠페인 줄을 만들지 않음
         has = bool(r['months']) and r['cn26'] + r['cn25'] > 0
         started = bool(r['months']) and r['cn26'] > 0
         c = {
-            'code': '', 'customer': '', 'region': r['region'], 'program': PROGRAM,
+            'code': '', 'customer': '', 'region': {'OC': 'OCEANIA'}.get(r['region'], r['region']), 'program': PROGRAM,
             'scope': 'CN', 'sell': '', 'streams': ['SELL_IN'],
             'note': r['why'], 'titles': ['Catalog'], 'subs': ['CONTENT'],
             'acts': 0, 'acts_run': 0, 'spans': [],

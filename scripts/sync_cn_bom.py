@@ -23,7 +23,7 @@
   그때 채운다.
 
 프로모션에 넣는 것 — 예전 규칙 그대로
-  ② 중국전용만 연관 오더에 더함 · LATAM·MENA·CIS · 카탈로그 배포(2026-04) 다음 달인 5월 오더부터
+  ① 커버 전체를 연관 오더에 더함(2026-12 결정) · 외부 고객 · 전 권역 · 5월 오더부터 · 기존 캠페인 오더와 겹치는 줄 제외
   러시아(CTR RUS LLC · 내부거래)는 RUS 로 떼고 우크라이나는 EU, 중국 본토 고객은 ASIA.
   아프리카 판매 구역은 MENA 로 묶는다(예전 원장도 토고를 MENA 에 두었음).
   세 권역에는 내부거래 법인이 없어 프로모션 수치는 전부 외부 고객이다.
@@ -47,10 +47,12 @@ ORDER = ['CIS', 'RUS', 'ASIA', 'MENA', 'LATAM', 'NA', 'EU', 'OC']
 KEEP = ('LATAM', 'MENA', 'CIS')
 PUB = '2026-04'       # 카탈로그 배포 달
 FROM = '2026-05'      # 오더 집계 시작 — 카탈로그가 나간 다음 달(5월 오더)부터 취합하기로 함
+PLAN_DEFAULT = '4월 카탈로그 배포'
 PLAN = {
-    'LATAM': '4월 카탈로그 배포 · 10월 프로모션 콘텐츠 본격 배포',
-    'MENA':  '4월 카탈로그 배포 · 10월 프로모션 콘텐츠 본격 배포',
-    'CIS':   '4월 카탈로그 배포 · 11월 프로모션 시작 (이메일 인포그래픽·카탈로그)',
+    'LATAM': '4월 카탈로그 배포 · 10월 프로모션 콘텐츠 배포',
+    'MENA':  '4월 카탈로그 배포 · 10월 프로모션 콘텐츠 배포',
+    'CIS':   '4월 카탈로그 배포 · 11월 이메일·카탈로그 배포 완료',
+    'RUS':   '4월 카탈로그 배포 · 법인 내부거래라 연관 오더에서 제외',
 }
 NEED = ('고객 참조일', '월', 'BOM', 'CTR Code', '자재', 'BRAND', 'MODEL', '중국전용', '신규 SKU', '판매처(명)', 'Cty',
         '국가(명)', '판매 구역(명)', '거래 구분', '분석 포함', '자재(명)', '오더 수량', '정가(USD)')
@@ -160,15 +162,28 @@ def main():
           % (len(rows), skipped, cut))
     print('  커버 BOM %d개 · 중국전용 %d개' % (n_cov, n_only))
 
-    # ── 1. cn_promo.json — LATAM · MENA · CIS, 5월 오더부터, ② 중국전용만 합산 ────────
+    # ── 1. cn_promo.json — 프로모션 연관 오더 ─────────────────────────────────────
+    # 2026-12 에 기준을 바꿈: ② 중국전용만 → ① 커버 전체(BOM 448).
+    #   · 외부 고객만 (CTR RUS · CTR EUROPE · CTR America 내부거래 제외)
+    #   · 5월 오더부터 (카탈로그 배포 다음 달)
+    #   · 기존 캠페인 오더 원장(orders.csv)과 고객·품번이 같은 줄은 뺌 — 같은 오더를 두 번 세지 않게
+    # 권역은 외부 오더가 있는 곳 전부. 행의 cn* 칸이 이 '연관 오더 합산분'이고,
+    # only* 는 ② 중국전용(참고), all* 은 겹침·내부거래를 빼기 전 커버 전체(참고)다.
+    import csv
     cur = ['2026-%s' % m for m in months if '2026-%s' % m >= FROM]
     pre = ['%d%s' % (int(m[:4]) - 1, m[4:]) for m in cur]
-    prows, u26 = [], set()
-    for reg in KEEP:
-        d = {'region': reg, 'program': PROGRAM, 'publish': PUB, 'from': FROM, 'why': PLAN[reg],
+    okeys = set()
+    for o in csv.DictReader(open(os.path.join(ROOT, 'orders.csv'), encoding='utf-8-sig', newline='')):
+        if (o.get('order date') or '')[:4] == '2026':
+            okeys.add((o.get('sku'), o.get('customer'))); okeys.add((o.get('part_no'), o.get('customer')))
+    dup = lambda r: (r['code'], r['cust']) in okeys or (r['mat'], r['cust']) in okeys
+    promo = lambda r: r['ext'] and '2026-' + r['mm'] in cur and not dup(r)
+    prows, u26, u_only = [], set(), set()
+    for reg in ORDER:
+        d = {'region': reg, 'program': PROGRAM, 'publish': PUB, 'from': FROM, 'why': PLAN.get(reg, PLAN_DEFAULT),
              'cut': cut, 'months': cur, 'months_prev': pre, 'started': True}
         sel = [r for r in rows if r['rg'] == reg and '2026-' + r['mm'] in cur]
-        for tag, f in (('cn', lambda r: r['only']), ('all', lambda r: True)):
+        for tag, f in (('cn', promo), ('only', lambda r: promo(r) and r['only']), ('all', lambda r: True)):
             s = [r for r in sel if f(r)]
             pos = [r for r in s if r['usd'] > 0]
             d[tag + '26'] = round(sum(r['usd'] for r in s), 2)
@@ -178,38 +193,40 @@ def main():
             if tag == 'cn':
                 d['countries'] = sorted({r['ctry'] for r in pos if r['ctry']})
                 u26 |= {r['bom'] for r in pos}
+            if tag == 'only': u_only |= {r['bom'] for r in pos}
             for k in ('25', '25_q', '25_sku', '25_cust'): d[tag + k] = 0
+        d['int26'] = round(sum(r['usd'] for r in sel if not r['ext']), 2)               # 내부거래 — 뺌
+        d['dup26'] = round(sum(r['usd'] for r in sel if r['ext'] and dup(r)), 2)        # 기존 캠페인과 겹침 — 뺌
         d['mser'] = []
         for m in cur:
-            s = [r for r in sel if r['only'] and '2026-' + r['mm'] == m]
+            s = [r for r in sel if promo(r) and '2026-' + r['mm'] == m]
             d['mser'].append({'m': m, 'cur': round(sum(r['usd'] for r in s), 2),
                               'sku': len({r['bom'] for r in s if r['usd'] > 0}),
                               'prv': 0.0, 'sku_prv': 0})
+        # ② 중국전용만의 월별 — 권역 론칭 효과는 중국 전용 품번에서 가장 또렷해 화면이 따로 씀
+        d['mser_only'] = [{'m': m, 'cur': round(sum(r['usd'] for r in sel if promo(r) and r['only'] and '2026-' + r['mm'] == m), 2)}
+                          for m in cur]
         d['started'] = d['cn26'] > 0
         prows.append(d)
-        print('  %-6s 중국전용 $%10s · %2d종 · 고객 %2d곳   (커버 전체 $%s — 합산 안 함)'
-              % (reg, format(round(d['cn26']), ','), d['cn26_sku'], d['cn26_cust'],
-                 format(round(d['all26']), ',')))
+        print('  %-6s 연관 오더 $%10s · %3d종 · 고객 %2d곳   (커버 전체 $%s − 내부 $%s − 겹침 $%s · 그중 중국전용 $%s)'
+              % (reg, format(round(d['cn26']), ','), d['cn26_sku'], d['cn26_cust'], format(round(d['all26']), ','),
+                 format(round(d['int26']), ','), format(round(d['dup26']), ','), format(round(d['only26']), ',')))
     tot = round(sum(d['cn26'] for d in prows), 2)
-    print('  세 권역 중국전용 합계 $%s · 전환 %d / %d종' % (format(round(tot), ','), len(u26), n_only))
-    # 캠페인 오더 원장(orders.csv)과 겹치는 줄 — 고객과 품번이 모두 같은 2026 오더.
-    # 예전 237 기준에서는 0건이었는데 BOM 기준에서는 조금 생긴다. 숨기지 않고 화면에 적는다.
-    import csv
-    keys = {(r['code'], r['cust']) for r in rows if r['only'] and r['rg'] in KEEP and '2026-' + r['mm'] in cur}
-    keys |= {(r['mat'], r['cust']) for r in rows if r['only'] and r['rg'] in KEEP and '2026-' + r['mm'] in cur}
-    ov = [o for o in csv.DictReader(open(os.path.join(ROOT, 'orders.csv'), encoding='utf-8-sig', newline=''))
-          if (o.get('order date') or '')[:4] == '2026'
-          and ((o.get('sku'), o.get('customer')) in keys or (o.get('part_no'), o.get('customer')) in keys)]
-    overlap = {'n': len(ov), 'usd': round(sum(float(o.get('amount') or 0) for o in ov), 2),
-               'who': ' · '.join(sorted({'%s %s' % (o.get('region'), o.get('customer')) for o in ov}))}
-    print('  캠페인 오더 원장과 고객·품번이 같은 줄 %d행 $%s %s'
+    print('  전 권역 연관 오더 합계 $%s · 전환 %d / %d종 (중국전용 %d / %d종)'
+          % (format(round(tot), ','), len(u26), n_cov, len(u_only), n_only))
+    overlap = {'n': sum(1 for r in rows if r['ext'] and '2026-' + r['mm'] in cur and dup(r)),
+               'usd': round(sum(d['dup26'] for d in prows), 2), 'excluded': True,
+               'who': ' · '.join('%s $%s' % (d['region'], format(round(d['dup26']), ',')) for d in prows if d['dup26'] > 0)}
+    print('  기존 캠페인 오더와 고객·품번이 같아 뺀 줄 %d행 $%s (%s)'
           % (overlap['n'], format(round(overlap['usd']), ','), overlap['who']))
     CNP = {
-        'union26': len(u26), 'union25': 0, 'overlap': overlap,
-        '_readme': '중국차 프로모션 — 4월 카탈로그 배포 뒤 5월부터의 오더. a26(합산 대상)는 ② 중국전용, '
-                   'all26 은 ① 커버 전체(참고). 재생성: python3 scripts/sync_cn_bom.py --src <xlsx>',
-        '_basis': '① 커버 전체는 공용 부품이 섞여 ChoiceKit 대상 SKU 와 겹치므로 연관 오더에 더하지 않음.',
-        'src': '2026 Choice Kit 통합 · 중국차_2026_raw', 'cut': cut, 'tgt_sku': n_only,
+        'union26': len(u26), 'union25': 0, 'overlap': overlap, 'union_only': len(u_only), 'only_bom': n_only,
+        '_readme': '중국차 프로모션 — 4월 카탈로그 배포 뒤 5월부터의 오더. cn26(연관 오더 합산분)은 ① 커버 전체 중 '
+                   '외부 고객 · 기존 캠페인 오더와 겹치는 줄 제외. only26 은 그중 ② 중국전용, all26 은 빼기 전 커버 전체(참고). '
+                   '재생성: python3 scripts/sync_cn_bom.py --src <xlsx>',
+        '_basis': '① 커버 전체를 연관 오더로 집계함(2026-12 결정). 내부거래와 기존 캠페인 오더 겹침은 뺌.',
+        'promo_basis': 'cover_ext',
+        'src': '2026 Choice Kit 통합 · 중국차_2026_raw', 'cut': cut, 'tgt_sku': n_cov,
         'basis': 'BOM', 'cover_bom': n_cov, 'noprev': True,
         'prev_note': '전년 동기 미집계 — 이 원장에는 2025 오더라인이 없음 (BOM 기준 2025 는 연간 합계만 있음)',
         'y25_ext_only': round(ext25_only, 2),
@@ -278,7 +295,7 @@ def main():
                        '우크라이나는 유럽(EU), 중국 본토 고객은 ASIA, 아프리카는 MENA 에 넣었음.'}
 
     # ── 3. cn_sku_impact.json — 프로모션 범위(세 권역 · 중국전용 · 5월~)의 품번 단위 ─
-    sel = [r for r in rows if r['rg'] in KEEP and r['only'] and '2026-' + r['mm'] in cur]
+    sel = [r for r in rows if promo(r)]
     amt = collections.defaultdict(float); cu = collections.defaultdict(set)
     rgn = collections.defaultdict(set); meta = {}; veh = collections.defaultdict(set)
     for r in sel:
@@ -318,9 +335,9 @@ def main():
                 for rg, d in g.items()}
     SKU = {
         'src': '2026 Choice Kit 통합 · 중국차_2026_raw',
-        'basis': '② 중국전용 BOM · 정가(USD) · %s-01 ~ %s · 전년 라인 없음(신규 = 2025 까지 오더 이력이 없던 BOM)' % (FROM, cut),
+        'basis': '① 커버 전체 BOM · 외부 고객 · 기존 캠페인 겹침 제외 · 정가(USD) · %s-01 ~ %s · 전년 라인 없음(신규 = 2025 까지 오더 이력이 없던 BOM)' % (FROM, cut),
         'rule': 'RUS 제외 · 우크라이나는 EU · 중국 본토는 ASIA · LATAM·MENA·CIS 만',
-        'cut': cut, 'start': FROM + '-01', 'regions': list(KEEP), 'noprev': True,
+        'cut': cut, 'start': FROM + '-01', 'regions': [d['region'] for d in prows if d['cn26'] > 0], 'noprev': True,
         'before': 0, 'after': ta, 'inc': ta, 'yoy': None,
         'conv': len(items), 'conv_prev': 0, 'cust': len({c for x in items for c in cu[x['sku']]}),
         'cls': {k: len(v) for k, v in byk.items()},
