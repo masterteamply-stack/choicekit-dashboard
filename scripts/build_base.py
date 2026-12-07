@@ -265,17 +265,17 @@ def build_sales(path, out, man, sku_gzip=True):
 
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument('--orders', required=True)
+    ap.add_argument('--orders', help='없으면 매출표 쪽 테이블만 만듦')
     ap.add_argument('--sales', required=True)
     ap.add_argument('--out', default='data_base')
     ap.add_argument('--no-gzip', action='store_true')
     a = ap.parse_args()
     os.makedirs(a.out, exist_ok=True)
     man = {'built_at': datetime.datetime.now().strftime('%Y-%m-%d %H:%M'),
-           'source_files': {'orders': os.path.basename(a.orders),
+           'source_files': {'orders': os.path.basename(a.orders) if a.orders else '',
                             'sales': os.path.basename(a.sales)},
            'files': {}}
-    build_orders(a.orders, a.out, man)
+    if a.orders: build_orders(a.orders, a.out, man)
     build_sales(a.sales, a.out, man, sku_gzip=not a.no_gzip)
     json.dump(man, open(os.path.join(a.out, 'manifest.json'), 'w', encoding='utf-8'),
               ensure_ascii=False, indent=1)
@@ -283,11 +283,12 @@ def main():
     print('=' * 64)
     for k, v in man['files'].items():
         print(f"  {k:<28}{v['rows']:>10,}행  {v['size']/1048576:>7.1f}MB")
-    om, sm = man['orders_meta'], man['sales_meta']
-    print(f"\n오더 원장 스냅 {om['snapshot']} · 마지막 오더일 {om['order_date_max']}")
-    print(f"  오더 {man['files']['kv_orders.csv']['rows']:,}건 · 합계 ${om['total_usd']:,.0f}")
-    print('  연도별 오더 (외부 / 계열사)')
-    for k, v in om['usd_by_year'].items():
+    om, sm = man.get('orders_meta'), man['sales_meta']
+    if om:
+     print(f"\n오더 원장 스냅 {om['snapshot']} · 마지막 오더일 {om['order_date_max']}")
+     print(f"  오더 {man['files']['kv_orders.csv']['rows']:,}건 · 합계 ${om['total_usd']:,.0f}")
+     print('  연도별 오더 (외부 / 계열사)')
+     for k, v in om['usd_by_year'].items():
         print(f"    {k}  외부 ${v['외부']/1e6:>7.2f}M   계열사 ${v['계열사']/1e6:>7.2f}M")
     print(f"\n매출표 작성 {sm['built']} · 확정 마감 {sorted(set(sm['last_actual'].values()))}")
     print('  연도별 매출 (외부 / 내부거래)')

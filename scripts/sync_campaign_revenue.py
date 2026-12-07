@@ -113,7 +113,9 @@ def main():
     REVW = {k: round(v, 2) for k, v in cur.items() if v}
     REVP = {k: round(v, 2) for k, v in pre.items() if v}
     meta = {'cut': cutm,
-            'note': '참여 고객사의 전 품목 매출 · 1~%d월 · 전년은 같은 구간' % int(cutm[5:])}
+            'note': '참여 고객사의 전 품목 매출 · 1~%d월 · 전년은 같은 구간' % int(cutm[5:])
+                    + ((' · %d월은 결산 전 예상매출(매출표 %s 작성)' % (int(cutm[5:]), man['sales_meta'].get('built', '')))
+                       if (late and fc) else '')}
     out = put(put(put(html, 'REVW', REVW), 'REVP', REVP), 'REVM', meta)
     changed = out != html
     if a.check:
