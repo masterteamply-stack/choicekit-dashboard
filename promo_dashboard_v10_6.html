@@ -3957,9 +3957,40 @@ function cnPromoOct(kgrid){
   let h=`<div style="margin:26px 0 10px;border-left:6px solid var(--brand);padding:3px 0 3px 12px">`
    +`<span style="font-size:20px;font-weight:800;letter-spacing:-0.5px">중국차 프로모션</span> `
    +`<span style="font-size:12.5px;color:var(--ink2)">· 4월 전 권역 카탈로그 배포 · ${cnFromM()}월 오더부터 취합 · 원장 ~${esc(CNP.cut)}${CNP.basis==='BOM'?' · BOM 기준':''}</span></div>`
-   +`<p class="note" style="margin:0 0 10px">4월에 카탈로그가 전 권역으로 나갔고, 10월에 MENA·LATAM 프로모션 콘텐츠가 본격 배포됐음. `
-   +`CIS 는 11월에 프로모션을 시작했음(권역 고객사 대상 이메일 · 론칭 인포그래픽·카탈로그). `
-   +`아래 수치는 세 권역 모두 ${cnFromM()}월 오더부터 같은 구간으로 취합한 것임.</p>`
+   +(()=>{
+      /* 섹션 정리 — 무슨 일이 언제 있었고(타임라인) 그 뒤 오더가 어떻게 됐는지(론칭 효과)를 먼저 보임.
+         CIS 는 11월에 권역 고객사 대상 이메일(론칭 인포그래픽·카탈로그)이 나간 뒤 오더가 크게 붙었음 — 그걸 맨 앞에 강조함. */
+      const F=cnFromM(), ML2=m=>+m.slice(5)+'월';
+      const sh={}; ['CIS','LATAM','MENA'].forEach(g=>sh[g]=cnRegionShare(g));
+      const c=sh.CIS, row=CNP.rows.find(r=>r.region==='CIS');
+      const top=c&&c.after>0?(()=>{
+        const mult=c.before>0?c.after/c.before:null, share=a26?c.after/a26*100:null;
+        const ms=(row.mser||[]), mx=Math.max(1,...ms.map(x=>x.cur||0));
+        const bars=ms.map(x=>{const on=+x.m.slice(5)>=c.start;
+          return `<div style="flex:1;min-width:0;text-align:center"><div style="height:54px;display:flex;align-items:flex-end;justify-content:center">`
+            +`<div style="width:62%;height:${Math.max(2,(x.cur||0)/mx*100)}%;background:${on?'var(--brand)':'var(--ring)'};border-radius:3px 3px 0 0"></div></div>`
+            +`<div style="font-size:10px;color:var(--ink2);margin-top:2px">${ML2(x.m)}</div>`
+            +`<div style="font-size:10px;font-weight:${on?800:400};color:${on?'var(--brand)':'var(--muted)'}">${x.cur?fc(x.cur):'–'}</div></div>`;}).join('');
+        return `<div style="display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:18px;align-items:center;border:1.5px solid var(--brand);border-radius:12px;padding:14px 18px;margin:0 0 12px;background:color-mix(in srgb,var(--brand) 5%,var(--surface))">`
+          +`<div><div style="font-size:12px;font-weight:800;color:var(--brand);letter-spacing:.2px">CIS · ${c.start}월 론칭 후 오더 전환</div>`
+          +`<div style="font-size:clamp(24px,2.3vw,34px);font-weight:800;line-height:1.15;margin:3px 0 4px">${fc(c.after)}`
+          +(mult?` <span style="font-size:.5em;font-weight:800;color:#fff;background:var(--brand);border-radius:8px;padding:2px 8px;vertical-align:.35em">론칭 전 ${F}~${c.start-1}월 누계의 ${mult>=10?Math.round(mult):mult.toFixed(1)}배</span>`:'')+`</div>`
+          +`<div style="font-size:12.5px;line-height:1.55;color:var(--ink)">${c.start}월에 CIS 권역 고객사 대상 이메일로 <b>론칭 인포그래픽·카탈로그가 나갔고</b>, 그 달에 바로 오더로 이어졌음. `
+          +`론칭 전 ${F}~${c.start-1}월은 ${fc(c.before)} 에 그쳤는데 ${c.start}월 한 달에 ${fc(c.after)} 가 들어와 `
+          +(share!=null?`세 권역 중국전용 오더 ${fc(a26)} 의 <b>${share.toFixed(0)}%</b> 를 차지함. `:'')
+          +`CIS 누계(${F}월~) 고객 ${c.cust}곳 · 오더 품번 ${c.sku}종.</div></div>`
+          +`<div><div class="sub3" style="font-size:11px;margin-bottom:2px">CIS 중국전용 월별 오더 · 붉은 막대가 론칭 이후</div><div style="display:flex;gap:4px;align-items:flex-end">${bars}</div></div></div>`;})():'';
+      const step=(when,what,res,hot)=>`<div style="flex:1;min-width:0;border-left:3px solid ${hot?'var(--brand)':'var(--ring)'};padding:2px 0 2px 10px">`
+        +`<div style="font-size:12px;font-weight:800;color:${hot?'var(--brand)':'var(--ink)'}">${when}</div>`
+        +`<div style="font-size:12px;line-height:1.45">${what}</div>`
+        +(res?`<div style="font-size:11.5px;color:var(--ink2);margin-top:2px">${res}</div>`:'')+`</div>`;
+      const aft=g=>sh[g]&&sh[g].after!=null?`${sh[g].start}월 이후 <b>${fc(sh[g].after)}</b>`:'';
+      return top
+       +`<div style="display:flex;gap:14px;margin:0 0 12px;flex-wrap:wrap">`
+       +step('4월','카탈로그 전 권역 배포',`오더는 다음 달인 ${F}월분부터 취합`)
+       +step('10월','MENA · LATAM 프로모션 콘텐츠 본격 배포',[sh.LATAM?'LATAM '+aft('LATAM'):'',sh.MENA?'MENA '+aft('MENA'):''].filter(Boolean).join(' · '))
+       +step('11월','CIS 론칭 — 권역 고객사 대상 이메일 · 인포그래픽·카탈로그 발송',c?'CIS '+aft('CIS'):'',1)
+       +`</div>`;})()
    +`<div class="card">`
    +kgrid([
      {lab:NP?'연관 오더 (당해)':'연관 오더 (전년 → 당해)',hero:1,
