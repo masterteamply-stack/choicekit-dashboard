@@ -4029,7 +4029,12 @@ function octMonth(A){
        return _t ? {lab:_t.lab, val:_t.n.toLocaleString()+'종', sub:_t.sub}
                  : {lab:'캠페인 연관 오더 발생 SKU', val:_gosku.toLocaleString()+'종',
                     sub:'캠페인별 합 · 한 품번이 두 캠페인에 걸리면 두 번 셈'};})(),
-     {lab:'집행 캠페인',val:`${Tov.run} / ${Tov.n}`,sub:`대상 고객 ${Tov.cust.size.toLocaleString()}곳`}].filter(Boolean),'k8 k8one')
+     {lab:'집행 캠페인',val:`${Tov.run} / ${Tov.n}`,
+      /* 대상 고객을 권역별로 나눠 적음 — 한 고객은 처음 걸린 캠페인의 권역 하나로만 셈(합 = 대상 고객 수) */
+      sub:`대상 고객 ${Tov.cust.size.toLocaleString()}곳`,
+      sub2:(()=>{const rg={};camps().forEach(c=>(c.custs||[]).forEach(k=>{if(!(k in rg))rg[k]=c.region;}));
+        const n={};Object.values(rg).forEach(r=>{n[r]=(n[r]||0)+1;});
+        return Object.entries(n).sort((x,y)=>y[1]-x[1]).map(([r,v])=>`${esc(r)} <b>${v}</b>곳`).join(' · ');})()}].filter(Boolean),'k8 k8one')
    +`<div style="margin:12px 0 0"></div>`
    +campTable()
    +`</div>`;
