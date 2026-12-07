@@ -4069,8 +4069,6 @@ function octMonth(A){
   h+=menaMonth(kgrid);
   h+=asiaBlk;
   h+=cnPromoOct(kgrid);   /* 중국차 프로모션 — SteerStar 바로 위 */
-  h+=skuImpactHTML();     /* SKU 기반 분석 — 중국차 블록 바로 아래 */
-
   /* ── SteerStar 파트너 오더·매출 추이 ── */
   if(ss&&ss.rows){
     /* 올해 SteerStar 에서 제외된 파트너는 미션 합계에 안 들어가므로 표에서 빼고, 제목에도 따로 적지 않음. */
@@ -4102,6 +4100,8 @@ function octMonth(A){
           return a?`<span class="${cls(b-a)}">${fmtPC((b-a)/a*100)}</span>`:'–';})()}</td></tr></tfoot></table></div>`
      +`<p class="note fn" style="padding-left:0;margin:4px 0 0"><b>미션</b> 세 칸은 프로그램이 정한 목표와 그 달성이고, 미션마다 기준이 다름 — Lordco 는 sell-out 증가, SERI 는 이벤트 기간(4/19~10/31) 오더, BAUTEN·RETEMS 는 미오더 품목 TOP 전환<br><b>고객사 전체 오더</b> 세 칸은 그 고객사가 올해 낸 <b>전 품목 오더 누계</b>(1~${(typeof CD!=='undefined'&&CD.cut)?+CD.cut.slice(5):10}월)와 전년 같은 구간 비교임 — 미션과 집계 대상이 달라 달성률과 방향이 다를 수 있음</p></div>`;
   }
+
+  h+=skuImpactHTML();     /* SKU 기반 분석 — SteerStar 블록 바로 아래 */
 
   /* ── 10월 특별 이슈 ──
      수치에서 자동으로 뽑던 항목은 모두 뺐다. 손으로 적은 것(A.issues)만 싣는다. */
