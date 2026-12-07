@@ -574,6 +574,10 @@ const A=D.activities, SCM=D.scope_meta;
 if(SCM&&!SCM.SELLOUT) SCM.SELLOUT={label:'전 품목 (Sell-out 프로모션)',
   rule:'대상 SKU 지정 없음 — 참여 고객사의 매장 Sell-out 실적이 캠페인 기준이고, 여기 금액은 그 고객사의 Sell-in 오더 추적치임.'};
 const FX=(D.fx||1280);   /* 고정 환율(2026 경영환율) — 화면에서 조정하지 않음 */
+/* SteerStar 오더 미션 완료 기준 — 기본은 달성률 100%. Kailos 는 90% 이상이면 성공으로 보기로 함. */
+const SS_DONE_AT={Kailos:90};
+const ssDoneAt=r=>{const k=Object.keys(SS_DONE_AT).find(k=>String(r&&r.name||'').indexOf(k)>=0);return k?SS_DONE_AT[k]:100;};
+const ssDone=r=>!!(r&&r.tgt>0&&(r.got||0)/r.tgt*100>=ssDoneAt(r));
 const cvr=(v,d)=>(v==null||!isFinite(v))?'–':`<b class="cvr">${(+v).toFixed(d==null?1:d)}%</b>`;   /* 전환율 강조 표기 */
 const esc=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 function fmtC(v){const a=Math.abs(v);
@@ -1649,7 +1653,7 @@ function ssPage(){
   const sum=(a,k)=>a.reduce((s,r)=>s+(r[k]||0),0);
   const tgt=sum(scored,'tgt'), got=sum(scored,'got'), rate=tgt?got/tgt*100:null;
   const lead=sum(live,'leads'), ltgt=sum(live,'lead_tgt'), lrate=ltgt?lead/ltgt*100:null;
-  const hit=scored.filter(r=>r.rate>=100).length, lhit=live.filter(r=>r.lead_rate>=100).length;
+  const hit=scored.filter(ssDone).length, lhit=live.filter(r=>r.lead_rate>=100).length;
   const med=scored.length?[...scored].sort((a,b)=>a.rate-b.rate)[Math.floor(scored.length/2)].rate:null;
 
   /* 선택한 권역에 진행 중인 파트너가 없으면 0 으로 가득한 화면 대신 그 사실을 알림. */
@@ -1678,8 +1682,8 @@ function ssPage(){
       return {lab:'종합 달성률',val:`${capped.toFixed(1)}%`,
         sub:`오더 <b class="${rate>=100?'up':'dn'}">${rate.toFixed(1)}%</b> · 설문 <b class="${lrate>=100?'up':'dn'}">${lrate.toFixed(1)}%</b> — 초과분은 100% 로 끊어 평균`,
         meter:capped};})():null,
-    {lab:'목표를 넘긴 파트너',val:`${hit}`,val2:`/ ${scored.length}`,
-     sub:`중간값 달성률 ${med==null?'–':med.toFixed(1)+'%'} — 합계는 상위 소수가 끌어올림`},
+    {lab:'미션 완료 파트너',val:`${hit}`,val2:`/ ${scored.length}`,
+     sub:`중간값 달성률 ${med==null?'–':med.toFixed(1)+'%'} — 합계는 상위 소수가 끌어올림 · Kailos 는 달성률 90% 이상 성공 기준`},
     {lab:'설문 참여 수',val:fmtQ(lead),val2:`/ ${fmtQ(ltgt)}`,
      sub:`달성률 <b class="${lrate>=100?'up':'dn'}">${lrate==null?'–':lrate.toFixed(1)+'%'}</b> · 목표 달성 ${lhit}곳`,meter:lrate},
     {lab:'예산 집행 (실적)',val:fmtW(BD('실적 (직접사용)')+BD('실적 (판촉물비용대체)')),
@@ -1695,7 +1699,7 @@ function ssPage(){
   const missBars=ord.map(r=>`<div class="brow">
       <span class="nm" title="${esc(r.name)}">${esc(r.country)} <span class="sub3">${esc(r.name.split(/[ ,]/)[0])}</span></span>
       ${bar(r,r.got,r.tgt,'var(--o4)')}
-      <span class="small num"><b class="${r.rate>=100?'up':'dn'}">${r.rate.toFixed(0)}%</b>
+      <span class="small num"><b class="${ssDone(r)?'up':'dn'}">${r.rate.toFixed(0)}%</b>${ssDone(r)&&r.rate<100?` <span class="sub3" style="font-size:10px">완료(${ssDoneAt(r)}% 기준)</span>`:''}
         <span class="sub3">${fmtC(r.got)} / ${fmtC(r.tgt)}</span></span></div>`).join('');
 
   const T1={title:'파트너별 오더 미션',csv:'steerstar_order_mission.csv',
@@ -4071,7 +4075,7 @@ function octMonth(A){
   if(ss&&ss.rows){
     /* 올해 SteerStar 에서 제외된 파트너는 미션 합계에 안 들어가므로 표에서 빼고, 제목에도 따로 적지 않음. */
     const rows=ss.rows.filter(r=>!r.dropped&&r.tgt).sort((a,b)=>(b.got||0)-(a.got||0));
-    const done=r=>r.tgt>0&&(r.got||0)>=r.tgt;   /* 올해 미션 목표를 채운 곳 */
+    const done=ssDone;   /* 올해 미션 완료 — Kailos 는 90% 기준 */
     const rt=(x,y)=>y?`<span class="${x/y>=1?'up':(x/y>=0.5?'':'dn')}">${(x/y*100).toFixed(0)}%</span>`:'<span class="sub3">–</span>';
     h+=`<div style="margin:26px 0 10px;border-left:6px solid var(--brand);padding:3px 0 3px 12px"><span style="font-size:20px;font-weight:800;letter-spacing:-0.5px">SteerStar</span> <span style="font-size:12.5px;color:var(--ink2)">· 파트너별 오더 미션 진행 · 미션 완료 ${rows.filter(done).length} / ${rows.length}곳</span></div><div class="card">`
      +`<div class="tblwrap"><table class="lts" style="font-size:12px"><thead>
@@ -4082,10 +4086,10 @@ function octMonth(A){
        <tr><th>목표</th><th>실적</th><th>달성률</th>
            <th class="sacol">2025</th><th class="sacol">2026</th><th class="sacol">전년 대비</th></tr></thead><tbody>`
      +rows.map(r=>`<tr${done(r)?' class="msdone"':''}><td style="text-align:left${done(r)?';box-shadow:inset 4px 0 0 var(--good)':''}">${esc(r.region||'')}</td>
-        <td style="text-align:left"><b>${esc(r.name||'')}</b>${done(r)?` <span style="background:var(--good);color:#fff;font-size:10.5px;font-weight:700;padding:1px 7px;border-radius:999px;white-space:nowrap;margin-left:4px">미션 완료</span>`:''}<div class="sub3" style="font-size:10.5px;font-weight:400">${esc(r.country||'')}</div></td>
+        <td style="text-align:left"><b>${esc(r.name||'')}</b>${done(r)?` <span style="background:var(--good);color:#fff;font-size:10.5px;font-weight:700;padding:1px 7px;border-radius:999px;white-space:nowrap;margin-left:4px">미션 완료</span>`:''}<div class="sub3" style="font-size:10.5px;font-weight:400">${esc(r.country||'')}${done(r)&&ssDoneAt(r)<100?` · 달성률 ${ssDoneAt(r)}% 이상 성공 기준`:''}</div></td>
         <td style="text-align:left;font-size:11px;white-space:normal">${esc(r.sub||r.act||'')}</td>
         <td class="num sub3">${fmtC(r.tgt||0)}</td><td class="num"><b>${fmtC(r.got||0)}</b></td>
-        <td class="num">${rt(r.got||0,r.tgt||0)}</td>
+        <td class="num">${done(r)&&r.got<r.tgt?`<span class="up">${(r.got/r.tgt*100).toFixed(0)}%</span>`:rt(r.got||0,r.tgt||0)}</td>
         <td class="num sub3 sacol">${r.o25?fmtC(r.o25):'<span class="sub3">–</span>'}</td>
         <td class="num sacol"><b>${r.o26?fmtC(r.o26):'·'}</b></td>
         <td class="num sacol">${r.yoy==null?`<span class="sub3">${r.o26?'신규':'–'}</span>`:`<span class="${cls(r.yoy)}">${fmtPC(r.yoy)}</span>`}</td></tr>`).join('')
