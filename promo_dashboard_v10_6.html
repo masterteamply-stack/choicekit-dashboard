@@ -238,7 +238,7 @@ th .up{color:#7be3b8}
 :root[data-theme="dark"]{ --pos:var(--s1); --neg:var(--brand); }
 .kpis.k6{grid-template-columns:1.4fr repeat(5,1fr)}
 .kpis.k8{grid-template-columns:1.5fr repeat(3,1fr)}
-.kpis.k8.k8one{grid-template-columns:2.25fr 1.35fr 1.05fr 1.15fr .85fr .85fr;gap:8px}   /* 월간 리포트 핵심 지표 — 여섯 타일을 한 줄에 */
+.kpis.k8.k8one{grid-template-columns:2.2fr 1.35fr 1.1fr 1.2fr .9fr;gap:10px}   /* 월간 리포트 핵심 지표 — 다섯 타일을 한 줄에 */
 .kpis.k8.k8one .tile{padding-left:12px;padding-right:12px}
 .kpis.k8.k8one .tile .val{font-size:clamp(17px,1.5vw,23px);white-space:nowrap}
 .kpis.k8.k8one .tile.hero .val{font-size:clamp(20px,1.95vw,29px)}
@@ -4010,7 +4010,7 @@ function octMonth(A){
       val:`<span style="font-size:clamp(26px,2.3vw,36px)">${fmtC(Tov.a25)} <span style="color:var(--muted);font-weight:400">→</span> ${fmtC(Tov.a26)}`
           +(_achM!=null?`<span style="display:inline-block;margin-left:.3em;padding:1px .34em;border-radius:9px;background:var(--brand);color:#fff;font-size:.78em;vertical-align:.1em">${_achM.toFixed(0)}%</span>`:'')
           +`</span>`,
-      sub:`전년 대비 <span class="${cls(Tov.yoy)}">${fmtPC(Tov.yoy)}</span>`
+      sub:`전년 대비 <span class="${cls(Tov.yoy)}">${fmtPC(Tov.yoy)}</span> · 순증액 <b class="${cls(_g26-_g25)}">${(_g26-_g25>=0?'+':'−')+fmtC(Math.abs(_g26-_g25))}</b>`
           +(_achM!=null?` · 달성률 — 목표 ${fmtC(_goalM)} (전년 동기 ×1.2)`:''),
       sub2:`대상 SKU 연관 오더 · 캠페인 기간만 · 원장 ~${esc(_ocut)}`},
      /* 연관 오더 타일과 같은 꼴 — 전년 → 당해 → 증감%. 전년은 흐리게. */
@@ -4029,7 +4029,6 @@ function octMonth(A){
        return _t ? {lab:_t.lab, val:_t.n.toLocaleString()+'종', sub:_t.sub}
                  : {lab:'캠페인 연관 오더 발생 SKU', val:_gosku.toLocaleString()+'종',
                     sub:'캠페인별 합 · 한 품번이 두 캠페인에 걸리면 두 번 셈'};})(),
-     {lab:'순증액',val:fmtC(_g26-_g25),sub:`연관 오더 당해 − 전년<br>전년보다 늘어난 금액`},
      {lab:'집행 캠페인',val:`${Tov.run} / ${Tov.n}`,sub:`대상 고객 ${Tov.cust.size.toLocaleString()}곳`}].filter(Boolean),'k8 k8one')
    +`<div style="margin:12px 0 0"></div>`
    +campTable()
