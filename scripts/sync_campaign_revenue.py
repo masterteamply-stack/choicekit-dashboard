@@ -44,7 +44,11 @@ def main():
     ap.add_argument('--through', help='끝달을 못박음 (예: 2026-10)')
     ap.add_argument('--with-forecast', action='store_true',
                     help='아직 결산 전인 달의 예상매출도 실적으로 같이 셈')
+    ap.add_argument('--confirmed-through',
+                    help='매출표에는 예상으로 들어 있지만 확정으로 보기로 한 마지막 달 (예: 2026-11)')
     a = ap.parse_args()
+    if a.confirmed_through:
+        a.through = a.through or a.confirmed_through; a.with_forecast = True
 
     html = open(a.html, encoding='utf-8', newline='').read()
     D = json.loads(re.search(r'<script>const D = (\{.*?\});</script>', html, re.S).group(1))
@@ -115,7 +119,7 @@ def main():
     meta = {'cut': cutm,
             'note': '참여 고객사의 전 품목 매출 · 1~%d월 · 전년은 같은 구간' % int(cutm[5:])
                     + ((' · %d월은 결산 전 예상매출(매출표 %s 작성)' % (int(cutm[5:]), man['sales_meta'].get('built', '')))
-                       if (late and fc) else '')}
+                       if (late and fc and not (a.confirmed_through and a.confirmed_through >= cutm)) else '')}
     out = put(put(put(html, 'REVW', REVW), 'REVP', REVP), 'REVM', meta)
     changed = out != html
     if a.check:

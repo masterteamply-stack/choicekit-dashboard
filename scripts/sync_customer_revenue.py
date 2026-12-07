@@ -43,6 +43,8 @@ def main():
     ap.add_argument('--base', default='data_base')
     ap.add_argument('--html', default=HTML)
     ap.add_argument('--check', action='store_true')
+    ap.add_argument('--confirmed-through',
+                    help='매출표에는 예상으로 들어 있지만 확정으로 보기로 한 마지막 달 (예: 2026-11)')
     a = ap.parse_args()
 
     html = open(a.html, encoding='utf-8', newline='').read()
@@ -50,6 +52,7 @@ def main():
     man = json.load(open(os.path.join(a.base, 'manifest.json'), encoding='utf-8'))
     cut = min(man['sales_meta']['last_actual'].values())          # 전 법인이 결산된 마지막 달
     cutm = '%s-%s' % (cut[:4], cut[4:])
+    if a.confirmed_through and a.confirmed_through > cutm: cutm = a.confirmed_through
     y = int(cutm[:4])
 
     buyers = collections.defaultdict(list)
@@ -94,7 +97,7 @@ def main():
             pre[code] += u
         elif ym[:4] == str(y):
             cur[code] += u
-            if r['is_forecast'] == '1': fc[code] += u
+            if r['is_forecast'] == '1' and ym > cutm: fc[code] += u
 
     REV = {k: [round(pre.get(k, 0.0), 2), round(cur.get(k, 0.0), 2)]
            for k in sorted(set(pre) | set(cur)) if pre.get(k) or cur.get(k)}
