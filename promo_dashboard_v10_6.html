@@ -116,6 +116,10 @@ p.sub3{font-size:12.5px;line-height:1.55}
 .meter{height:7px;border-radius:3px;background:var(--track);margin-top:9px;overflow:hidden}
 .meter i{display:block;height:100%;border-radius:3px;background:var(--s1)}
 .up{color:var(--good);font-weight:700}
+/* 전환율 강조 — 타일 설명 줄 안에서도 전환율 숫자가 먼저 눈에 들어오게 */
+.cvr{font-weight:800;font-size:1.22em;line-height:1;padding:1px 6px;border-radius:6px;white-space:nowrap;font-variant-numeric:tabular-nums;background:color-mix(in srgb,var(--brand) 11%,transparent)}
+.cvr:not(.up):not(.dn){color:var(--ink)}
+.cvr.up{background:color-mix(in srgb,var(--good) 13%,transparent)}
 table.lts tr.msdone td{background:color-mix(in srgb,var(--good) 12%,var(--surface))}   /* SteerStar 미션 완료 행 */
 .dn{color:var(--serious);font-weight:700}
 
@@ -570,6 +574,7 @@ const A=D.activities, SCM=D.scope_meta;
 if(SCM&&!SCM.SELLOUT) SCM.SELLOUT={label:'전 품목 (Sell-out 프로모션)',
   rule:'대상 SKU 지정 없음 — 참여 고객사의 매장 Sell-out 실적이 캠페인 기준이고, 여기 금액은 그 고객사의 Sell-in 오더 추적치임.'};
 const FX=(D.fx||1280);   /* 고정 환율(2026 경영환율) — 화면에서 조정하지 않음 */
+const cvr=(v,d)=>(v==null||!isFinite(v))?'–':`<b class="cvr">${(+v).toFixed(d==null?1:d)}%</b>`;   /* 전환율 강조 표기 */
 const esc=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 function fmtC(v){const a=Math.abs(v);
   if(v==null||!isFinite(v))return '–';
@@ -2071,7 +2076,7 @@ function latamBlock(){
     sub:CS.map(c=>`${esc(c.program.replace(' Campaign','').replace(' Promotion',''))} ${c.n_cust}곳`).join(' · ')},
    tt?{lab:'대상 SKU 오더 전환',
     val:`${to}<span style="font-size:15px;color:var(--muted);font-weight:400"> / ${tt}종</span>`,
-    sub:`전환율 ${(to/tt*100).toFixed(1)}% · 대상 SKU 가 지정된 ${tg.length}개 캠페인만`}:null,
+    sub:`전환율 ${cvr(to/tt*100)} · 대상 SKU 가 지정된 ${tg.length}개 캠페인만`}:null,
    oct.ytd?{lab:`전 품목 오더 (1~${+COCT.month.slice(5)}월 누계)`,val:fmtC(oct.ytd),
     sub:`${oct.ytdq.toLocaleString()}개 · 고객 ${oct.n}곳 · 그 고객사의 모든 오더 — 캠페인 대상으로 좁히지 않음`}:null
  ].filter(Boolean);
@@ -2147,13 +2152,13 @@ function mfTable(){
    {lab:'오더 집계 고객',val:`${T.cust}개사`,sub:`${T.groups}개 모델군 게시`},
    {lab:'오더 전환 SKU',
     val:`${T.hit}<span style="font-size:15px;color:var(--muted);font-weight:400"> / ${T.n}종</span>`,
-    sub:`대상 SKU 전환율 ${(T.hit/T.n*100).toFixed(1)}% · 게시일 이후 오더만`}];
+    sub:`대상 SKU 전환율 ${cvr(T.hit/T.n*100)} · 게시일 이후 오더만`}];
  return `<div style="margin:26px 0 10px;border-left:6px solid var(--brand);padding:3px 0 3px 12px"><span style="font-size:20px;font-weight:800;letter-spacing:-0.5px">LATAM · CTR MarketFit</span> <span style="font-size:12.5px;color:var(--ink2)">· 국가·고객사별 전환 현황</span></div><div class="card">`
   +`<div class="kpis k4" style="margin:0 0 12px">`
   +K.map(k=>`<div class="tile${k.hero?' hero':''}"><div class="lab">${k.lab}</div><div class="val">${k.val}</div><div class="sub2">${k.sub}</div></div>`).join('')
   +`</div>`
   +`<ul class="lead">`
-   +`<li>대상 ${T.n}종 가운데 <b>${T.hit}종</b>이 게시일 이후 오더로 이어짐 — 전환율 <b>${(T.hit/T.n*100).toFixed(0)}%</b></li>`
+   +`<li>대상 ${T.n}종 가운데 <b>${T.hit}종</b>이 게시일 이후 오더로 이어짐 — 전환율 ${cvr(T.hit/T.n*100,0)}</li>`
    +`<li>캠페인 오더 <b>${fmtC(T.a)}</b> · 수량 ${T.q.toLocaleString()} · 고객 ${T.cust}곳</li>`
    +(MF.rows.filter(r=>r.started&&!r.hit).length
       ?`<li>게시했지만 아직 오더가 없는 모델군 <b>${MF.rows.filter(r=>r.started&&!r.hit).length}개</b> — ${esc(MF.rows.filter(r=>r.started&&!r.hit).map(r=>r.make+' '+r.model).join(' · '))}</li>`:'')
@@ -2850,7 +2855,7 @@ function sepMonth(A){
     <p class="note">Asian / European 차종 Catalogue 확산으로 End User 인지와 리테일 채널 활용 기반을 동시에 확대. 대상: ${cis.target_countries.join(' · ')} · 게시 ${cis.posted_at}<br><span style="color:var(--ink2)">Catalogue 2종 + SNS 콘텐츠 6종을 제작해 4~5월 4개국 15개사 이메일 선배포 후 공식 웹 다운로드·SNS로 다채널 확장 활용 중 · Asian은 오더 성과 중심, European은 다운로드 관심도 중심으로 역할 구분해 후속 전환 추적 필요함.</span></p>`
    +kgrid([
      {lab:'게시물 조회수',val:cis.views.toLocaleString()},
-     {lab:'Catalogue 다운로드',val:cis.downloads_total.toLocaleString(),sub:`전환율 ${(cis.download_rate*100).toFixed(1)}%`},
+     {lab:'Catalogue 다운로드',val:cis.downloads_total.toLocaleString(),sub:`전환율 ${cvr(cis.download_rate*100)}`},
      {lab:'Asian 다운로드',val:cis.downloads_asian.toLocaleString()},
      {lab:'European 다운로드',val:cis.downloads_european.toLocaleString()}],'k6')
    +`<div class="grid2"><div><div class="sub3" style="margin:4px 0 2px">Asian vs European 다운로드</div>`
@@ -3220,7 +3225,7 @@ function cisPill(s){
 }
 /* 대상 SKU 대비 오더가 난 비율. 색 기준은 권역×캠페인 표의 전환율과 같게 둠. */
 function cisConv(got,n){if(!n) return '<span class="sub3">–</span>';
-  const p=got/n*100; return `<b class="${p>=70?'up':(p>=30?'':'dn')}">${p.toFixed(1)}%</b>`;}
+  const p=got/n*100; return `<b class="cvr ${p>=70?'up':(p>=30?'':'dn')}">${p.toFixed(1)}%</b>`;}
 function cisH4(t,s){
   return `<div style="font-size:15px;font-weight:800;letter-spacing:-0.3px;margin:20px 0 4px;padding-top:14px;border-top:1px solid var(--ring)">${esc(t)}</div>`
     +(s?`<p class="sub3" style="margin:0 0 9px;line-height:1.55">${s}</p>`:'');
@@ -3918,7 +3923,7 @@ function cnPromoOct(kgrid){
       sub2:'② 중국전용 품번만 — ChoiceKit 연관 오더에 이 값이 더해짐'},
      /* 권역이 같은 카탈로그를 쓰므로 전환 품번은 권역 합이 아니라 합집합(union26) */
      {lab:'카탈로그 대상 품번',val:`${CNP.union26} <span style="color:var(--muted);font-weight:400">/ ${CNP.tgt_sku}종</span>`,
-      sub:`오더로 이어진 품번 · 전환 ${CNP.tgt_sku?(CNP.union26/CNP.tgt_sku*100).toFixed(0):0}%${NP?'':' · 전년 '+CNP.union25+'종'}`
+      sub:`오더로 이어진 품번 · 전환율 ${cvr(CNP.tgt_sku?CNP.union26/CNP.tgt_sku*100:0,0)}${NP?'':' · 전년 '+CNP.union25+'종'}`
           +`<br>${run.map(r=>`${esc(r.region)} ${r.cn26_sku}종`).join(' · ')} — 권역이 겹쳐 합이 아니라 합집합임`},
      {lab:'적용 권역',val:`${run.length} <span style="color:var(--muted);font-weight:400">/ ${CNP.rows.length}</span>`,
       sub:run.map(r=>esc(r.region)).join(' · ')+(wait.length?` · ${wait.map(r=>esc(r.region)).join(' · ')} 시작 예정`:'')},
@@ -4015,7 +4020,7 @@ function octMonth(A){
       sub2:(typeof REVM!=='undefined'&&REVM.note)?esc(REVM.note):''}:null,
      _tc.length?{lab:'대상 SKU 오더 전환',
       val:`${_s25} <span style="color:var(--muted);font-weight:400">→</span> ${_s26}<span style="font-size:15px;color:var(--muted);font-weight:400">종</span>`,
-      sub:`<span class="${cls(_s26-_s25)}">${_s25?((_s26-_s25)/_s25*100>=0?'+':'')+((_s26-_s25)/_s25*100).toFixed(0)+'%':'–'}</span> · 대상 ${_tsku.toLocaleString()}종 중 ${(_s26/_tsku*100).toFixed(1)}%`}:null,
+      sub:`<span class="${cls(_s26-_s25)}">${_s25?((_s26-_s25)/_s25*100>=0?'+':'')+((_s26-_s25)/_s25*100).toFixed(0)+'%':'–'}</span> · 대상 ${_tsku.toLocaleString()}종 중 전환율 ${cvr(_s26/_tsku*100)}`}:null,
      (()=>{const _t=campSkuTile();
        return _t ? {lab:_t.lab, val:_t.n.toLocaleString()+'종', sub:_t.sub}
                  : {lab:'캠페인 연관 오더 발생 SKU', val:_gosku.toLocaleString()+'종',
@@ -4373,7 +4378,7 @@ function ssmLedgerHTML(m){
     h+='<div class="skui-cls"><b>미션 목록 '+N(s.top_full_n)+'종</b> '
      +'<span class="skui-mut">(TOP '+N(s.top_n)+' + Pair)</span> 중 '
      +(s.top_unseen_n?('이 원장에 보이는 <b>'+N(s.top_seen_n)+'종</b> 가운데 '):'')
-     +'<b>'+N(s.top_hit)+'종</b>이 오더로 전환 — <b>'+pct+'%</b> · '+M(s.top_amt)
+     +'<b>'+N(s.top_hit)+'종</b>이 오더로 전환 — <b class="cvr">'+pct+'%</b> · '+M(s.top_amt)
      +(s.off_n!=null?(' <span class="skui-mut">· 목록 밖 품번 '+N(s.off_n)+'종 '+M(s.off_amt)+'</span>')
         :(s.off_note?(' <span class="skui-mut">· '+skuiEsc(s.off_note)+'</span>'):''))+'</div>';
     if(s.full_lines) h+='<div class="skui-cls skui-mut" style="margin-top:4px">'
@@ -4862,7 +4867,7 @@ function campSkuTile(){
   const C=(typeof SKUI!=='undefined'&&SKUI&&SKUI.camp_sku)||null;
   if(!C||!C.union) return null;
   const sub='전체 오더 원장 '+C.ledger.toLocaleString()+'종 중 '
-    +(C.cover_pct!=null?'<b>'+C.cover_pct+'%</b>':'–')
+    +(C.cover_pct!=null?'<b class="cvr">'+C.cover_pct+'%</b>':'–')
     +' · 캠페인별 합 '+C.sum.toLocaleString()+'종(중복 포함)';
   return {n:C.union, lab:'캠페인 연관 오더 발생 SKU', sub:sub, cover:C.cover_pct, ledger:C.ledger};
 }
@@ -4971,12 +4976,12 @@ function skuReportParts(S, X, SSM) {
   const tiles = '<div class="skui-tiles">'
     + tile('A · 대상 품번 전환', N(convAll) + '<span style="font-size:14px;color:var(--muted,#8a8a8f);font-weight:400"> / ' + N(tgtAll) + '종</span>',
            'ChoiceKit SKU 대상 프로모션 ' + N((S.by_camp || []).length + (X ? 1 : 0)) + '건 · 전환율 '
-           + (tgtAll ? (convAll / tgtAll * 100).toFixed(1) : '–') + '%')
+           + (tgtAll ? cvr(convAll / tgtAll * 100) : '–'))
     + tile('A · 집행 전 → 후', M(bAll) + ' → ' + M(aAll), P(yAll) + ' · ' + M(aAll - bAll)
            + ' <span class="skui-mut">· 확장형은 증가 · 주력형은 전년 기저가 커서 감소</span>')
     + tile('B · 미션 목록 전환', N(bConv) + '<span style="font-size:14px;color:var(--muted,#8a8a8f);font-weight:400"> / ' + N(bList) + '종</span>',
            '품번 목록이 있는 ' + MSL.length + '개 고객사 · '
-           + (bList ? (bConv / bList * 100).toFixed(1) : '–') + '%'
+           + (bList ? cvr(bConv / bList * 100) : '–')
            + (kConv ? ' <span class="skui-mut">· 차종 기준 Kailos 신규 ' + N(kConv) + '종 별도</span>' : ''), true)
     + tile('B · 미션 실적', M(bGot) + '<span style="font-size:14px;color:var(--muted,#8a8a8f);font-weight:400"> / ' + M(bTgt) + '</span>',
            '달성률 ' + (bTgt ? (bGot / bTgt * 100).toFixed(1) : '–') + '% · 그중 연관 오더에 더할 수 있는 몫 <b>'
