@@ -269,7 +269,7 @@ def main():
         'src': '2026 Choice Kit 통합 · 중국차_2026_raw', 'cut': cut, 'tgt_sku': n_cov,
         'basis': 'BOM', 'cover_bom': n_cov, 'noprev': not HAS_PREV,
         'prev_note': ('전년 = 2025 전사 오더(SAP · CTR K)에서 같은 커버 BOM · 같은 달 · 외부 고객 · 같은 겹침 제외 규칙으로 셈. '
-                      '2026 에 오더가 있는 BOM 기준이라 2025 연간 합계의 약 98% 를 덮음.') if HAS_PREV else
+                      '커버 BOM 은 중국차 제품리스트 448개 그대로라 2025 연간 합계가 오더분석 시트와 일치함.') if HAS_PREV else
                      '전년 동기 미집계 — 이 원장에는 2025 오더라인이 없음 (BOM 기준 2025 는 연간 합계만 있음)',
         'prev_src': 'Order_K_2025 (SAP 전사 오더 · CTR K)' if HAS_PREV else '',
         'y25_ext_only': round(ext25_only, 2), 'yoy_ref': yoy_ref,

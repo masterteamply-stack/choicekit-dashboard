@@ -741,12 +741,12 @@
    "cut": "2026-11-30",
    "n": 448,
    "conv": 113,
-   "conv_prev": 74,
+   "conv_prev": 77,
    "new": 25,
-   "before": 1031002.34,
+   "before": 1051498.77,
    "after": 1044013.61,
-   "inc": 13011.27,
-   "yoy": 1.3,
+   "inc": -7485.16,
+   "yoy": -0.7,
    "cust": 122,
    "region": [
     "CIS",
@@ -7773,8 +7773,8 @@
  },
  "tgt_all": 7104,
  "conv_all": 474,
- "before_all": 3094185.82,
+ "before_all": 3114682.25,
  "after_all": 2782267.91,
- "delta_all": -311917.91,
- "yoy_all": -10.1
+ "delta_all": -332414.34,
+ "yoy_all": -10.7
 }

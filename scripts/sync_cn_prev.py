@@ -11,9 +11,10 @@
   BOM = 자재코드 앞 7자리 · 금액 = List price (USD) · 날짜 = Customer Ref. Date
   권역 = Sales District(Name) → 권역, 단 RU→RUS · UA→EU · CN→ASIA
   내부거래 = 판매처 이름이 'CTR ' 로 시작(CTR RUS · CTR EUROPE · CTR America)
+BOM 목록
+  cn_bom_list.csv — 「중국차_제품리스트.xlsx」(448개 · ONLY 406 · COMMON 42)를 그대로 옮긴 것.
+  이 목록으로 추리면 오더분석 시트의 2025 연간 합계(외부·내부 · 금액·종수)와 정확히 맞는다.
 한계
-  · BOM 목록은 2026 raw 에 오더가 있는 BOM 에서 가져온다(제품리스트 448개 전체 목록이 따로 없음).
-    2025 에만 팔린 커버 BOM 은 빠진다 — 오더분석 시트의 2025 연간 합계와 대조해 차이를 찍는다.
   · CTR K 오더만 있다(2026 raw 는 CTR VINA 도 포함)."""
 import argparse, collections, csv, datetime, importlib.util, os, sys
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
@@ -50,8 +51,11 @@ def main():
     spec = importlib.util.spec_from_file_location('cnbom', os.path.join(ROOT, 'scripts', 'sync_cn_bom.py'))
     B = importlib.util.module_from_spec(spec); spec.loader.exec_module(B)
     rows26, _, G = B.read(a.src)
-    only = {}
-    for r in rows26: only[r['bom']] = only.get(r['bom'], False) or r['only']
+    # 커버 BOM 과 중국전용 여부는 제품리스트(cn_bom_list.csv)에서 — 2025 에만 팔린 BOM 도 빠지지 않게
+    only = {r['bom']: r['scope'].upper() == 'ONLY'
+            for r in csv.DictReader(open(os.path.join(ROOT, 'cn_bom_list.csv'), encoding='utf-8', newline=''))}
+    bad = [r['bom'] for r in rows26 if r['bom'] not in only or only[r['bom']] != r['only']]
+    if bad: sys.exit('2026 raw 와 제품리스트가 어긋남: %s' % sorted(set(bad))[:10])
     out, nozone = [], collections.Counter()
     for r in lines(a.orders):
         bom = str(r['Material'] or '')[:7]
