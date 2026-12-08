@@ -1762,14 +1762,14 @@ function ssPage(){
     +(conv.length?` 설문 미션을 다른 미션으로 전환한 ${conv.length}곳(${conv.map(r=>esc(r.name.split(/[ ,]/)[0])).join(' · ')})은 설문 집계에서 빼고, 전환 미션 결과로 판정함.`:'');
 
   const K=[
-    {lab:'오더 미션 목표 → 실적',hero:1,val:`${fmtC(tgt)} <span style="color:var(--muted);font-weight:400">→</span> ${fmtC(got)}`,
-     sub:`미션 진행 ${scored.length}곳 합계`,sub2:`합계 달성률 <b class="${rate>=100?'up':'dn'}">${rate==null?'–':rate.toFixed(1)+'%'}</b>`},
-    /* SteerStar 목표는 오더 미션과 설문 참여 둘임. 각각 100% 로 끊어 평균 —
+    /* 종합 달성률을 맨 앞에(히어로). SteerStar 목표는 오더 미션과 설문 참여 둘임. 각각 100% 로 끊어 평균 —
        안 끊으면 오더 초과분이 설문 미달을 덮어 종합이 실제보다 높게 보임. */
     (rate!=null&&lrate!=null)?(()=>{const capped=(Math.min(rate,100)+Math.min(lrate,100))/2;
-      return {lab:'종합 달성률',val:`${capped.toFixed(1)}%`,
+      return {lab:'종합 달성률',hero:1,val:`${capped.toFixed(1)}%`,
         sub:`오더 <b class="${rate>=100?'up':'dn'}">${rate.toFixed(1)}%</b> · 설문 <b class="${lrate>=100?'up':'dn'}">${lrate.toFixed(1)}%</b> — 초과분은 100% 로 끊어 평균`,
         meter:capped};})():null,
+    {lab:'오더 미션 목표 → 실적',val:`${fmtC(tgt)} <span style="color:var(--muted);font-weight:400">→</span> ${fmtC(got)}`,
+     sub:`미션 진행 ${scored.length}곳 합계`,sub2:`합계 달성률 <b class="${rate>=100?'up':'dn'}">${rate==null?'–':rate.toFixed(1)+'%'}</b>`},
     {lab:'미션 완료 파트너',val:`${hit}`,val2:`/ ${scored.length}`,
      sub:`중간값 달성률 ${med==null?'–':med.toFixed(1)+'%'} — 합계는 상위 소수가 끌어올림 · Kailos 는 달성률 90% 이상 성공 기준`},
     {lab:'설문 참여 수',val:fmtQ(lead),val2:`/ ${fmtQ(ltgt)}`,
