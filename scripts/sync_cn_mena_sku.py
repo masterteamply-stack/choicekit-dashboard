@@ -28,7 +28,8 @@ s = open(HTML, encoding='utf-8').read()
 O, P = const(s, 'CNORD'), const(s, 'CNP')
 mdl = collections.defaultdict(list)
 for r in csv.DictReader(open(BOM, encoding='utf-8-sig')):
-    m = ('%s %s' % (r['brand'], r['model'])).strip()
+    b, md = r['brand'].strip(), r['model'].strip()
+    m = md if md.upper().startswith(b.upper()) else ('%s %s' % (b, md)).strip()
     if m not in mdl[r['bom']]: mdl[r['bom']].append(m)
 
 ms = [m for m in O['months'] if m >= FROM]
