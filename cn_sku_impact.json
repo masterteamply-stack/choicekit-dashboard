@@ -1,6 +1,6 @@
 {
  "src": "2026 Choice Kit 통합 · 중국차_2026_raw",
- "basis": "① 커버 전체 BOM · 외부 고객 · 기존 캠페인 겹침 제외 · 정가(USD) · 2026-05-01 ~ 2026-11-30 · 전년 라인 없음(신규 = 2025 까지 오더 이력이 없던 BOM)",
+ "basis": "① 커버 전체 BOM · 외부 고객 · 기존 캠페인 겹침 제외 · 정가(USD) · 2026-05-01 ~ 2026-11-30 · 전년은 2025 같은 달(신규 = 2025 까지 오더 이력이 없던 BOM)",
  "rule": "RUS 제외 · 우크라이나는 EU · 중국 본토는 ASIA · LATAM·MENA·CIS 만",
  "cut": "2026-11-30",
  "start": "2026-05-01",
@@ -13,13 +13,13 @@
   "EU",
   "OC"
  ],
- "noprev": true,
- "before": 0,
+ "noprev": false,
+ "before": 1031002.34,
  "after": 1044013.61,
- "inc": 1044013.61,
- "yoy": null,
+ "inc": 13011.27,
+ "yoy": 1.3,
  "conv": 113,
- "conv_prev": 0,
+ "conv_prev": 74,
  "cust": 123,
  "cls": {
   "기존": 88,
@@ -43,9 +43,9 @@
      "NA",
      "OC"
     ],
-    "before": 0,
+    "before": 143457.19,
     "after": 116109.94,
-    "inc": 116109.94,
+    "inc": -27347.25,
     "cust": 69,
     "kind": "기존"
    },
@@ -62,9 +62,9 @@
      "NA",
      "OC"
     ],
-    "before": 0,
+    "before": 103868.13,
     "after": 113966.24,
-    "inc": 113966.24,
+    "inc": 10098.11,
     "cust": 52,
     "kind": "기존"
    },
@@ -81,9 +81,9 @@
      "NA",
      "OC"
     ],
-    "before": 0,
+    "before": 117745.11,
     "after": 105252.18,
-    "inc": 105252.18,
+    "inc": -12492.93,
     "cust": 64,
     "kind": "기존"
    },
@@ -100,9 +100,9 @@
      "NA",
      "OC"
     ],
-    "before": 0,
+    "before": 113442.07,
     "after": 101929.12,
-    "inc": 101929.12,
+    "inc": -11512.95,
     "cust": 56,
     "kind": "기존"
    },
@@ -119,9 +119,9 @@
      "NA",
      "OC"
     ],
-    "before": 0,
+    "before": 116151.52,
     "after": 101091.64,
-    "inc": 101091.64,
+    "inc": -15059.88,
     "cust": 61,
     "kind": "기존"
    },
@@ -138,9 +138,9 @@
      "NA",
      "OC"
     ],
-    "before": 0,
+    "before": 91737.59,
     "after": 78568.43,
-    "inc": 78568.43,
+    "inc": -13169.16,
     "cust": 55,
     "kind": "기존"
    },
@@ -157,9 +157,9 @@
      "NA",
      "OC"
     ],
-    "before": 0,
+    "before": 49377.09,
     "after": 58664.09,
-    "inc": 58664.09,
+    "inc": 9287.0,
     "cust": 47,
     "kind": "기존"
    },
@@ -173,9 +173,9 @@
      "LATAM",
      "MENA"
     ],
-    "before": 0,
+    "before": 55450.86,
     "after": 46930.74,
-    "inc": 46930.74,
+    "inc": -8520.12,
     "cust": 35,
     "kind": "기존"
    },
@@ -192,9 +192,9 @@
      "NA",
      "OC"
     ],
-    "before": 0,
+    "before": 48643.27,
     "after": 39489.23,
-    "inc": 39489.23,
+    "inc": -9154.04,
     "cust": 47,
     "kind": "기존"
    },
@@ -211,9 +211,9 @@
      "NA",
      "OC"
     ],
-    "before": 0,
+    "before": 37476.8,
     "after": 39325.26,
-    "inc": 39325.26,
+    "inc": 1848.46,
     "cust": 46,
     "kind": "기존"
    }
@@ -227,7 +227,7 @@
      "CIS",
      "LATAM"
     ],
-    "before": 0,
+    "before": 0.0,
     "after": 18152.84,
     "inc": 18152.84,
     "cust": 4,
@@ -240,7 +240,7 @@
     "region": [
      "CIS"
     ],
-    "before": 0,
+    "before": 0.0,
     "after": 4947.55,
     "inc": 4947.55,
     "cust": 1,
@@ -254,7 +254,7 @@
      "CIS",
      "LATAM"
     ],
-    "before": 0,
+    "before": 0.0,
     "after": 1897.46,
     "inc": 1897.46,
     "cust": 3,
@@ -268,7 +268,7 @@
      "CIS",
      "LATAM"
     ],
-    "before": 0,
+    "before": 0.0,
     "after": 1897.46,
     "inc": 1897.46,
     "cust": 3,
@@ -282,7 +282,7 @@
      "ASIA",
      "LATAM"
     ],
-    "before": 0,
+    "before": 0.0,
     "after": 1074.7,
     "inc": 1074.7,
     "cust": 4,
@@ -295,7 +295,7 @@
     "region": [
      "CIS"
     ],
-    "before": 0,
+    "before": 0.0,
     "after": 989.92,
     "inc": 989.92,
     "cust": 1,
@@ -308,7 +308,7 @@
     "region": [
      "LATAM"
     ],
-    "before": 0,
+    "before": 0.0,
     "after": 519.0,
     "inc": 519.0,
     "cust": 1,
@@ -322,7 +322,7 @@
      "LATAM",
      "MENA"
     ],
-    "before": 0,
+    "before": 0.0,
     "after": 446.2,
     "inc": 446.2,
     "cust": 3,
@@ -336,7 +336,7 @@
      "LATAM",
      "MENA"
     ],
-    "before": 0,
+    "before": 0.0,
     "after": 383.34,
     "inc": 383.34,
     "cust": 3,
@@ -350,7 +350,7 @@
      "LATAM",
      "MENA"
     ],
-    "before": 0,
+    "before": 0.0,
     "after": 358.26,
     "inc": 358.26,
     "cust": 3,
@@ -368,9 +368,9 @@
     "LATAM",
     "MENA"
    ],
-   "before": 0,
+   "before": 1348.94,
    "after": 1285.6,
-   "inc": 1285.6,
+   "inc": -63.34,
    "cust": 11,
    "kind": "기존"
   },
@@ -387,9 +387,9 @@
     "NA",
     "OC"
    ],
-   "before": 0,
+   "before": 113442.07,
    "after": 101929.12,
-   "inc": 101929.12,
+   "inc": -11512.95,
    "cust": 56,
    "kind": "기존"
   },
@@ -401,9 +401,9 @@
     "ASIA",
     "LATAM"
    ],
-   "before": 0,
+   "before": 189.1,
    "after": 752.58,
-   "inc": 752.58,
+   "inc": 563.48,
    "cust": 3,
    "kind": "기존"
   },
@@ -414,9 +414,9 @@
    "region": [
     "LATAM"
    ],
-   "before": 0,
+   "before": 151.2,
    "after": 351.5,
-   "inc": 351.5,
+   "inc": 200.3,
    "cust": 2,
    "kind": "기존"
   },
@@ -429,9 +429,9 @@
     "EU",
     "LATAM"
    ],
-   "before": 0,
+   "before": 739.79,
    "after": 1000.21,
-   "inc": 1000.21,
+   "inc": 260.42,
    "cust": 4,
    "kind": "기존"
   },
@@ -442,9 +442,9 @@
    "region": [
     "LATAM"
    ],
-   "before": 0,
+   "before": 432.0,
    "after": 545.5,
-   "inc": 545.5,
+   "inc": 113.5,
    "cust": 2,
    "kind": "기존"
   },
@@ -456,7 +456,7 @@
     "CIS",
     "LATAM"
    ],
-   "before": 0,
+   "before": 0.0,
    "after": 554.9,
    "inc": 554.9,
    "cust": 3,
@@ -470,7 +470,7 @@
     "LATAM",
     "MENA"
    ],
-   "before": 0,
+   "before": 0.0,
    "after": 310.92,
    "inc": 310.92,
    "cust": 2,
@@ -484,7 +484,7 @@
     "LATAM",
     "MENA"
    ],
-   "before": 0,
+   "before": 0.0,
    "after": 310.92,
    "inc": 310.92,
    "cust": 2,
@@ -498,7 +498,7 @@
     "CIS",
     "LATAM"
    ],
-   "before": 0,
+   "before": 0.0,
    "after": 8494.72,
    "inc": 8494.72,
    "cust": 2,
@@ -511,7 +511,7 @@
    "region": [
     "LATAM"
    ],
-   "before": 0,
+   "before": 0.0,
    "after": 300.8,
    "inc": 300.8,
    "cust": 2,
@@ -525,7 +525,7 @@
     "ASIA",
     "MENA"
    ],
-   "before": 0,
+   "before": 0.0,
    "after": 247.4,
    "inc": 247.4,
    "cust": 2,
@@ -539,7 +539,7 @@
     "LATAM",
     "MENA"
    ],
-   "before": 0,
+   "before": 0.0,
    "after": 208.0,
    "inc": 208.0,
    "cust": 2,
@@ -553,7 +553,7 @@
     "LATAM",
     "MENA"
    ],
-   "before": 0,
+   "before": 0.0,
    "after": 208.0,
    "inc": 208.0,
    "cust": 2,
@@ -566,7 +566,7 @@
    "region": [
     "LATAM"
    ],
-   "before": 0,
+   "before": 0.0,
    "after": 81.6,
    "inc": 81.6,
    "cust": 1,
@@ -580,7 +580,7 @@
     "LATAM",
     "MENA"
    ],
-   "before": 0,
+   "before": 0.0,
    "after": 446.2,
    "inc": 446.2,
    "cust": 3,
@@ -593,7 +593,7 @@
    "region": [
     "LATAM"
    ],
-   "before": 0,
+   "before": 0.0,
    "after": 105.9,
    "inc": 105.9,
    "cust": 1,
@@ -606,7 +606,7 @@
    "region": [
     "LATAM"
    ],
-   "before": 0,
+   "before": 0.0,
    "after": 105.9,
    "inc": 105.9,
    "cust": 1,
@@ -624,9 +624,9 @@
     "NA",
     "OC"
    ],
-   "before": 0,
+   "before": 24671.79,
    "after": 23449.38,
-   "inc": 23449.38,
+   "inc": -1222.41,
    "cust": 30,
    "kind": "기존"
   },
@@ -642,9 +642,9 @@
     "NA",
     "OC"
    ],
-   "before": 0,
+   "before": 23355.16,
    "after": 20713.08,
-   "inc": 20713.08,
+   "inc": -2642.08,
    "cust": 30,
    "kind": "기존"
   },
@@ -655,9 +655,9 @@
    "region": [
     "CIS"
    ],
-   "before": 0,
+   "before": 82.08,
    "after": 355.4,
-   "inc": 355.4,
+   "inc": 273.32,
    "cust": 1,
    "kind": "기존"
   },
@@ -668,9 +668,9 @@
    "region": [
     "CIS"
    ],
-   "before": 0,
+   "before": 82.08,
    "after": 355.4,
-   "inc": 355.4,
+   "inc": 273.32,
    "cust": 1,
    "kind": "기존"
   },
@@ -681,7 +681,7 @@
    "region": [
     "LATAM"
    ],
-   "before": 0,
+   "before": 0.0,
    "after": 519.0,
    "inc": 519.0,
    "cust": 1,
@@ -694,9 +694,9 @@
    "region": [
     "LATAM"
    ],
-   "before": 0,
+   "before": 1107.61,
    "after": 841.8,
-   "inc": 841.8,
+   "inc": -265.81,
    "cust": 2,
    "kind": "기존"
   },
@@ -707,9 +707,9 @@
    "region": [
     "LATAM"
    ],
-   "before": 0,
+   "before": 566.8,
    "after": 3696.0,
-   "inc": 3696.0,
+   "inc": 3129.2,
    "cust": 1,
    "kind": "기존"
   },
@@ -720,9 +720,9 @@
    "region": [
     "LATAM"
    ],
-   "before": 0,
+   "before": 566.8,
    "after": 3696.0,
-   "inc": 3696.0,
+   "inc": 3129.2,
    "cust": 1,
    "kind": "기존"
   },
@@ -739,9 +739,9 @@
     "NA",
     "OC"
    ],
-   "before": 0,
+   "before": 117745.11,
    "after": 105252.18,
-   "inc": 105252.18,
+   "inc": -12492.93,
    "cust": 64,
    "kind": "기존"
   },
@@ -758,9 +758,9 @@
     "NA",
     "OC"
    ],
-   "before": 0,
+   "before": 116151.52,
    "after": 101091.64,
-   "inc": 101091.64,
+   "inc": -15059.88,
    "cust": 61,
    "kind": "기존"
   },
@@ -775,9 +775,9 @@
     "MENA",
     "OC"
    ],
-   "before": 0,
+   "before": 21320.06,
    "after": 29286.35,
-   "inc": 29286.35,
+   "inc": 7966.29,
    "cust": 36,
    "kind": "기존"
   },
@@ -791,9 +791,9 @@
     "LATAM",
     "MENA"
    ],
-   "before": 0,
+   "before": 2691.36,
    "after": 2385.29,
-   "inc": 2385.29,
+   "inc": -306.07,
    "cust": 17,
    "kind": "기존"
   },
@@ -810,9 +810,9 @@
     "NA",
     "OC"
    ],
-   "before": 0,
+   "before": 49377.09,
    "after": 58664.09,
-   "inc": 58664.09,
+   "inc": 9287.0,
    "cust": 47,
    "kind": "기존"
   },
@@ -829,9 +829,9 @@
     "NA",
     "OC"
    ],
-   "before": 0,
+   "before": 37476.8,
    "after": 39325.26,
-   "inc": 39325.26,
+   "inc": 1848.46,
    "cust": 46,
    "kind": "기존"
   },
@@ -848,9 +848,9 @@
     "NA",
     "OC"
    ],
-   "before": 0,
+   "before": 91737.59,
    "after": 78568.43,
-   "inc": 78568.43,
+   "inc": -13169.16,
    "cust": 55,
    "kind": "기존"
   },
@@ -867,9 +867,9 @@
     "NA",
     "OC"
    ],
-   "before": 0,
+   "before": 21130.82,
    "after": 15441.45,
-   "inc": 15441.45,
+   "inc": -5689.37,
    "cust": 42,
    "kind": "기존"
   },
@@ -886,9 +886,9 @@
     "NA",
     "OC"
    ],
-   "before": 0,
+   "before": 48643.27,
    "after": 39489.23,
-   "inc": 39489.23,
+   "inc": -9154.04,
    "cust": 47,
    "kind": "기존"
   },
@@ -905,9 +905,9 @@
     "NA",
     "OC"
    ],
-   "before": 0,
+   "before": 143457.19,
    "after": 116109.94,
-   "inc": 116109.94,
+   "inc": -27347.25,
    "cust": 69,
    "kind": "기존"
   },
@@ -924,9 +924,9 @@
     "NA",
     "OC"
    ],
-   "before": 0,
+   "before": 103868.13,
    "after": 113966.24,
-   "inc": 113966.24,
+   "inc": 10098.11,
    "cust": 52,
    "kind": "기존"
   },
@@ -940,9 +940,9 @@
     "MENA",
     "OC"
    ],
-   "before": 0,
+   "before": 1575.8,
    "after": 7114.96,
-   "inc": 7114.96,
+   "inc": 5539.16,
    "cust": 18,
    "kind": "기존"
   },
@@ -956,9 +956,9 @@
     "MENA",
     "OC"
    ],
-   "before": 0,
+   "before": 1575.8,
    "after": 8286.56,
-   "inc": 8286.56,
+   "inc": 6710.76,
    "cust": 19,
    "kind": "기존"
   },
@@ -970,9 +970,9 @@
     "CIS",
     "NA"
    ],
-   "before": 0,
+   "before": 366.0,
    "after": 342.96,
-   "inc": 342.96,
+   "inc": -23.04,
    "cust": 7,
    "kind": "기존"
   },
@@ -985,9 +985,9 @@
     "MENA",
     "NA"
    ],
-   "before": 0,
+   "before": 4158.91,
    "after": 1009.24,
-   "inc": 1009.24,
+   "inc": -3149.67,
    "cust": 9,
    "kind": "기존"
   },
@@ -999,9 +999,9 @@
     "ASIA",
     "CIS"
    ],
-   "before": 0,
+   "before": 19.05,
    "after": 284.85,
-   "inc": 284.85,
+   "inc": 265.8,
    "cust": 5,
    "kind": "기존"
   },
@@ -1013,9 +1013,9 @@
     "CIS",
     "MENA"
    ],
-   "before": 0,
+   "before": 156.82,
    "after": 254.75,
-   "inc": 254.75,
+   "inc": 97.93,
    "cust": 3,
    "kind": "기존"
   },
@@ -1028,9 +1028,9 @@
     "MENA",
     "NA"
    ],
-   "before": 0,
+   "before": 1922.88,
    "after": 4010.12,
-   "inc": 4010.12,
+   "inc": 2087.24,
    "cust": 10,
    "kind": "기존"
   },
@@ -1044,9 +1044,9 @@
     "MENA",
     "NA"
    ],
-   "before": 0,
+   "before": 3602.2,
    "after": 6530.93,
-   "inc": 6530.93,
+   "inc": 2928.73,
    "cust": 13,
    "kind": "기존"
   },
@@ -1059,9 +1059,9 @@
     "CIS",
     "EU"
    ],
-   "before": 0,
+   "before": 642.84,
    "after": 315.86,
-   "inc": 315.86,
+   "inc": -326.98,
    "cust": 3,
    "kind": "기존"
   },
@@ -1072,7 +1072,7 @@
    "region": [
     "ASIA"
    ],
-   "before": 0,
+   "before": 0.0,
    "after": 119.88,
    "inc": 119.88,
    "cust": 2,
@@ -1087,7 +1087,7 @@
     "CIS",
     "LATAM"
    ],
-   "before": 0,
+   "before": 0.0,
    "after": 339.7,
    "inc": 339.7,
    "cust": 4,
@@ -1101,7 +1101,7 @@
     "CIS",
     "LATAM"
    ],
-   "before": 0,
+   "before": 0.0,
    "after": 18152.84,
    "inc": 18152.84,
    "cust": 4,
@@ -1115,7 +1115,7 @@
     "CIS",
     "MENA"
    ],
-   "before": 0,
+   "before": 0.0,
    "after": 132.8,
    "inc": 132.8,
    "cust": 2,
@@ -1128,7 +1128,7 @@
    "region": [
     "ASIA"
    ],
-   "before": 0,
+   "before": 0.0,
    "after": 56.1,
    "inc": 56.1,
    "cust": 1,
@@ -1142,7 +1142,7 @@
     "ASIA",
     "LATAM"
    ],
-   "before": 0,
+   "before": 0.0,
    "after": 1074.7,
    "inc": 1074.7,
    "cust": 4,
@@ -1156,9 +1156,9 @@
     "CIS",
     "LATAM"
    ],
-   "before": 0,
+   "before": 308.8,
    "after": 555.29,
-   "inc": 555.29,
+   "inc": 246.49,
    "cust": 4,
    "kind": "기존"
   },
@@ -1170,9 +1170,9 @@
     "CIS",
     "LATAM"
    ],
-   "before": 0,
+   "before": 437.81,
    "after": 438.9,
-   "inc": 438.9,
+   "inc": 1.09,
    "cust": 3,
    "kind": "기존"
   },
@@ -1184,9 +1184,9 @@
     "CIS",
     "LATAM"
    ],
-   "before": 0,
+   "before": 195.5,
    "after": 233.3,
-   "inc": 233.3,
+   "inc": 37.8,
    "cust": 2,
    "kind": "기존"
   },
@@ -1198,9 +1198,9 @@
     "CIS",
     "LATAM"
    ],
-   "before": 0,
+   "before": 214.5,
    "after": 278.66,
-   "inc": 278.66,
+   "inc": 64.16,
    "cust": 3,
    "kind": "기존"
   },
@@ -1211,9 +1211,9 @@
    "region": [
     "LATAM"
    ],
-   "before": 0,
+   "before": 333.46,
    "after": 188.4,
-   "inc": 188.4,
+   "inc": -145.06,
    "cust": 2,
    "kind": "기존"
   },
@@ -1224,9 +1224,9 @@
    "region": [
     "LATAM"
    ],
-   "before": 0,
+   "before": 239.36,
    "after": 356.72,
-   "inc": 356.72,
+   "inc": 117.36,
    "cust": 3,
    "kind": "기존"
   },
@@ -1238,9 +1238,9 @@
     "EU",
     "LATAM"
    ],
-   "before": 0,
+   "before": 249.48,
    "after": 441.39,
-   "inc": 441.39,
+   "inc": 191.91,
    "cust": 4,
    "kind": "기존"
   },
@@ -1251,9 +1251,9 @@
    "region": [
     "LATAM"
    ],
-   "before": 0,
+   "before": 388.0,
    "after": 309.4,
-   "inc": 309.4,
+   "inc": -78.6,
    "cust": 3,
    "kind": "기존"
   },
@@ -1264,9 +1264,9 @@
    "region": [
     "LATAM"
    ],
-   "before": 0,
+   "before": 206.4,
    "after": 135.2,
-   "inc": 135.2,
+   "inc": -71.2,
    "cust": 1,
    "kind": "기존"
   },
@@ -1278,9 +1278,9 @@
     "CIS",
     "LATAM"
    ],
-   "before": 0,
+   "before": 330.3,
    "after": 804.0,
-   "inc": 804.0,
+   "inc": 473.7,
    "cust": 4,
    "kind": "기존"
   },
@@ -1292,9 +1292,9 @@
     "LATAM",
     "MENA"
    ],
-   "before": 0,
+   "before": 992.0,
    "after": 967.44,
-   "inc": 967.44,
+   "inc": -24.56,
    "cust": 3,
    "kind": "기존"
   },
@@ -1306,9 +1306,9 @@
     "ASIA",
     "LATAM"
    ],
-   "before": 0,
+   "before": 914.0,
    "after": 818.2,
-   "inc": 818.2,
+   "inc": -95.8,
    "cust": 5,
    "kind": "기존"
   },
@@ -1319,9 +1319,9 @@
    "region": [
     "LATAM"
    ],
-   "before": 0,
+   "before": 14.04,
    "after": 109.5,
-   "inc": 109.5,
+   "inc": 95.46,
    "cust": 1,
    "kind": "기존"
   },
@@ -1332,7 +1332,7 @@
    "region": [
     "LATAM"
    ],
-   "before": 0,
+   "before": 0.0,
    "after": 262.5,
    "inc": 262.5,
    "cust": 2,
@@ -1345,9 +1345,9 @@
    "region": [
     "ASIA"
    ],
-   "before": 0,
+   "before": 13.85,
    "after": 243.18,
-   "inc": 243.18,
+   "inc": 229.33,
    "cust": 2,
    "kind": "기존"
   },
@@ -1359,9 +1359,9 @@
     "ASIA",
     "LATAM"
    ],
-   "before": 0,
+   "before": 19.16,
    "after": 235.7,
-   "inc": 235.7,
+   "inc": 216.54,
    "cust": 2,
    "kind": "기존"
   },
@@ -1373,7 +1373,7 @@
     "ASIA",
     "LATAM"
    ],
-   "before": 0,
+   "before": 0.0,
    "after": 151.28,
    "inc": 151.28,
    "cust": 2,
@@ -1387,7 +1387,7 @@
     "LATAM",
     "MENA"
    ],
-   "before": 0,
+   "before": 0.0,
    "after": 191.5,
    "inc": 191.5,
    "cust": 2,
@@ -1400,7 +1400,7 @@
    "region": [
     "CIS"
    ],
-   "before": 0,
+   "before": 0.0,
    "after": 4947.55,
    "inc": 4947.55,
    "cust": 1,
@@ -1413,7 +1413,7 @@
    "region": [
     "CIS"
    ],
-   "before": 0,
+   "before": 0.0,
    "after": 989.92,
    "inc": 989.92,
    "cust": 1,
@@ -1426,7 +1426,7 @@
    "region": [
     "LATAM"
    ],
-   "before": 0,
+   "before": 0.0,
    "after": 106.08,
    "inc": 106.08,
    "cust": 1,
@@ -1440,7 +1440,7 @@
     "ASIA",
     "LATAM"
    ],
-   "before": 0,
+   "before": 0.0,
    "after": 246.3,
    "inc": 246.3,
    "cust": 3,
@@ -1456,9 +1456,9 @@
     "LATAM",
     "MENA"
    ],
-   "before": 0,
+   "before": 55450.86,
    "after": 46930.74,
-   "inc": 46930.74,
+   "inc": -8520.12,
    "cust": 35,
    "kind": "기존"
   },
@@ -1473,9 +1473,9 @@
     "LATAM",
     "MENA"
    ],
-   "before": 0,
+   "before": 6931.1,
    "after": 6959.26,
-   "inc": 6959.26,
+   "inc": 28.16,
    "cust": 27,
    "kind": "기존"
   },
@@ -1490,9 +1490,9 @@
     "LATAM",
     "MENA"
    ],
-   "before": 0,
+   "before": 6220.48,
    "after": 7009.06,
-   "inc": 7009.06,
+   "inc": 788.58,
    "cust": 24,
    "kind": "기존"
   },
@@ -1507,9 +1507,9 @@
     "LATAM",
     "MENA"
    ],
-   "before": 0,
+   "before": 18053.66,
    "after": 20941.05,
-   "inc": 20941.05,
+   "inc": 2887.39,
    "cust": 36,
    "kind": "기존"
   },
@@ -1520,9 +1520,9 @@
    "region": [
     "LATAM"
    ],
-   "before": 0,
+   "before": 66.08,
    "after": 85.65,
-   "inc": 85.65,
+   "inc": 19.57,
    "cust": 1,
    "kind": "기존"
   },
@@ -1533,7 +1533,7 @@
    "region": [
     "LATAM"
    ],
-   "before": 0,
+   "before": 0.0,
    "after": 85.65,
    "inc": 85.65,
    "cust": 1,
@@ -1546,9 +1546,9 @@
    "region": [
     "LATAM"
    ],
-   "before": 0,
+   "before": 114.0,
    "after": 162.5,
-   "inc": 162.5,
+   "inc": 48.5,
    "cust": 1,
    "kind": "기존"
   },
@@ -1559,9 +1559,9 @@
    "region": [
     "LATAM"
    ],
-   "before": 0,
+   "before": 151.2,
    "after": 462.93,
-   "inc": 462.93,
+   "inc": 311.73,
    "cust": 3,
    "kind": "기존"
   },
@@ -1572,9 +1572,9 @@
    "region": [
     "LATAM"
    ],
-   "before": 0,
+   "before": 264.0,
    "after": 259.0,
-   "inc": 259.0,
+   "inc": -5.0,
    "cust": 1,
    "kind": "기존"
   },
@@ -1585,9 +1585,9 @@
    "region": [
     "LATAM"
    ],
-   "before": 0,
+   "before": 264.0,
    "after": 259.0,
-   "inc": 259.0,
+   "inc": -5.0,
    "cust": 1,
    "kind": "기존"
   },
@@ -1599,9 +1599,9 @@
     "EU",
     "LATAM"
    ],
-   "before": 0,
+   "before": 251.25,
    "after": 470.11,
-   "inc": 470.11,
+   "inc": 218.86,
    "cust": 4,
    "kind": "기존"
   },
@@ -1613,9 +1613,9 @@
     "EU",
     "LATAM"
    ],
-   "before": 0,
+   "before": 251.25,
    "after": 478.01,
-   "inc": 478.01,
+   "inc": 226.76,
    "cust": 4,
    "kind": "기존"
   },
@@ -1626,9 +1626,9 @@
    "region": [
     "LATAM"
    ],
-   "before": 0,
+   "before": 176.8,
    "after": 217.0,
-   "inc": 217.0,
+   "inc": 40.2,
    "cust": 1,
    "kind": "기존"
   },
@@ -1639,9 +1639,9 @@
    "region": [
     "LATAM"
    ],
-   "before": 0,
+   "before": 176.8,
    "after": 217.0,
-   "inc": 217.0,
+   "inc": 40.2,
    "cust": 1,
    "kind": "기존"
   },
@@ -1652,9 +1652,9 @@
    "region": [
     "LATAM"
    ],
-   "before": 0,
+   "before": 134.2,
    "after": 30.0,
-   "inc": 30.0,
+   "inc": -104.2,
    "cust": 1,
    "kind": "기존"
   },
@@ -1665,9 +1665,9 @@
    "region": [
     "LATAM"
    ],
-   "before": 0,
+   "before": 61.0,
    "after": 150.0,
-   "inc": 150.0,
+   "inc": 89.0,
    "cust": 2,
    "kind": "기존"
   },
@@ -1678,9 +1678,9 @@
    "region": [
     "LATAM"
    ],
-   "before": 0,
+   "before": 162.1,
    "after": 309.8,
-   "inc": 309.8,
+   "inc": 147.7,
    "cust": 2,
    "kind": "기존"
   },
@@ -1691,9 +1691,9 @@
    "region": [
     "LATAM"
    ],
-   "before": 0,
+   "before": 166.6,
    "after": 309.8,
-   "inc": 309.8,
+   "inc": 143.2,
    "cust": 2,
    "kind": "기존"
   },
@@ -1705,7 +1705,7 @@
     "CIS",
     "LATAM"
    ],
-   "before": 0,
+   "before": 0.0,
    "after": 537.16,
    "inc": 537.16,
    "cust": 4,
@@ -1719,7 +1719,7 @@
     "CIS",
     "LATAM"
    ],
-   "before": 0,
+   "before": 0.0,
    "after": 537.16,
    "inc": 537.16,
    "cust": 4,
@@ -1733,7 +1733,7 @@
     "CIS",
     "LATAM"
    ],
-   "before": 0,
+   "before": 0.0,
    "after": 714.56,
    "inc": 714.56,
    "cust": 2,
@@ -1747,7 +1747,7 @@
     "CIS",
     "LATAM"
    ],
-   "before": 0,
+   "before": 0.0,
    "after": 714.56,
    "inc": 714.56,
    "cust": 2,
@@ -1761,7 +1761,7 @@
     "LATAM",
     "MENA"
    ],
-   "before": 0,
+   "before": 0.0,
    "after": 358.26,
    "inc": 358.26,
    "cust": 3,
@@ -1775,7 +1775,7 @@
     "LATAM",
     "MENA"
    ],
-   "before": 0,
+   "before": 0.0,
    "after": 383.34,
    "inc": 383.34,
    "cust": 3,
@@ -1789,7 +1789,7 @@
     "CIS",
     "LATAM"
    ],
-   "before": 0,
+   "before": 0.0,
    "after": 1897.46,
    "inc": 1897.46,
    "cust": 3,
@@ -1803,7 +1803,7 @@
     "CIS",
     "LATAM"
    ],
-   "before": 0,
+   "before": 0.0,
    "after": 1897.46,
    "inc": 1897.46,
    "cust": 3,
@@ -1817,7 +1817,7 @@
     "CIS",
     "LATAM"
    ],
-   "before": 0,
+   "before": 0.0,
    "after": 8083.04,
    "inc": 8083.04,
    "cust": 4,
@@ -1831,7 +1831,7 @@
     "CIS",
     "LATAM"
    ],
-   "before": 0,
+   "before": 0.0,
    "after": 8083.04,
    "inc": 8083.04,
    "cust": 4,
@@ -1844,7 +1844,7 @@
    "region": [
     "MENA"
    ],
-   "before": 0,
+   "before": 0.0,
    "after": 65.4,
    "inc": 65.4,
    "cust": 1,
@@ -1858,7 +1858,7 @@
     "ASIA",
     "LATAM"
    ],
-   "before": 0,
+   "before": 0.0,
    "after": 128.5,
    "inc": 128.5,
    "cust": 2,
@@ -1872,7 +1872,7 @@
     "ASIA",
     "LATAM"
    ],
-   "before": 0,
+   "before": 0.0,
    "after": 128.5,
    "inc": 128.5,
    "cust": 2,
@@ -1885,9 +1885,9 @@
    "region": [
     "LATAM"
    ],
-   "before": 0,
+   "before": 711.0,
    "after": 1187.2,
-   "inc": 1187.2,
+   "inc": 476.2,
    "cust": 5,
    "kind": "기존"
   },
@@ -1898,9 +1898,9 @@
    "region": [
     "LATAM"
    ],
-   "before": 0,
+   "before": 711.0,
    "after": 1187.2,
-   "inc": 1187.2,
+   "inc": 476.2,
    "cust": 5,
    "kind": "기존"
   },
@@ -1912,7 +1912,7 @@
     "ASIA",
     "LATAM"
    ],
-   "before": 0,
+   "before": 0.0,
    "after": 148.51,
    "inc": 148.51,
    "cust": 3,
@@ -1926,7 +1926,7 @@
     "ASIA",
     "LATAM"
    ],
-   "before": 0,
+   "before": 0.0,
    "after": 148.51,
    "inc": 148.51,
    "cust": 3,
@@ -1939,7 +1939,7 @@
    "region": [
     "LATAM"
    ],
-   "before": 0,
+   "before": 0.0,
    "after": 86.7,
    "inc": 86.7,
    "cust": 1,
@@ -1952,7 +1952,7 @@
    "region": [
     "LATAM"
    ],
-   "before": 0,
+   "before": 0.0,
    "after": 86.7,
    "inc": 86.7,
    "cust": 1,
@@ -1965,9 +1965,9 @@
    "region": [
     "LATAM"
    ],
-   "before": 0,
+   "before": 159.0,
    "after": 410.6,
-   "inc": 410.6,
+   "inc": 251.6,
    "cust": 2,
    "kind": "기존"
   },
@@ -1978,9 +1978,9 @@
    "region": [
     "LATAM"
    ],
-   "before": 0,
+   "before": 159.0,
    "after": 410.6,
-   "inc": 410.6,
+   "inc": 251.6,
    "cust": 2,
    "kind": "기존"
   }
@@ -1990,105 +1990,105 @@
    "k": "JAC",
    "n": 4,
    "new": 0,
-   "before": 0.0,
+   "before": 281923.58,
    "after": 250506.28,
-   "yoy": null
+   "yoy": -11.1
   },
   {
    "k": "MG",
    "n": 29,
    "new": 11,
-   "before": 0.0,
+   "before": 247315.24,
    "after": 217109.23,
-   "yoy": null
+   "yoy": -12.2
   },
   {
    "k": "BYD",
    "n": 7,
    "new": 5,
-   "before": 0.0,
+   "before": 217310.2,
    "after": 216612.08,
-   "yoy": null
+   "yoy": -0.3
   },
   {
    "k": "HAVAL",
    "n": 9,
    "new": 0,
-   "before": 0.0,
+   "before": 132366.04,
    "after": 117158.09,
-   "yoy": null
+   "yoy": -11.5
   },
   {
    "k": "CHERY",
    "n": 36,
    "new": 0,
-   "before": 0.0,
+   "before": 83811.97,
    "after": 107296.15,
-   "yoy": null
+   "yoy": 28.0
   },
   {
    "k": "SAIC",
    "n": 12,
    "new": 6,
-   "before": 0.0,
+   "before": 2336.0,
    "after": 56813.33,
-   "yoy": null
+   "yoy": 2332.1
   },
   {
    "k": "GREAT WALL",
    "n": 3,
    "new": 1,
-   "before": 0.0,
+   "before": 55639.96,
    "after": 48202.32,
-   "yoy": null
+   "yoy": -13.4
   },
   {
    "k": "MAXUS",
    "n": 2,
    "new": 0,
-   "before": 0.0,
+   "before": 3151.6,
    "after": 15401.52,
-   "yoy": null
+   "yoy": 388.7
   },
   {
    "k": "GEELY",
    "n": 3,
    "new": 1,
-   "before": 0.0,
+   "before": 1133.6,
    "after": 7524.8,
-   "yoy": null
+   "yoy": 563.8
   },
   {
    "k": "CHANGAN",
    "n": 3,
    "new": 1,
-   "before": 0.0,
+   "before": 2079.7,
    "after": 4711.07,
-   "yoy": null
+   "yoy": 126.5
   },
   {
    "k": "WULING",
    "n": 1,
    "new": 0,
-   "before": 0.0,
+   "before": 992.0,
    "after": 967.44,
-   "yoy": null
+   "yoy": -2.5
   },
   {
    "k": "SOUEAST",
    "n": 3,
    "new": 0,
-   "before": 0.0,
+   "before": 679.2,
    "after": 869.5,
-   "yoy": null
+   "yoy": 28.0
   },
   {
    "k": "JMC",
    "n": 1,
    "new": 0,
-   "before": 0.0,
+   "before": 1107.61,
    "after": 841.8,
-   "yoy": null
+   "yoy": -24.0
   }
  ],
  "by_region": [
@@ -2096,57 +2096,57 @@
    "k": "LATAM",
    "n": 97,
    "new": 19,
-   "before": 0.0,
+   "before": 1022402.19,
    "after": 1030282.8,
-   "yoy": null
+   "yoy": 0.8
   },
   {
    "k": "MENA",
    "n": 37,
    "new": 7,
-   "before": 0.0,
+   "before": 1017057.41,
    "after": 959834.13,
-   "yoy": null
+   "yoy": -5.6
   },
   {
    "k": "CIS",
    "n": 48,
    "new": 6,
-   "before": 0.0,
+   "before": 960881.7,
    "after": 954713.39,
-   "yoy": null
+   "yoy": -0.6
   },
   {
    "k": "ASIA",
    "n": 35,
    "new": 9,
-   "before": 0.0,
+   "before": 982662.24,
    "after": 916681.42,
-   "yoy": null
+   "yoy": -6.7
   },
   {
    "k": "EU",
    "n": 21,
    "new": 0,
-   "before": 0.0,
+   "before": 955831.72,
    "after": 886054.91,
-   "yoy": null
+   "yoy": -7.3
   },
   {
    "k": "OC",
    "n": 15,
    "new": 0,
-   "before": 0.0,
+   "before": 915528.2,
    "after": 858687.91,
-   "yoy": null
+   "yoy": -6.2
   },
   {
    "k": "NA",
    "n": 16,
    "new": 0,
-   "before": 0.0,
+   "before": 901106.53,
    "after": 825893.29,
-   "yoy": null
+   "yoy": -8.3
   }
  ],
  "by_part": [
@@ -2154,65 +2154,65 @@
    "k": "STABILIZER LINK",
    "n": 26,
    "new": 5,
-   "before": 0.0,
+   "before": 767619.24,
    "after": 747606.35,
-   "yoy": null
+   "yoy": -2.6
   },
   {
    "k": "BALL JOINT",
    "n": 15,
    "new": 5,
-   "before": 0.0,
+   "before": 114954.16,
    "after": 115742.37,
-   "yoy": null
+   "yoy": 0.7
   },
   {
    "k": "OUTER TIE ROD",
    "n": 37,
    "new": 10,
-   "before": 0.0,
+   "before": 90317.38,
    "after": 111709.82,
-   "yoy": null
+   "yoy": 23.7
   },
   {
    "k": "CONTROL ARM",
    "n": 4,
    "new": 0,
-   "before": 0.0,
+   "before": 48191.11,
    "after": 44873.26,
-   "yoy": null
+   "yoy": -6.9
   },
   {
    "k": "INNER TIE ROD",
    "n": 22,
    "new": 4,
-   "before": 0.0,
+   "before": 4856.66,
    "after": 13010.41,
-   "yoy": null
+   "yoy": 167.9
   },
   {
    "k": "SHOCK ABSORBER",
    "n": 4,
    "new": 1,
-   "before": 0.0,
+   "before": 2241.21,
    "after": 8752.8,
-   "yoy": null
+   "yoy": 290.5
   },
   {
    "k": "BUSH",
    "n": 1,
    "new": 0,
-   "before": 0.0,
+   "before": 1348.94,
    "after": 1285.6,
-   "yoy": null
+   "yoy": -4.7
   },
   {
    "k": "TIE ROD",
    "n": 2,
    "new": 0,
-   "before": 0.0,
+   "before": 318.0,
    "after": 821.2,
-   "yoy": null
+   "yoy": 158.2
   },
   {
    "k": "LINK",

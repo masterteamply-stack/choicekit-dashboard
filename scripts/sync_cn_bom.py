@@ -193,6 +193,18 @@ def main():
             okeys.add((o.get('sku'), o.get('customer'))); okeys.add((o.get('part_no'), o.get('customer')))
     dup = lambda r: (r['code'], r['cust']) in okeys or (r['mat'], r['cust']) in okeys
     promo = lambda r: r['ext'] and '2026-' + r['mm'] in cur and not dup(r)
+    # 전년(2025) — scripts/sync_cn_prev.py 가 만든 cn_orders_2025.csv 가 있으면 같은 규칙으로 셈:
+    # 외부 고객 · 같은 달(5~11월) · 2026 에서 뺀 것과 같은 고객·품번 줄 제외.
+    PREV = os.path.join(ROOT, 'cn_orders_2025.csv'); prev = []
+    if os.path.exists(PREV):
+        for r in csv.DictReader(open(PREV, encoding='utf-8', newline='')):
+            prev.append({'mm': r['date'][5:7], 'bom': r['bom'], 'mat': r['mat'], 'code': r['code'], 'only': r['only'] == 'Y',
+                         'cust': r['cust'], 'ctry': r['ctry'], 'rg': r['rg'], 'ext': r['ext'] == 'Y',
+                         'q': float(r['q'] or 0), 'usd': float(r['usd'] or 0)})
+    HAS_PREV = bool(prev)
+    pmm = {m[5:] for m in cur}
+    promo_p = lambda r: r['ext'] and r['mm'] in pmm and not dup(r)
+    u25 = set()
     prows, u26, u_only = [], set(), set()
     for reg in ORDER:
         d = {'region': reg, 'program': PROGRAM, 'publish': PUB, 'from': FROM, 'why': PLAN.get(reg, PLAN_DEFAULT),
@@ -210,19 +222,32 @@ def main():
                 u26 |= {r['bom'] for r in pos}
             if tag == 'only': u_only |= {r['bom'] for r in pos}
             for k in ('25', '25_q', '25_sku', '25_cust'): d[tag + k] = 0
+            if HAS_PREV:
+                fp = {'cn': promo_p, 'only': lambda r: promo_p(r) and r['only'], 'all': lambda r: r['mm'] in pmm}[tag]
+                sp = [r for r in prev if r['rg'] == reg and fp(r)]
+                pp = [r for r in sp if r['usd'] > 0]
+                d[tag + '25'] = round(sum(r['usd'] for r in sp), 2)
+                d[tag + '25_q'] = int(sum(r['q'] for r in sp))
+                d[tag + '25_sku'] = len({r['bom'] for r in pp})
+                d[tag + '25_cust'] = len({r['cust'] for r in pp})
+                if tag == 'cn': u25 |= {r['bom'] for r in pp}
         d['int26'] = round(sum(r['usd'] for r in sel if not r['ext']), 2)               # 내부거래 — 뺌
         d['dup26'] = round(sum(r['usd'] for r in sel if r['ext'] and dup(r)), 2)        # 기존 캠페인과 겹침 — 뺌
         d['mser'] = []
         for m in cur:
             s = [r for r in sel if promo(r) and '2026-' + r['mm'] == m]
+            sp = [r for r in prev if r['rg'] == reg and promo_p(r) and r['mm'] == m[5:]]
             d['mser'].append({'m': m, 'cur': round(sum(r['usd'] for r in s), 2),
                               'sku': len({r['bom'] for r in s if r['usd'] > 0}),
-                              'prv': 0.0, 'sku_prv': 0})
+                              'prv': round(sum(r['usd'] for r in sp), 2),
+                              'sku_prv': len({r['bom'] for r in sp if r['usd'] > 0})})
         # ② 중국전용만의 월별 — 권역 론칭 효과는 중국 전용 품번에서 가장 또렷해 화면이 따로 씀
-        d['mser_only'] = [{'m': m, 'cur': round(sum(r['usd'] for r in sel if promo(r) and r['only'] and '2026-' + r['mm'] == m), 2)}
+        d['mser_only'] = [{'m': m, 'cur': round(sum(r['usd'] for r in sel if promo(r) and r['only'] and '2026-' + r['mm'] == m), 2),
+                           'prv': round(sum(r['usd'] for r in prev if r['rg'] == reg and promo_p(r) and r['only'] and r['mm'] == m[5:]), 2)}
                           for m in cur]
         d['started'] = d['cn26'] > 0
         prows.append(d)
+        if HAS_PREV: print('  %-6s 전년 같은 구간 $%10s · %3d종 · 고객 %2d곳' % (reg, format(round(d['cn25']), ','), d['cn25_sku'], d['cn25_cust']))
         print('  %-6s 연관 오더 $%10s · %3d종 · 고객 %2d곳   (커버 전체 $%s − 내부 $%s − 겹침 $%s · 그중 중국전용 $%s)'
               % (reg, format(round(d['cn26']), ','), d['cn26_sku'], d['cn26_cust'], format(round(d['all26']), ','),
                  format(round(d['int26']), ','), format(round(d['dup26']), ','), format(round(d['only26']), ',')))
@@ -235,15 +260,18 @@ def main():
     print('  기존 캠페인 오더와 고객·품번이 같아 뺀 줄 %d행 $%s (%s)'
           % (overlap['n'], format(round(overlap['usd']), ','), overlap['who']))
     CNP = {
-        'union26': len(u26), 'union25': 0, 'overlap': overlap, 'union_only': len(u_only), 'only_bom': n_only,
+        'union26': len(u26), 'union25': len(u25), 'overlap': overlap, 'union_only': len(u_only), 'only_bom': n_only,
         '_readme': 'Chinese Vehicle Promotion — 4월 카탈로그 배포 뒤 5월부터의 오더. cn26(연관 오더 합산분)은 ① 커버 전체 중 '
                    '외부 고객 · 기존 캠페인 오더와 겹치는 줄 제외. only26 은 그중 ② 중국전용, all26 은 빼기 전 커버 전체(참고). '
                    '재생성: python3 scripts/sync_cn_bom.py --src <xlsx>',
         '_basis': '① 커버 전체를 연관 오더로 집계함(2026-12 결정). 내부거래와 기존 캠페인 오더 겹침은 뺌.',
         'promo_basis': 'cover_ext',
         'src': '2026 Choice Kit 통합 · 중국차_2026_raw', 'cut': cut, 'tgt_sku': n_cov,
-        'basis': 'BOM', 'cover_bom': n_cov, 'noprev': True,
-        'prev_note': '전년 동기 미집계 — 이 원장에는 2025 오더라인이 없음 (BOM 기준 2025 는 연간 합계만 있음)',
+        'basis': 'BOM', 'cover_bom': n_cov, 'noprev': not HAS_PREV,
+        'prev_note': ('전년 = 2025 전사 오더(SAP · CTR K)에서 같은 커버 BOM · 같은 달 · 외부 고객 · 같은 겹침 제외 규칙으로 셈. '
+                      '2026 에 오더가 있는 BOM 기준이라 2025 연간 합계의 약 98% 를 덮음.') if HAS_PREV else
+                     '전년 동기 미집계 — 이 원장에는 2025 오더라인이 없음 (BOM 기준 2025 는 연간 합계만 있음)',
+        'prev_src': 'Order_K_2025 (SAP 전사 오더 · CTR K)' if HAS_PREV else '',
         'y25_ext_only': round(ext25_only, 2), 'yoy_ref': yoy_ref,
         'rows': prows}
 
@@ -317,13 +345,18 @@ def main():
         amt[r['bom']] += r['usd']; cu[r['bom']].add(r['cust']); rgn[r['bom']].add(r['rg'])
         meta.setdefault(r['bom'], (r['part'], r['brand'], r['new']))
         veh[r['bom']].add(('%s %s' % (r['brand'], r['model'])).strip())
+    bef = collections.defaultdict(float)          # 전년 같은 구간 · 같은 규칙의 품번별 금액
+    for r in prev:
+        if promo_p(r): bef[r['bom']] += r['usd']
     items = []
     for k in sorted(amt):
         if amt[k] <= 0: continue
         kind = '신규' if meta[k][2] else '기존'
         items.append({'sku': k, 'part': meta[k][0], 'brand': meta[k][1], 'region': sorted(rgn[k]),
-                      'before': 0, 'after': round(amt[k], 2), 'inc': round(amt[k], 2),
+                      'before': round(bef.get(k, 0.0), 2), 'after': round(amt[k], 2),
+                      'inc': round(amt[k] - bef.get(k, 0.0), 2),
                       'cust': len(cu[k]), 'kind': kind})
+    tb = round(sum(v for v in bef.values()), 2)   # 올해 오더가 없는 품번의 전년분도 포함한 전년 합계
     byk = collections.defaultdict(list)
     for x in items: byk[x['kind']].append(x)
     for v in byk.values(): v.sort(key=lambda x: -x['after'])
@@ -334,10 +367,12 @@ def main():
         g = collections.defaultdict(lambda: {'n': 0, 'new': 0, 'before': 0.0, 'after': 0.0})
         for x in items:
             for k in (keyf(x) if multi else [keyf(x)]) or ['(미지정)']:
-                v = g[k]; v['n'] += 1; v['after'] += x['after']
+                v = g[k]; v['n'] += 1; v['after'] += x['after']; v['before'] += x['before']
                 if x['kind'] == '신규': v['new'] += 1
-        return sorted([{'k': k, 'n': v['n'], 'new': v['new'], 'before': 0.0,
-                        'after': round(v['after'], 2), 'yoy': None} for k, v in g.items()],
+        return sorted([{'k': k, 'n': v['n'], 'new': v['new'], 'before': round(v['before'], 2),
+                        'after': round(v['after'], 2),
+                        'yoy': round((v['after'] - v['before']) / v['before'] * 100, 1) if v['before'] > 0 else None}
+                       for k, v in g.items()],
                       key=lambda x: -x['after'])
 
     def rollby(keyf):
@@ -350,11 +385,11 @@ def main():
                 for rg, d in g.items()}
     SKU = {
         'src': '2026 Choice Kit 통합 · 중국차_2026_raw',
-        'basis': '① 커버 전체 BOM · 외부 고객 · 기존 캠페인 겹침 제외 · 정가(USD) · %s-01 ~ %s · 전년 라인 없음(신규 = 2025 까지 오더 이력이 없던 BOM)' % (FROM, cut),
+        'basis': '① 커버 전체 BOM · 외부 고객 · 기존 캠페인 겹침 제외 · 정가(USD) · %s-01 ~ %s · 전년은 2025 같은 달(신규 = 2025 까지 오더 이력이 없던 BOM)' % (FROM, cut),
         'rule': 'RUS 제외 · 우크라이나는 EU · 중국 본토는 ASIA · LATAM·MENA·CIS 만',
-        'cut': cut, 'start': FROM + '-01', 'regions': [d['region'] for d in prows if d['cn26'] > 0], 'noprev': True,
-        'before': 0, 'after': ta, 'inc': ta, 'yoy': None,
-        'conv': len(items), 'conv_prev': 0, 'cust': len({c for x in items for c in cu[x['sku']]}),
+        'cut': cut, 'start': FROM + '-01', 'regions': [d['region'] for d in prows if d['cn26'] > 0], 'noprev': not HAS_PREV,
+        'before': tb, 'after': ta, 'inc': round(ta - tb, 2), 'yoy': round((ta - tb) / tb * 100, 1) if tb > 0 else None,
+        'conv': len(items), 'conv_prev': len(u25), 'cust': len({c for x in items for c in cu[x['sku']]}),
         'cls': {k: len(v) for k, v in byk.items()},
         'new_amt': round(sum(x['after'] for x in byk['신규'])), 'up_amt': 0, 'dn_amt': 0,
         'top': {k: v[:10] for k, v in byk.items()}, 'items': items,

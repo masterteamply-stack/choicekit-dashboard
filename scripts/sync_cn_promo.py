@@ -174,8 +174,10 @@ def main():
     D.setdefault('scope_meta', {})['CN'] = {
         'label': ('① 중국차 커버 전체 BOM · 외부 고객' if agg2.get('promo_basis') == 'cover_ext' else '② 중국전용 품번 (중국차)'),
         'rule': (('중국차 제품리스트 BOM %d개(공용 포함)의 외부 고객 오더 · 5월부터. CTR 법인 내부거래와 '
-                  '기존 캠페인 오더 원장과 고객·품번이 같은 줄은 뺌. 전년 동기는 2025 오더라인이 없어 미집계.'
-                  % (agg2.get('cover_bom') or 0)) if agg2.get('promo_basis') == 'cover_ext' else
+                  '기존 캠페인 오더 원장과 고객·품번이 같은 줄은 뺌. '
+                  % (agg2.get('cover_bom') or 0)
+                  + ('전년 동기는 2025 오더라인이 없어 미집계.' if agg2.get('noprev') else
+                     '전년은 2025 전사 오더에서 같은 BOM · 같은 달 · 같은 규칙으로 셈.')) if agg2.get('promo_basis') == 'cover_ext' else
                  ('중국차 제품리스트 BOM %d개 중 중국 차종 전용(ONLY) %d개만. ① 커버 전체(공용 포함)는 '
                   'ChoiceKit 대상 SKU 와 겹쳐 연관 오더에 더하지 않음. 전년 동기는 2025 오더라인이 없어 미집계.'
                   % (agg2.get('cover_bom') or 0, agg2['tgt_sku'])) if agg2.get('basis') == 'BOM' else
