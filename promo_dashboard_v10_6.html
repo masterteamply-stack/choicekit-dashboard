@@ -3958,6 +3958,17 @@ function cnRegionShare(region){
 const CN_PROMO_START={LATAM:10,MENA:10,CIS:11};
 /* 중국차 오더 집계 시작 달 — 4월 카탈로그 배포 뒤 5월 오더부터 취합(원장 const CNP 의 from) */
 const cnFromM=()=>{const r=(typeof CNP!=='undefined'&&CNP.rows||[])[0];return r&&r.from?+r.from.slice(5):5;};   /* Chinese Vehicle Promotion 콘텐츠를 본격 배포한 달 */
+/* 콘텐츠 배포 전후 추세 — 배포 전 고점 → 배포 직전 달(하락), 배포 직전 달 → 최근 달(상승).
+   up 은 배포 이후 모든 달이 배포 직전 달보다 높고, 배포 전에는 실제로 내려오고 있었을 때만 참. */
+function cnTrend(row,start){
+  const ms=row.mser||[], li=ms.findIndex(q=>+q.m.slice(5)>=start);
+  if(li<1||li>ms.length-1) return null;
+  const pre=ms.slice(0,li).map(q=>q.cur||0), post=ms.slice(li).map(q=>q.cur||0);
+  let pk=0; pre.forEach((v,i)=>{if(v>pre[pk])pk=i;});
+  const last=pre[pre.length-1], now=post[post.length-1], peak=pre[pk];
+  if(!(peak>0)) return null;
+  return {pk,peak,last,now,down:pk<pre.length-1&&last<peak,up:pk<pre.length-1&&last<peak&&post.every(v=>v>last)&&now>last};
+}
 function cnPromoOct(kgrid){
   if(typeof CNP==='undefined'||!CNP.rows||!CNP.rows.length) return '';
   const fc=v=>fmtC(v), pc=(a,b)=>b?`<span class="${a>=b?'up':'dn'}">${((a-b)/b*100>=0?'+':'')+((a-b)/b*100).toFixed(1)}%</span>`
@@ -4056,6 +4067,32 @@ function cnPromoOct(kgrid){
         const cB=sum(r.mser,'cur',m=>!on(m)), oB=sum(r.mser_only,'cur',m=>!on(m));
         const nA=(r.mser||[]).filter(q=>on(q.m)).length, nB=(r.mser||[]).length-nA;
         const ms=r.mser||[], mx=Math.max(1,...ms.map(q=>Math.max(q.cur||0,q.prv||0)));
+        const T=cnTrend(r,x.start);
+        /* 추세선 — 배포 전은 회색, 배포 달부터는 붉은 굵은 선. 꺾이는 자리(배포 직전 달)와 최근 달에 금액을 적음. */
+        const W=360,H=118,pl=8,pr=8,pt=22,pb=20, X=i=>pl+(W-pl-pr)*(ms.length>1?i/(ms.length-1):.5), Y=v=>pt+(H-pt-pb)*(1-(v||0)/mx);
+        const li=ms.findIndex(q=>on(q.m)), seg=(a,b)=>ms.slice(a,b+1).map((q,i)=>`${X(a+i).toFixed(1)},${Y(q.cur).toFixed(1)}`).join(' ');
+        const lab=(i,txt,col,dy)=>`<text x="${Math.min(W-pr-2,Math.max(pl+2,X(i))).toFixed(1)}" y="${(Y(ms[i].cur)+(dy||-7)).toFixed(1)}" text-anchor="${i===0?'start':(i===ms.length-1?'end':'middle')}" font-size="10.5" font-weight="800" fill="${col}">${txt}</text>`;
+        const svg=li>0?`<svg viewBox="0 0 ${W} ${H}" style="width:100%;height:auto;display:block;margin-top:6px" role="img" aria-label="${esc(g)} 월별 오더 추세">`
+          +`<rect x="${(X(li)-(W-pl-pr)/(ms.length-1)/2).toFixed(1)}" y="${pt-6}" width="${(W-pr-(X(li)-(W-pl-pr)/(ms.length-1)/2)).toFixed(1)}" height="${H-pt-pb+10}" fill="var(--brand)" opacity=".06" rx="4"/>`
+          +`<line x1="${X(li).toFixed(1)}" y1="${pt-6}" x2="${X(li).toFixed(1)}" y2="${H-pb+4}" stroke="var(--brand)" stroke-width="1" stroke-dasharray="3 3"/>`
+          +`<text x="${X(li).toFixed(1)}" y="${pt-10}" text-anchor="${li>=ms.length-2?'end':'middle'}" font-size="10" font-weight="800" fill="var(--brand)">${x.start}월 콘텐츠 배포</text>`
+          +(NP?'':`<polyline points="${ms.map((q,i)=>`${X(i).toFixed(1)},${Y(q.prv).toFixed(1)}`).join(' ')}" fill="none" stroke="var(--ring)" stroke-width="1.5" stroke-dasharray="4 3"/>`)
+          +`<polyline points="${seg(0,li-1)}" fill="none" stroke="var(--muted)" stroke-width="2.2" stroke-linejoin="round"/>`
+          +`<polyline points="${seg(li-1,ms.length-1)}" fill="none" stroke="var(--brand)" stroke-width="3.2" stroke-linejoin="round" stroke-linecap="round"/>`
+          +ms.map((q,i)=>`<circle cx="${X(i).toFixed(1)}" cy="${Y(q.cur).toFixed(1)}" r="${i>=li-1?3.6:2.6}" fill="${i>=li?'var(--brand)':(i===li-1?'var(--surface)':'var(--muted)')}" stroke="${i===li-1?'var(--brand)':'none'}" stroke-width="2"/>`).join('')
+          +(T&&T.pk<li-1?lab(T.pk,fc(ms[T.pk].cur),'var(--ink2)'):'')
+          +lab(li-1,fc(ms[li-1].cur),'var(--ink2)',Y(ms[li-1].cur)>H-pb-18?-8:14)
+          /* 최근 달 금액 — 위쪽 여백이 없으면(배포 표시와 겹침) 점 왼쪽에 적음 */
+          +(Y(ms[ms.length-1].cur)<pt+14
+             ?`<text x="${(X(ms.length-1)-9).toFixed(1)}" y="${(Y(ms[ms.length-1].cur)+12).toFixed(1)}" text-anchor="end" font-size="11.5" font-weight="800" fill="var(--brand)">${fc(ms[ms.length-1].cur)}</text>`
+             :lab(ms.length-1,fc(ms[ms.length-1].cur),'var(--brand)'))
+          +ms.map((q,i)=>`<text x="${X(i).toFixed(1)}" y="${H-4}" text-anchor="${i===0?'start':(i===ms.length-1?'end':'middle')}" font-size="10" fill="${on(q.m)?'var(--brand)':'var(--ink2)'}" font-weight="${on(q.m)?800:400}">${ML2(q.m)}</text>`).join('')
+          +`</svg>`:'';
+        const turn=T?`<div style="display:flex;align-items:stretch;gap:0;margin:8px 0 2px;border-radius:8px;overflow:hidden;font-size:12px;line-height:1.35">`
+          +`<div style="flex:1;min-width:0;padding:7px 10px;background:var(--hoverwash,rgba(0,0,0,.04))"><div style="font-size:10.5px;font-weight:700;color:var(--ink2)">▼ 배포 전 · 하락</div>`
+          +`<div><b>${fc(T.peak)}</b> <span class="sub3">(${ML2(ms[T.pk].m)})</span> → <b>${fc(T.last)}</b> <span class="sub3">(${ML2(ms[li-1].m)})</span> <span class="dn" style="font-weight:800">${fmtPC((T.last-T.peak)/T.peak*100)}</span></div></div>`
+          +`<div style="flex:1.1;min-width:0;padding:7px 10px;background:var(--brand);color:#fff"><div style="font-size:10.5px;font-weight:800">▲ ${x.start}월 배포 후 · ${T.up?'상승 전환':'배포 이후'}</div>`
+          +`<div><b>${fc(T.last)}</b> → <b style="font-size:1.25em">${fc(T.now)}</b> <span style="opacity:.85">(${ML2(ms[ms.length-1].m)})</span> <b>${T.last>0?(T.now/T.last>=3?'×'+(T.now/T.last>=10?Math.round(T.now/T.last):(T.now/T.last).toFixed(1)):fmtPC((T.now-T.last)/T.last*100)):'신규'}</b></div></div></div>`:'';
         const bars=ms.map(q=>{const o=on(q.m);
           return `<div style="flex:1;min-width:0;text-align:center"><div style="height:46px;display:flex;align-items:flex-end;justify-content:center;gap:2px">`
             +(NP?'':`<div title="2025" style="width:34%;height:${Math.max(2,(q.prv||0)/mx*100)}%;background:var(--ring);border-radius:2px 2px 0 0"></div>`)
@@ -4067,6 +4104,9 @@ function cnPromoOct(kgrid){
         const TH='background:none;color:var(--ink2);border:0;border-bottom:1px solid var(--ring);font-size:10.5px;font-weight:600;padding:2px 6px';
         return `<div style="flex:1;min-width:280px;border:1px solid var(--ring);border-top:3px solid var(--brand);border-radius:10px;padding:11px 14px;background:var(--surface)">`
           +`<div style="font-size:13px;font-weight:800">${esc(g)} <span style="color:var(--brand)">· ${x.start}월 ${esc(WHAT[g]||'프로모션 시작')}</span></div>`
+          +turn+svg
+          +`<div class="sub3" style="font-size:10px;margin:2px 0 8px">커버 전체(연관 오더) 월별 · 굵은 붉은 선이 배포 이후${NP?'':' · 점선은 2025'}</div>`
+          +(g==='CIS'&&oB>0&&oA/oB>=3?`<div style="font-size:12px;margin:0 0 6px;padding:5px 9px;border-left:3px solid var(--brand);background:color-mix(in srgb,var(--brand) 6%,transparent)">중국 전용 품번은 ${x.start}월 한 달 <b>${fc(oA)}</b> — 론칭 전 ${F}~${x.start-1}월 누계(${fc(oB)})의 <b style="color:var(--brand)">${Math.round(oA/oB)}배</b></div>`:'')
           +`<div class="sub3" style="font-size:11px;margin:1px 0 6px">배포 이후 ${x.start===+CNP.cut.slice(5,7)?x.start+'월':x.start+'~'+(+CNP.cut.slice(5,7))+'월'} 오더${NP?'':' · 전년 같은 달과 비교'}</div>`
           +`<table style="width:100%;font-size:12px;border-collapse:collapse;table-layout:auto"><thead><tr><th style="${TH};text-align:left;padding-left:0">기준</th><th style="${TH};text-align:right">배포 이후</th>`
           +(NP?'':`<th style="${TH};text-align:right">전년 같은 달</th><th style="${TH};text-align:right">증감</th>`)
@@ -4074,12 +4114,22 @@ function cnPromoOct(kgrid){
           +line('중국 전용 품번',oA,oP,oB)+line('커버 전체 <span class="sub3">(연관 오더)</span>',cA,cP,cB)
           +`</tbody></table>`
           +(nB?`<div class="sub3" style="font-size:11px;margin-top:5px">월평균 배포 전 → 후 · 중국 전용 ${fc(oB/nB)} → <b style="color:var(--ink)">${fc(oA/nA)}</b> · 커버 전체 ${fc(cB/nB)} → <b style="color:var(--ink)">${fc(cA/nA)}</b></div>`:'')
-          +`<div style="display:flex;gap:3px;align-items:flex-end;margin-top:8px">${bars}</div>`
-          +`<div class="sub3" style="font-size:10px;margin-top:3px">커버 전체 월별 · ${NP?'':'옅은 막대 2025 · '}붉은 막대가 배포 이후</div></div>`;};
+          +`</div>`;};
+      /* 세 권역 공통 요지 — 배포 달부터 오더 추세가 하락에서 상승으로 돌아섬 */
+      const TR=['CIS','LATAM','MENA'].map(g=>{const x=sh[g], r=CNP.rows.find(q=>q.region===g); return x&&x.start&&r?{g,x,t:cnTrend(r,x.start)}:null;}).filter(q=>q&&q.t);
+      const allUp=TR.length>0&&TR.every(q=>q.t.up);
+      const banner=TR.length?`<div style="border:1.5px solid var(--brand);border-radius:12px;padding:13px 18px;margin:0 0 12px;background:color-mix(in srgb,var(--brand) 5%,var(--surface))">`
+        +`<div style="font-size:clamp(16px,1.5vw,21px);font-weight:800;line-height:1.3">${allUp?`${TR.length===3?'세':TR.length} 권역 모두 <span style="color:var(--brand)">콘텐츠 배포 달부터 오더 추세가 하락에서 상승으로 전환</span>`:'콘텐츠 배포 이후 권역별 오더 추세'}</div>`
+        +`<div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:9px">`
+        +TR.map(q=>`<div style="flex:1;min-width:210px;display:flex;align-items:baseline;gap:8px;flex-wrap:wrap"><b style="font-size:13px">${esc(q.g)}</b>`
+          +`<span class="sub3" style="font-size:11.5px">${q.x.start}월 배포</span>`
+          +`<span style="font-size:12.5px"><span class="dn" style="font-weight:800">▼ ${fmtPC((q.t.last-q.t.peak)/q.t.peak*100)}</span> <span class="sub3">→</span> <span style="font-weight:800;color:${q.t.up?'var(--good)':'var(--ink)'}">▲ ${q.t.last>0?(q.t.now/q.t.last>=3?'×'+(q.t.now/q.t.last>=10?Math.round(q.t.now/q.t.last):(q.t.now/q.t.last).toFixed(1)):fmtPC((q.t.now-q.t.last)/q.t.last*100)):'신규'}</span></span>`
+          +`<span class="sub3" style="font-size:11px">${fc(q.t.last)} → ${fc(q.t.now)}</span></div>`).join('')
+        +`</div></div>`:'';
       return `<div class="sub3" style="margin:18px 0 6px;font-weight:700;color:var(--ink)">콘텐츠 배포 이후 오더 추적 <span style="font-weight:400;color:var(--ink2)">· 4월 카탈로그 전 권역 배포 → 10월 MENA·LATAM 콘텐츠 배포 → 11월 CIS 론칭</span></div>`
-       +top
+       +banner
        +`<div style="display:flex;gap:12px;flex-wrap:wrap">`+['CIS','LATAM','MENA'].map(panel).join('')+`</div>`
-       +`<p class="note fn" style="padding-left:0;margin-top:6px">「배포 이후」는 배포한 달부터 원장 마감(${esc(CNP.cut)})까지의 오더임. 월평균 전 → 후는 ${F}월부터 배포 전 달까지의 월평균과 배포 이후 월평균을 견준 것. 외부 고객 · 기존 캠페인과 겹치는 줄 제외.</p>`;})()
+       +`<p class="note fn" style="padding-left:0;margin-top:6px">「배포 이후」는 배포한 달부터 원장 마감(${esc(CNP.cut)})까지의 오더임. 추세 전환은 커버 전체(연관 오더) 월별 금액으로 봄 — 「하락」은 배포 전 가장 높았던 달에서 배포 직전 달까지, 「상승」은 배포 직전 달에서 최근 달까지이고, 배포 이후 달이 모두 직전 달보다 높을 때만 「상승 전환」이라 적음. 월평균 전 → 후는 ${F}월부터 배포 전 달까지의 월평균과 배포 이후 월평균을 견준 것. 외부 고객 · 기존 캠페인과 겹치는 줄 제외.</p>`;})()
    +`</div>`;
   return h;
 }
