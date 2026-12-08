@@ -3969,72 +3969,12 @@ function cnTrend(row,start){
   if(!(peak>0)) return null;
   return {pk,peak,last,now,down:pk<pre.length-1&&last<peak,up:pk<pre.length-1&&last<peak&&post.every(v=>v>last)&&now>last};
 }
-function cnPromoOct(kgrid){
+/* 콘텐츠 배포 이후 오더 추적 — 월간 리포트의 Chinese 섹션과 중국차 오더 리포트 탭이 같이 씀.
+   wrap 이 참이면 카드로 감싸 돌려줌(탭 쪽). */
+function cnTrackHTML(wrap){
   if(typeof CNP==='undefined'||!CNP.rows||!CNP.rows.length) return '';
-  const fc=v=>fmtC(v), pc=(a,b)=>b?`<span class="${a>=b?'up':'dn'}">${((a-b)/b*100>=0?'+':'')+((a-b)/b*100).toFixed(1)}%</span>`
-              :(a?'<span class="pill na">신규</span>':'<span class="sub3">–</span>');   /* 전년 0 은 비율을 적지 않음 */
-  const run=CNP.rows.filter(r=>r.cn26>0), wait=CNP.rows.filter(r=>!(r.cn26>0));
-  const a26=run.reduce((a,r)=>a+r.cn26,0), a25=run.reduce((a,r)=>a+r.cn25,0);
-  const goal=a25*1.2;
-  /* BOM 기준 원장에는 2025 오더라인이 없음 — 전년·목표를 0 이 아니라 '미집계'로 적음 */
-  const NP=!!CNP.noprev, dash='<span class="sub3">–</span>';
-  const ORD=cnOrdByRegion(), COV=CNP.promo_basis==='cover_ext', YR=CNP.yoy_ref&&CNP.yoy_ref.y25&&CNP.yoy_ref.y25.cover?CNP.yoy_ref:null;
-  let h=`<div style="margin:26px 0 10px;border-left:6px solid var(--brand);padding:3px 0 3px 12px">`
-   +`<span style="font-size:20px;font-weight:800;letter-spacing:-0.5px">Chinese Vehicle Promotion</span> `
-   +`<span style="font-size:12.5px;color:var(--ink2)">· 4월 전 권역 카탈로그 배포 · ${cnFromM()}월 오더부터 취합 · 원장 ~${esc(CNP.cut)}${CNP.basis==='BOM'?' · BOM 기준':''}</span></div>`
-   +`<div class="card">`
-   +kgrid([
-     {lab:NP?'연관 오더 (당해)':'연관 오더 (전년 → 당해)',hero:1,
-      val:NP?fc(a26):`<span style="color:var(--muted)">${fc(a25)}</span> <span style="color:var(--muted);font-weight:400">→</span> ${fc(a26)}`
-          +` <span style="font-size:.7em;vertical-align:.12em" class="${a26>=a25?'up':'dn'}">${a25?((a26-a25)/a25*100>=0?'+':'')+((a26-a25)/a25*100).toFixed(1)+'%':'신규'}</span>`,
-      sub:COV?`① 커버 전체 · 외부 고객 · ${cnFromM()}월 오더부터 — ChoiceKit 연관 오더에 이 값이 더해짐`:'② 중국전용 품번만 — ChoiceKit 연관 오더에 이 값이 더해짐',
-      sub2:NP?(YR?`전년 같은 구간(${cnFromM()}월~)은 2025 오더라인이 없어 미집계 — 연간 합계는 오른쪽 참고 타일`:'전년 동기 · 목표(전년 ×1.2) 미집계 — BOM 기준 2025 오더라인이 없음'):goal?`달성률 <b>${(a26/goal*100).toFixed(0)}%</b> · 목표 ${fc(goal)} (전년 동기 ×1.2)`:'전년 0 — 비율 없음'},
-     /* 권역이 같은 카탈로그를 쓰므로 전환 품번은 권역 합이 아니라 합집합(union26) */
-     {lab:'품번 오더 전환',val:`${CNP.union26} <span style="color:var(--muted);font-weight:400">/ ${CNP.tgt_sku}종</span>`,
-      sub:`카탈로그 대상 BOM 중 오더로 이어진 품번 · 전환율 ${cvr(CNP.tgt_sku?CNP.union26/CNP.tgt_sku*100:0,0)}`
-          +(COV&&CNP.only_bom?`<br>그중 중국전용 ${CNP.union_only} / ${CNP.only_bom}종 (${(CNP.union_only/CNP.only_bom*100).toFixed(0)}%)`:'')},
-     {lab:'오더 권역',val:`${run.length} <span style="color:var(--muted);font-weight:400">개 권역</span>`,
-      sub:run.map(r=>`${esc(r.region)} ${fc(r.cn26)}`).join(' · ')},
-     {lab:'오더 고객사',val:String(run.reduce((a,r)=>a+r.cn26_cust,0))+'곳',
-      sub:run.map(r=>`${esc(r.region)} ${r.cn26_cust}곳`).join(' · ')},
-     /* 전년 — 원장에 2025 오더라인이 없어 월별·권역별은 못 냄. 집계되는 것은 연간 합계(외부 고객)뿐이라 그것만 참고로 보임. */
-     YR?{lab:`전년 대비 · 참고 (2025 연간 → 2026 1~${YR.m26}월)`,
-      val:`<span style="color:var(--muted)">${fc(YR.y25.cover)}</span> <span style="color:var(--muted);font-weight:400">→</span> ${fc(YR.y26.cover)}`,
-      sub:`외부 고객 커버 전체 · ${YR.m26}개월 만에 전년 연간의 <b>${(YR.y26.cover/YR.y25.cover*100).toFixed(0)}%</b>`
-          +`<br>중국 전용 ${fc(YR.y25.only)} → <b>${fc(YR.y26.only)}</b> (${(YR.y26.only/YR.y25.only).toFixed(1)}배)`,
-      sub2:`주문 품번 ${YR.y25.sku} → ${YR.y26.sku}종 · 고객 ${YR.y25.cust} → ${YR.y26.cust}곳 · 겹침 제외 전 값`}:null
-   ].filter(Boolean),'k6')
-   /* 표 하나로 묶음 — 권역별 마케팅 활동 · 연관 오더 합산분 · 품번 전환 · 중국차 오더 리포트 탭과 같은 ① ② ③ */
-   +(()=>{const ORDm={}; (ORD?ORD.rows:[]).forEach(r=>ORDm[r.region]=r);
-      const cell=(v,n)=>v>0?`${fc(v)}<div class="sub3" style="font-size:10px;font-weight:400">${n}품번</div>`:'<span class="sub3">–</span>';
-      const tot=k=>CNP.rows.reduce((a,r)=>a+(r[k]||0),0);
-      return `<div class="sub3" style="margin:14px 0 2px;font-weight:700;color:var(--ink)">중국차 오더 · 전 권역 현황</div>`
-       +`<div class="tblwrap"><table class="lts" style="font-size:12px"><thead>`
-       +`<tr><th rowspan="2" style="text-align:left">권역</th><th rowspan="2" style="text-align:left">마케팅 활동</th>`
-       +`<th colspan="${NP?2:4}" class="sacol">ChoiceKit 연관 오더 합산분<div style="font-weight:400;font-size:10px;opacity:.85">① 커버 전체 · 외부 고객 · ${cnFromM()}월~ · 기존 캠페인과 겹치는 줄 제외</div></th>`
-       +(ORD?`<th colspan="3">중국차 오더 리포트 탭 기준<div style="font-weight:400;font-size:10px;opacity:.85">${ORD.m0}~${ORD.m1}월 · 법인 내부거래 포함</div></th>`:'')+`</tr>`
-       +`<tr>${NP?'':'<th class="sacol">전년 같은 구간</th>'}<th class="sacol">${NP?'오더 금액':'당해'}</th>${NP?'':'<th class="sacol">증감</th>'}<th class="sacol">품번 오더 전환</th>`
-       +(ORD?`<th>① 커버 전체</th><th>② 중국 전용</th><th>③ 신규 SKU 확대</th>`:'')+`</tr></thead><tbody>`
-       +CNP.rows.map(r=>{const on=r.cn26>0, o=ORDm[r.region], hot=CN_PROMO_START[r.region];
-          return `<tr><td style="text-align:left;font-weight:700">${esc(r.region)}</td>`
-           +`<td style="text-align:left;font-size:11.5px;white-space:normal;line-height:1.45">${esc(r.why).split(' · ').map((x,k)=>k&&hot?`<b style="color:var(--brand)">${x}</b>`:x).join(' · ')}</td>`
-           +(NP?'':`<td class="num sacol sub3">${on||r.cn25>0?fc(r.cn25)+`<div class="sub3" style="font-size:10px;font-weight:400">고객 ${r.cn25_cust}곳 · ${r.cn25_sku}종</div>`:'<span class="sub3">–</span>'}</td>`)
-           +`<td class="num sacol">${on?`<b>${fc(r.cn26)}</b><div class="sub3" style="font-size:10px;font-weight:400">고객 ${r.cn26_cust}곳</div>`:'<span class="sub3">–</span>'}</td>`
-           +(NP?'':`<td class="num sacol">${on&&r.cn25>0?pc(r.cn26,r.cn25):(on?'<span class="sub3">신규</span>':'<span class="sub3">–</span>')}</td>`)
-           +`<td class="num sacol">${on?`<b>${r.cn26_sku}</b> / ${CNP.tgt_sku}종 <span class="sub3">(${(r.cn26_sku/CNP.tgt_sku*100).toFixed(0)}%)</span>`+(r.only26_sku!=null&&CNP.only_bom?`<div class="sub3" style="font-size:10px;font-weight:400">중국전용 ${r.only26_sku} / ${CNP.only_bom}종</div>`:''):'<span class="sub3">–</span>'}</td>`
-           +(ORD?(o?`<td class="num">${cell(o.a[0],o.n[0])}</td><td class="num">${cell(o.a[1],o.n[1])}</td><td class="num">${cell(o.a[2],o.n[2])}</td>`:'<td></td><td></td><td></td>'):'')+`</tr>`;}).join('')
-       +`<tr style="border-top:2px solid var(--ring)"><td style="text-align:left"><b>전체</b></td><td></td>`
-       +(NP?'':`<td class="num sacol sub3"><b>${fc(a25)}</b></td>`)+`<td class="num sacol"><b>${fc(a26)}</b></td>`+(NP?'':`<td class="num sacol"><b>${pc(a26,a25)}</b></td>`)+`<td class="num sacol"><b>${CNP.union26}</b> / ${CNP.tgt_sku}종 <span class="sub3">(${(CNP.union26/CNP.tgt_sku*100).toFixed(0)}%)</span>`
-       +(CNP.only_bom?`<div class="sub3" style="font-size:10px;font-weight:400">중국전용 ${CNP.union_only} / ${CNP.only_bom}종</div>`:'')+`</td>`
-       +(ORD?`<td class="num"><b>${cell(ORD.all.a[0],ORD.all.n[0])}</b></td><td class="num"><b>${cell(ORD.all.a[1],ORD.all.n[1])}</b></td><td class="num"><b>${cell(ORD.all.a[2],ORD.all.n[2])}</b></td>`:'')+`</tr>`
-       +`</tbody></table></div>`
-       +`<p class="note fn" style="padding-left:0;margin-top:6px"><b>연관 오더 합산분</b>은 중국차 커버 전체(BOM ${CNP.cover_bom||CNP.tgt_sku}개 · 공용 포함) 오더를 프로모션 연관 오더로 보고 ChoiceKit 전체에 더한 값임. `
-       +`같은 오더를 두 번 세지 않게 CTR 법인 내부거래 ${fc(tot('int26'))}(CTR RUS · CTR EUROPE · CTR America)와 기존 캠페인 오더 원장과 고객·품번이 같은 줄 ${fc(tot('dup26'))}는 뺐음. `
-       +`오른쪽 세 칸은 중국차 오더 리포트 탭과 같은 값(1월부터 · 내부거래 포함)이라 합산분보다 큼.`
-       +(NP?` 전년은 원장에 2025 오더라인이 없어 월별·권역별로는 미집계이고, 집계되는 연간 합계(외부 고객 커버 전체 2025 ${YR?fc(YR.y25.cover):'–'})만 참고로 실었음 — ChoiceKit 전체의 전년 대비·달성률에는 Chinese 전년이 0 으로 들어가 실제보다 높게 보임.`:'')
-       +(!NP&&CNP.prev_note?` ${esc(CNP.prev_note)}`:'')
-       +`<br>우크라이나는 유럽(EU), 중국 본토 고객은 ASIA, 아프리카는 MENA 로 묶었음. 품번 전환의 전체는 권역이 겹쳐 합이 아니라 합집합임.</p>`;})()
-   +(()=>{
+  const fc=v=>fmtC(v), NP=!!CNP.noprev, a26=CNP.rows.reduce((a,r)=>a+(r.cn26||0),0);
+  const html=(()=>{
       /* 섹션 정리 — 무슨 일이 언제 있었고(타임라인) 그 뒤 오더가 어떻게 됐는지(론칭 효과)를 먼저 보임.
          CIS 는 11월에 권역 고객사 대상 이메일(론칭 인포그래픽·카탈로그)이 나간 뒤 오더가 크게 붙었음 — 그걸 맨 앞에 강조함. */
       const F=cnFromM(), ML2=m=>+m.slice(5)+'월';
@@ -4129,7 +4069,76 @@ function cnPromoOct(kgrid){
       return `<div class="sub3" style="margin:18px 0 6px;font-weight:700;color:var(--ink)">콘텐츠 배포 이후 오더 추적 <span style="font-weight:400;color:var(--ink2)">· 4월 카탈로그 전 권역 배포 → 10월 MENA·LATAM 콘텐츠 배포 → 11월 CIS 론칭</span></div>`
        +banner
        +`<div style="display:flex;gap:12px;flex-wrap:wrap">`+['CIS','LATAM','MENA'].map(panel).join('')+`</div>`
-       +`<p class="note fn" style="padding-left:0;margin-top:6px">「배포 이후」는 배포한 달부터 원장 마감(${esc(CNP.cut)})까지의 오더임. 추세 전환은 커버 전체(연관 오더) 월별 금액으로 봄 — 「하락」은 배포 전 가장 높았던 달에서 배포 직전 달까지, 「상승」은 배포 직전 달에서 최근 달까지이고, 배포 이후 달이 모두 직전 달보다 높을 때만 「상승 전환」이라 적음. 월평균 전 → 후는 ${F}월부터 배포 전 달까지의 월평균과 배포 이후 월평균을 견준 것. 외부 고객 · 기존 캠페인과 겹치는 줄 제외.</p>`;})()
+       +`<p class="note fn" style="padding-left:0;margin-top:6px">「배포 이후」는 배포한 달부터 원장 마감(${esc(CNP.cut)})까지의 오더임. 추세 전환은 커버 전체(연관 오더) 월별 금액으로 봄 — 「하락」은 배포 전 가장 높았던 달에서 배포 직전 달까지, 「상승」은 배포 직전 달에서 최근 달까지이고, 배포 이후 달이 모두 직전 달보다 높을 때만 「상승 전환」이라 적음. 월평균 전 → 후는 ${F}월부터 배포 전 달까지의 월평균과 배포 이후 월평균을 견준 것. 외부 고객 · 기존 캠페인과 겹치는 줄 제외.</p>`;})();
+  return wrap?`<div class="card"><h3>Chinese Vehicle Promotion · 콘텐츠 배포 이후 오더 추세</h3>${html}`
+     +`<p class="note fn" style="padding-left:0;margin-top:2px">이 블록은 프로모션 연관 오더 기준(외부 고객 · ${cnFromM()}월 오더부터 · 기존 캠페인과 겹치는 줄 제외)이라, 아래 월별 표(1월부터 · 법인 내부거래 포함)와 금액이 다름. 위 권역·고객사 필터와 무관하게 세 권역을 항상 보임.</p></div>`:html;
+}
+function cnPromoOct(kgrid){
+  if(typeof CNP==='undefined'||!CNP.rows||!CNP.rows.length) return '';
+  const fc=v=>fmtC(v), pc=(a,b)=>b?`<span class="${a>=b?'up':'dn'}">${((a-b)/b*100>=0?'+':'')+((a-b)/b*100).toFixed(1)}%</span>`
+              :(a?'<span class="pill na">신규</span>':'<span class="sub3">–</span>');   /* 전년 0 은 비율을 적지 않음 */
+  const run=CNP.rows.filter(r=>r.cn26>0), wait=CNP.rows.filter(r=>!(r.cn26>0));
+  const a26=run.reduce((a,r)=>a+r.cn26,0), a25=run.reduce((a,r)=>a+r.cn25,0);
+  const goal=a25*1.2;
+  /* BOM 기준 원장에는 2025 오더라인이 없음 — 전년·목표를 0 이 아니라 '미집계'로 적음 */
+  const NP=!!CNP.noprev, dash='<span class="sub3">–</span>';
+  const ORD=cnOrdByRegion(), COV=CNP.promo_basis==='cover_ext', YR=CNP.yoy_ref&&CNP.yoy_ref.y25&&CNP.yoy_ref.y25.cover?CNP.yoy_ref:null;
+  let h=`<div style="margin:26px 0 10px;border-left:6px solid var(--brand);padding:3px 0 3px 12px">`
+   +`<span style="font-size:20px;font-weight:800;letter-spacing:-0.5px">Chinese Vehicle Promotion</span> `
+   +`<span style="font-size:12.5px;color:var(--ink2)">· 4월 전 권역 카탈로그 배포 · ${cnFromM()}월 오더부터 취합 · 원장 ~${esc(CNP.cut)}${CNP.basis==='BOM'?' · BOM 기준':''}</span></div>`
+   +`<div class="card">`
+   +kgrid([
+     {lab:NP?'연관 오더 (당해)':'연관 오더 (전년 → 당해)',hero:1,
+      val:NP?fc(a26):`<span style="color:var(--muted)">${fc(a25)}</span> <span style="color:var(--muted);font-weight:400">→</span> ${fc(a26)}`
+          +` <span style="font-size:.7em;vertical-align:.12em" class="${a26>=a25?'up':'dn'}">${a25?((a26-a25)/a25*100>=0?'+':'')+((a26-a25)/a25*100).toFixed(1)+'%':'신규'}</span>`,
+      sub:COV?`① 커버 전체 · 외부 고객 · ${cnFromM()}월 오더부터 — ChoiceKit 연관 오더에 이 값이 더해짐`:'② 중국전용 품번만 — ChoiceKit 연관 오더에 이 값이 더해짐',
+      sub2:NP?(YR?`전년 같은 구간(${cnFromM()}월~)은 2025 오더라인이 없어 미집계 — 연간 합계는 오른쪽 참고 타일`:'전년 동기 · 목표(전년 ×1.2) 미집계 — BOM 기준 2025 오더라인이 없음'):goal?`달성률 <b>${(a26/goal*100).toFixed(0)}%</b> · 목표 ${fc(goal)} (전년 동기 ×1.2)`:'전년 0 — 비율 없음'},
+     /* 권역이 같은 카탈로그를 쓰므로 전환 품번은 권역 합이 아니라 합집합(union26) */
+     {lab:'품번 오더 전환',val:`${CNP.union26} <span style="color:var(--muted);font-weight:400">/ ${CNP.tgt_sku}종</span>`,
+      sub:`카탈로그 대상 BOM 중 오더로 이어진 품번 · 전환율 ${cvr(CNP.tgt_sku?CNP.union26/CNP.tgt_sku*100:0,0)}`
+          +(COV&&CNP.only_bom?`<br>그중 중국전용 ${CNP.union_only} / ${CNP.only_bom}종 (${(CNP.union_only/CNP.only_bom*100).toFixed(0)}%)`:'')},
+     {lab:'오더 권역',val:`${run.length} <span style="color:var(--muted);font-weight:400">개 권역</span>`,
+      sub:run.map(r=>`${esc(r.region)} ${fc(r.cn26)}`).join(' · ')},
+     {lab:'오더 고객사',val:String(run.reduce((a,r)=>a+r.cn26_cust,0))+'곳',
+      sub:run.map(r=>`${esc(r.region)} ${r.cn26_cust}곳`).join(' · ')},
+     /* 전년 — 원장에 2025 오더라인이 없어 월별·권역별은 못 냄. 집계되는 것은 연간 합계(외부 고객)뿐이라 그것만 참고로 보임. */
+     YR?{lab:`전년 대비 · 참고 (2025 연간 → 2026 1~${YR.m26}월)`,
+      val:`<span style="color:var(--muted)">${fc(YR.y25.cover)}</span> <span style="color:var(--muted);font-weight:400">→</span> ${fc(YR.y26.cover)}`,
+      sub:`외부 고객 커버 전체 · ${YR.m26}개월 만에 전년 연간의 <b>${(YR.y26.cover/YR.y25.cover*100).toFixed(0)}%</b>`
+          +`<br>중국 전용 ${fc(YR.y25.only)} → <b>${fc(YR.y26.only)}</b> (${(YR.y26.only/YR.y25.only).toFixed(1)}배)`,
+      sub2:`주문 품번 ${YR.y25.sku} → ${YR.y26.sku}종 · 고객 ${YR.y25.cust} → ${YR.y26.cust}곳 · 겹침 제외 전 값`}:null
+   ].filter(Boolean),'k6')
+   /* 표 하나로 묶음 — 권역별 마케팅 활동 · 연관 오더 합산분 · 품번 전환 · 중국차 오더 리포트 탭과 같은 ① ② ③ */
+   +(()=>{const ORDm={}; (ORD?ORD.rows:[]).forEach(r=>ORDm[r.region]=r);
+      const cell=(v,n)=>v>0?`${fc(v)}<div class="sub3" style="font-size:10px;font-weight:400">${n}품번</div>`:'<span class="sub3">–</span>';
+      const tot=k=>CNP.rows.reduce((a,r)=>a+(r[k]||0),0);
+      return `<div class="sub3" style="margin:14px 0 2px;font-weight:700;color:var(--ink)">중국차 오더 · 전 권역 현황</div>`
+       +`<div class="tblwrap"><table class="lts" style="font-size:12px"><thead>`
+       +`<tr><th rowspan="2" style="text-align:left">권역</th><th rowspan="2" style="text-align:left">마케팅 활동</th>`
+       +`<th colspan="${NP?2:4}" class="sacol">ChoiceKit 연관 오더 합산분<div style="font-weight:400;font-size:10px;opacity:.85">① 커버 전체 · 외부 고객 · ${cnFromM()}월~ · 기존 캠페인과 겹치는 줄 제외</div></th>`
+       +(ORD?`<th colspan="3">중국차 오더 리포트 탭 기준<div style="font-weight:400;font-size:10px;opacity:.85">${ORD.m0}~${ORD.m1}월 · 법인 내부거래 포함</div></th>`:'')+`</tr>`
+       +`<tr>${NP?'':'<th class="sacol">전년 같은 구간</th>'}<th class="sacol">${NP?'오더 금액':'당해'}</th>${NP?'':'<th class="sacol">증감</th>'}<th class="sacol">품번 오더 전환</th>`
+       +(ORD?`<th>① 커버 전체</th><th>② 중국 전용</th><th>③ 신규 SKU 확대</th>`:'')+`</tr></thead><tbody>`
+       +CNP.rows.map(r=>{const on=r.cn26>0, o=ORDm[r.region], hot=CN_PROMO_START[r.region];
+          return `<tr><td style="text-align:left;font-weight:700">${esc(r.region)}</td>`
+           +`<td style="text-align:left;font-size:11.5px;white-space:normal;line-height:1.45">${esc(r.why).split(' · ').map((x,k)=>k&&hot?`<b style="color:var(--brand)">${x}</b>`:x).join(' · ')}</td>`
+           +(NP?'':`<td class="num sacol sub3">${on||r.cn25>0?fc(r.cn25)+`<div class="sub3" style="font-size:10px;font-weight:400">고객 ${r.cn25_cust}곳 · ${r.cn25_sku}종</div>`:'<span class="sub3">–</span>'}</td>`)
+           +`<td class="num sacol">${on?`<b>${fc(r.cn26)}</b><div class="sub3" style="font-size:10px;font-weight:400">고객 ${r.cn26_cust}곳</div>`:'<span class="sub3">–</span>'}</td>`
+           +(NP?'':`<td class="num sacol">${on&&r.cn25>0?pc(r.cn26,r.cn25):(on?'<span class="sub3">신규</span>':'<span class="sub3">–</span>')}</td>`)
+           +`<td class="num sacol">${on?`<b>${r.cn26_sku}</b> / ${CNP.tgt_sku}종 <span class="sub3">(${(r.cn26_sku/CNP.tgt_sku*100).toFixed(0)}%)</span>`+(r.only26_sku!=null&&CNP.only_bom?`<div class="sub3" style="font-size:10px;font-weight:400">중국전용 ${r.only26_sku} / ${CNP.only_bom}종</div>`:''):'<span class="sub3">–</span>'}</td>`
+           +(ORD?(o?`<td class="num">${cell(o.a[0],o.n[0])}</td><td class="num">${cell(o.a[1],o.n[1])}</td><td class="num">${cell(o.a[2],o.n[2])}</td>`:'<td></td><td></td><td></td>'):'')+`</tr>`;}).join('')
+       +`<tr style="border-top:2px solid var(--ring)"><td style="text-align:left"><b>전체</b></td><td></td>`
+       +(NP?'':`<td class="num sacol sub3"><b>${fc(a25)}</b></td>`)+`<td class="num sacol"><b>${fc(a26)}</b></td>`+(NP?'':`<td class="num sacol"><b>${pc(a26,a25)}</b></td>`)+`<td class="num sacol"><b>${CNP.union26}</b> / ${CNP.tgt_sku}종 <span class="sub3">(${(CNP.union26/CNP.tgt_sku*100).toFixed(0)}%)</span>`
+       +(CNP.only_bom?`<div class="sub3" style="font-size:10px;font-weight:400">중국전용 ${CNP.union_only} / ${CNP.only_bom}종</div>`:'')+`</td>`
+       +(ORD?`<td class="num"><b>${cell(ORD.all.a[0],ORD.all.n[0])}</b></td><td class="num"><b>${cell(ORD.all.a[1],ORD.all.n[1])}</b></td><td class="num"><b>${cell(ORD.all.a[2],ORD.all.n[2])}</b></td>`:'')+`</tr>`
+       +`</tbody></table></div>`
+       +`<p class="note fn" style="padding-left:0;margin-top:6px"><b>연관 오더 합산분</b>은 중국차 커버 전체(BOM ${CNP.cover_bom||CNP.tgt_sku}개 · 공용 포함) 오더를 프로모션 연관 오더로 보고 ChoiceKit 전체에 더한 값임. `
+       +`같은 오더를 두 번 세지 않게 CTR 법인 내부거래 ${fc(tot('int26'))}(CTR RUS · CTR EUROPE · CTR America)와 기존 캠페인 오더 원장과 고객·품번이 같은 줄 ${fc(tot('dup26'))}는 뺐음. `
+       +`오른쪽 세 칸은 중국차 오더 리포트 탭과 같은 값(1월부터 · 내부거래 포함)이라 합산분보다 큼.`
+       +(NP?` 전년은 원장에 2025 오더라인이 없어 월별·권역별로는 미집계이고, 집계되는 연간 합계(외부 고객 커버 전체 2025 ${YR?fc(YR.y25.cover):'–'})만 참고로 실었음 — ChoiceKit 전체의 전년 대비·달성률에는 Chinese 전년이 0 으로 들어가 실제보다 높게 보임.`:'')
+       +(!NP&&CNP.prev_note?` ${esc(CNP.prev_note)}`:'')
+       +`<br>우크라이나는 유럽(EU), 중국 본토 고객은 ASIA, 아프리카는 MENA 로 묶었음. 품번 전환의 전체는 권역이 겹쳐 합이 아니라 합집합임.</p>`;})()
+   +cnTrackHTML()
    +`</div>`;
   return h;
 }
@@ -5983,6 +5992,7 @@ function cnOrderReport(){
    +(BOMB?`외부 고객과 CTR 법인 내부거래(CTR RUS · CTR EUROPE · CTR America)를 합친 값임 — 러시아(RUS)는 전부 내부거래라 권역을 따로 뗌<br>`+`③ 신규 SKU 는 2020.9~2025 년 오더 이력이 없고 2026 년 첫 오더가 5월 이후인 BOM<br>`+`2026-12 에 종전 237개 CTR Code 기준에서 BOM 기준으로 바꿈 — 같은 달도 금액이 달라 예전 수치와 이어 붙이지 않음</p></div>`:`매칭은 오더 원장의 CTR Code 로만 함 — 변형 품번(CL02930P 등)은 커버 품번이 아니라 ①에 넣지 않음<br>`
    +`③은 커버 237코드 전체 기준 — 타 브랜드와 공용인 품번도 2024·2025 구매 이력이 없으면 카탈로그 효과로 보고 같이 셈`
    +`<br>신규 여부는 2024~2026 3개년 오더 원장을 대조해 판정함</p></div>`);
+  h+=cnTrackHTML(true);   /* 프로모션 콘텐츠 배포 이후 추세 전환 — 월간 리포트와 같은 블록 */
   // summary comparison
   const srow=(lab,d,c)=>`<tr><td style="text-align:left;font-weight:700;color:${c};white-space:nowrap">${lab}</td>`+months.map(m=>`<td class="num">${cnFmt(d.msum[m])}</td>`).join('')+`<td class="num" style="background:var(--panel)"><b>${cnFmt(d.gtot)}</b></td><td class="num">${d.rows.length}</td></tr>`;
   h+=`<div class="card"><h3>기준별 월별 비교 <span class="sub3" style="font-weight:400">· ${reg==='ALL'?'전체 권역':reg+' 권역'} · 오더금액 USD</span></h3>`
