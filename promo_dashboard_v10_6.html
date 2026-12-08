@@ -3256,7 +3256,7 @@ function cisOct(){
        `<span style="font-size:clamp(17px,1.35vw,25px)"><span style="color:var(--muted)">${fmtC(CQ.t25)}</span> <span style="color:var(--muted);font-weight:400">→</span> ${fmtC(CQ.t26)}`
        +`<span style="display:inline-block;margin-left:.3em;font-size:.68em;vertical-align:.14em" class="${cls(CQ.yoy)}">${CQ.yoy==null?'–':(CQ.yoy>=0?'+':'')+CQ.yoy.toFixed(0)+'%'}</span></span>`,
        `Asian ${fmtC(CQ.a25)} → ${fmtC(CQ.a26)} · European ${fmtC(CQ.e25)} → ${fmtC(CQ.e26)}`
-        +(CNS?`<br>중국차 프로모션${CNS.start?`(${CNS.start}월 시작)`:''} ${fmtC(CNS.a26)} 포함 합산 당해 <b>${fmtC(CQ.t26+CNS.a26)}</b>${CNS.noprev?' · 중국차 전년은 미집계':''}`:''),1)
+        +(CNS?` · Chinese ${fmtC(CNS.a26)}${CNS.start?` (${CNS.start}월 시작)`:''}<br>Chinese 포함 합산 당해 <b>${fmtC(CQ.t26+CNS.a26)}</b>${CNS.noprev?' · Chinese 전년은 미집계':''}`:''),1)
     +cisTile('오더 집계 고객',`${CQ.n}개사`,
        `4개국 · 상위 5곳이 ${CQ.t26?(CQ.list.slice(0,5).reduce((a,o)=>a+o.t26,0)/CQ.t26*100).toFixed(1):'–'}%`)
     +cisTile('오더 발생 SKU',`${C.n_sku}<span style="font-size:15px;color:var(--muted);font-weight:400"> / ${TN}종</span>`,`대상 SKU 전환율 ${cisConv(C.n_sku,TN)}` + `${C.n_sku>TG?` · 대상 외 ${C.n_sku-TG}종 포함`:''}` + `<br>Asian ${C.target.A.got}/${C.target.A.n} (${cisConv(C.target.A.got,C.target.A.n)}) · European ${C.target.E.got}/${C.target.E.n} (${cisConv(C.target.E.got,C.target.E.n)})`
