@@ -2096,59 +2096,891 @@
    "k": "LATAM",
    "n": 97,
    "new": 19,
-   "before": 1022402.19,
-   "after": 1030282.8,
-   "yoy": 0.8
+   "before": 445454.09,
+   "after": 392311.03,
+   "yoy": -11.9
   },
   {
    "k": "MENA",
    "n": 37,
    "new": 7,
-   "before": 1017057.41,
-   "after": 959834.13,
-   "yoy": -5.6
-  },
-  {
-   "k": "CIS",
-   "n": 48,
-   "new": 6,
-   "before": 960881.7,
-   "after": 954713.39,
-   "yoy": -0.6
-  },
-  {
-   "k": "ASIA",
-   "n": 35,
-   "new": 9,
-   "before": 982662.24,
-   "after": 916681.42,
-   "yoy": -6.7
+   "before": 279006.44,
+   "after": 240643.76,
+   "yoy": -13.7
   },
   {
    "k": "EU",
    "n": 21,
    "new": 0,
-   "before": 955831.72,
-   "after": 886054.91,
-   "yoy": -7.3
+   "before": 116985.97,
+   "after": 133325.93,
+   "yoy": 14.0
   },
   {
-   "k": "OC",
-   "n": 15,
-   "new": 0,
-   "before": 915528.2,
-   "after": 858687.91,
-   "yoy": -6.2
+   "k": "CIS",
+   "n": 48,
+   "new": 6,
+   "before": 70482.52,
+   "after": 111694.37,
+   "yoy": 58.5
   },
   {
    "k": "NA",
    "n": 16,
    "new": 0,
-   "before": 901106.53,
-   "after": 825893.29,
-   "yoy": -8.3
+   "before": 106494.71,
+   "after": 82322.39,
+   "yoy": -22.7
+  },
+  {
+   "k": "ASIA",
+   "n": 35,
+   "new": 9,
+   "before": 33075.04,
+   "after": 80481.89,
+   "yoy": 143.3
+  },
+  {
+   "k": "OC",
+   "n": 15,
+   "new": 0,
+   "before": 0.0,
+   "after": 3234.24,
+   "yoy": null
   }
  ],
+ "brand_full_by_region": {
+  "EU": [
+   {
+    "k": "HAVAL",
+    "n": 3,
+    "new": 0,
+    "before": 29408.79,
+    "after": 32495.11,
+    "yoy": 10.5
+   },
+   {
+    "k": "CHERY",
+    "n": 7,
+    "new": 0,
+    "before": 23222.1,
+    "after": 31218.42,
+    "yoy": 34.4
+   },
+   {
+    "k": "BYD",
+    "n": 2,
+    "new": 0,
+    "before": 23044.24,
+    "after": 29868.37,
+    "yoy": 29.6
+   },
+   {
+    "k": "MG",
+    "n": 6,
+    "new": 0,
+    "before": 24995.31,
+    "after": 24160.13,
+    "yoy": -3.3
+   },
+   {
+    "k": "JAC",
+    "n": 2,
+    "new": 0,
+    "before": 15303.07,
+    "after": 14777.75,
+    "yoy": -3.4
+   },
+   {
+    "k": "GREAT WALL",
+    "n": 1,
+    "new": 0,
+    "before": 1012.46,
+    "after": 806.15,
+    "yoy": -20.4
+   }
+  ],
+  "ASIA": [
+   {
+    "k": "MG",
+    "n": 13,
+    "new": 5,
+    "before": 15064.1,
+    "after": 25085.01,
+    "yoy": 66.5
+   },
+   {
+    "k": "JAC",
+    "n": 4,
+    "new": 0,
+    "before": 820.48,
+    "after": 23561.39,
+    "yoy": 2771.7
+   },
+   {
+    "k": "BYD",
+    "n": 5,
+    "new": 3,
+    "before": 12252.69,
+    "after": 18660.79,
+    "yoy": 52.3
+   },
+   {
+    "k": "CHERY",
+    "n": 4,
+    "new": 0,
+    "before": 697.21,
+    "after": 5190.76,
+    "yoy": 644.5
+   },
+   {
+    "k": "HAVAL",
+    "n": 3,
+    "new": 0,
+    "before": 1715.26,
+    "after": 3647.35,
+    "yoy": 112.6
+   },
+   {
+    "k": "GREAT WALL",
+    "n": 2,
+    "new": 0,
+    "before": 2395.4,
+    "after": 3551.17,
+    "yoy": 48.2
+   },
+   {
+    "k": "MAXUS",
+    "n": 2,
+    "new": 0,
+    "before": 0.0,
+    "after": 549.82,
+    "yoy": null
+   },
+   {
+    "k": "SAIC",
+    "n": 2,
+    "new": 1,
+    "before": 0.0,
+    "after": 235.6,
+    "yoy": null
+   },
+   {
+    "k": "CHANGAN",
+    "n": 0,
+    "new": 0,
+    "before": 129.9,
+    "after": 0.0,
+    "yoy": -100.0
+   }
+  ],
+  "MENA": [
+   {
+    "k": "BYD",
+    "n": 2,
+    "new": 0,
+    "before": 95084.3,
+    "after": 98692.19,
+    "yoy": 3.8
+   },
+   {
+    "k": "JAC",
+    "n": 4,
+    "new": 0,
+    "before": 86552.79,
+    "after": 59709.75,
+    "yoy": -31.0
+   },
+   {
+    "k": "MG",
+    "n": 16,
+    "new": 5,
+    "before": 54152.79,
+    "after": 29879.4,
+    "yoy": -44.8
+   },
+   {
+    "k": "CHERY",
+    "n": 4,
+    "new": 0,
+    "before": 14375.81,
+    "after": 17824.27,
+    "yoy": 24.0
+   },
+   {
+    "k": "HAVAL",
+    "n": 3,
+    "new": 0,
+    "before": 19875.45,
+    "after": 17776.69,
+    "yoy": -10.6
+   },
+   {
+    "k": "GREAT WALL",
+    "n": 1,
+    "new": 0,
+    "before": 8247.7,
+    "after": 13693.66,
+    "yoy": 66.0
+   },
+   {
+    "k": "MAXUS",
+    "n": 2,
+    "new": 0,
+    "before": 717.6,
+    "after": 2219.8,
+    "yoy": 209.3
+   },
+   {
+    "k": "WULING",
+    "n": 1,
+    "new": 0,
+    "before": 0.0,
+    "after": 394.2,
+    "yoy": null
+   },
+   {
+    "k": "CHANGAN",
+    "n": 3,
+    "new": 1,
+    "before": 0.0,
+    "after": 357.4,
+    "yoy": null
+   },
+   {
+    "k": "GEELY",
+    "n": 1,
+    "new": 1,
+    "before": 0.0,
+    "after": 96.4,
+    "yoy": null
+   }
+  ],
+  "CIS": [
+   {
+    "k": "SAIC",
+    "n": 8,
+    "new": 5,
+    "before": 0.0,
+    "after": 50860.13,
+    "yoy": null
+   },
+   {
+    "k": "MG",
+    "n": 9,
+    "new": 0,
+    "before": 30352.43,
+    "after": 31503.0,
+    "yoy": 3.8
+   },
+   {
+    "k": "HAVAL",
+    "n": 8,
+    "new": 0,
+    "before": 18662.02,
+    "after": 15354.48,
+    "yoy": -17.7
+   },
+   {
+    "k": "CHERY",
+    "n": 14,
+    "new": 0,
+    "before": 6473.47,
+    "after": 6361.08,
+    "yoy": -1.7
+   },
+   {
+    "k": "JAC",
+    "n": 4,
+    "new": 0,
+    "before": 11397.86,
+    "after": 3703.58,
+    "yoy": -67.5
+   },
+   {
+    "k": "CHANGAN",
+    "n": 2,
+    "new": 0,
+    "before": 272.92,
+    "after": 1957.02,
+    "yoy": 617.1
+   },
+   {
+    "k": "BYD",
+    "n": 2,
+    "new": 0,
+    "before": 3323.82,
+    "after": 1918.68,
+    "yoy": -42.3
+   },
+   {
+    "k": "GEELY",
+    "n": 1,
+    "new": 1,
+    "before": 0.0,
+    "after": 36.4,
+    "yoy": null
+   }
+  ],
+  "NA": [
+   {
+    "k": "HAVAL",
+    "n": 2,
+    "new": 0,
+    "before": 39472.64,
+    "after": 32897.92,
+    "yoy": -16.7
+   },
+   {
+    "k": "JAC",
+    "n": 4,
+    "new": 0,
+    "before": 42703.36,
+    "after": 18492.33,
+    "yoy": -56.7
+   },
+   {
+    "k": "CHERY",
+    "n": 3,
+    "new": 0,
+    "before": 10688.14,
+    "after": 13913.17,
+    "yoy": 30.2
+   },
+   {
+    "k": "BYD",
+    "n": 2,
+    "new": 0,
+    "before": 6748.6,
+    "after": 9590.35,
+    "yoy": 42.1
+   },
+   {
+    "k": "MG",
+    "n": 4,
+    "new": 0,
+    "before": 5315.97,
+    "after": 5327.57,
+    "yoy": 0.2
+   },
+   {
+    "k": "CHANGAN",
+    "n": 1,
+    "new": 0,
+    "before": 1566.0,
+    "after": 2101.05,
+    "yoy": 34.2
+   }
+  ],
+  "LATAM": [
+   {
+    "k": "JAC",
+    "n": 4,
+    "new": 0,
+    "before": 125146.02,
+    "after": 128682.48,
+    "yoy": 2.8
+   },
+   {
+    "k": "MG",
+    "n": 22,
+    "new": 8,
+    "before": 117434.64,
+    "after": 100655.68,
+    "yoy": -14.3
+   },
+   {
+    "k": "BYD",
+    "n": 7,
+    "new": 5,
+    "before": 76856.55,
+    "after": 57453.5,
+    "yoy": -25.2
+   },
+   {
+    "k": "CHERY",
+    "n": 34,
+    "new": 0,
+    "before": 29320.48,
+    "after": 32567.65,
+    "yoy": 11.1
+   },
+   {
+    "k": "GREAT WALL",
+    "n": 3,
+    "new": 1,
+    "before": 43984.4,
+    "after": 30151.34,
+    "yoy": -31.4
+   },
+   {
+    "k": "HAVAL",
+    "n": 7,
+    "new": 0,
+    "before": 43419.19,
+    "after": 14825.14,
+    "yoy": -65.9
+   },
+   {
+    "k": "MAXUS",
+    "n": 2,
+    "new": 0,
+    "before": 2434.0,
+    "after": 12285.5,
+    "yoy": 404.7
+   },
+   {
+    "k": "GEELY",
+    "n": 2,
+    "new": 0,
+    "before": 1133.6,
+    "after": 7392.0,
+    "yoy": 552.1
+   },
+   {
+    "k": "SAIC",
+    "n": 10,
+    "new": 4,
+    "before": 2336.0,
+    "after": 5717.6,
+    "yoy": 144.8
+   },
+   {
+    "k": "SOUEAST",
+    "n": 3,
+    "new": 0,
+    "before": 1178.72,
+    "after": 869.5,
+    "yoy": -26.2
+   },
+   {
+    "k": "JMC",
+    "n": 1,
+    "new": 0,
+    "before": 1107.61,
+    "after": 841.8,
+    "yoy": -24.0
+   },
+   {
+    "k": "WULING",
+    "n": 1,
+    "new": 0,
+    "before": 992.0,
+    "after": 573.24,
+    "yoy": -42.2
+   },
+   {
+    "k": "CHANGAN",
+    "n": 1,
+    "new": 1,
+    "before": 110.88,
+    "after": 295.6,
+    "yoy": 166.6
+   }
+  ],
+  "OC": [
+   {
+    "k": "JAC",
+    "n": 4,
+    "new": 0,
+    "before": 0.0,
+    "after": 1579.0,
+    "yoy": null
+   },
+   {
+    "k": "MG",
+    "n": 3,
+    "new": 0,
+    "before": 0.0,
+    "after": 498.44,
+    "yoy": null
+   },
+   {
+    "k": "BYD",
+    "n": 2,
+    "new": 0,
+    "before": 0.0,
+    "after": 428.2,
+    "yoy": null
+   },
+   {
+    "k": "MAXUS",
+    "n": 2,
+    "new": 0,
+    "before": 0.0,
+    "after": 346.4,
+    "yoy": null
+   },
+   {
+    "k": "CHERY",
+    "n": 2,
+    "new": 0,
+    "before": 0.0,
+    "after": 220.8,
+    "yoy": null
+   },
+   {
+    "k": "HAVAL",
+    "n": 2,
+    "new": 0,
+    "before": 0.0,
+    "after": 161.4,
+    "yoy": null
+   }
+  ]
+ },
+ "part_full_by_region": {
+  "EU": [
+   {
+    "k": "STABILIZER LINK",
+    "n": 12,
+    "new": 0,
+    "before": 90697.86,
+    "after": 109102.65,
+    "yoy": 20.3
+   },
+   {
+    "k": "OUTER TIE ROD",
+    "n": 6,
+    "new": 0,
+    "before": 9571.68,
+    "after": 12363.78,
+    "yoy": 29.2
+   },
+   {
+    "k": "BALL JOINT",
+    "n": 2,
+    "new": 0,
+    "before": 10926.49,
+    "after": 11859.5,
+    "yoy": 8.5
+   },
+   {
+    "k": "INNER TIE ROD",
+    "n": 1,
+    "new": 0,
+    "before": 381.62,
+    "after": 0.0,
+    "yoy": -100.0
+   },
+   {
+    "k": "(미지정)",
+    "n": 0,
+    "new": 0,
+    "before": 5408.32,
+    "after": 0.0,
+    "yoy": -100.0
+   }
+  ],
+  "ASIA": [
+   {
+    "k": "STABILIZER LINK",
+    "n": 17,
+    "new": 3,
+    "before": 28988.66,
+    "after": 57574.05,
+    "yoy": 98.6
+   },
+   {
+    "k": "BALL JOINT",
+    "n": 3,
+    "new": 1,
+    "before": 983.1,
+    "after": 10988.68,
+    "yoy": 1017.8
+   },
+   {
+    "k": "OUTER TIE ROD",
+    "n": 8,
+    "new": 4,
+    "before": 2575.5,
+    "after": 7531.68,
+    "yoy": 192.4
+   },
+   {
+    "k": "CONTROL ARM",
+    "n": 2,
+    "new": 0,
+    "before": 357.88,
+    "after": 3872.22,
+    "yoy": 982.0
+   },
+   {
+    "k": "INNER TIE ROD",
+    "n": 5,
+    "new": 1,
+    "before": 0.0,
+    "after": 515.26,
+    "yoy": null
+   },
+   {
+    "k": "(미지정)",
+    "n": 0,
+    "new": 0,
+    "before": 169.9,
+    "after": 0.0,
+    "yoy": -100.0
+   }
+  ],
+  "MENA": [
+   {
+    "k": "STABILIZER LINK",
+    "n": 18,
+    "new": 1,
+    "before": 202822.42,
+    "after": 170682.65,
+    "yoy": -15.8
+   },
+   {
+    "k": "BALL JOINT",
+    "n": 7,
+    "new": 4,
+    "before": 55407.75,
+    "after": 45470.51,
+    "yoy": -17.9
+   },
+   {
+    "k": "OUTER TIE ROD",
+    "n": 7,
+    "new": 2,
+    "before": 15781.14,
+    "after": 19513.29,
+    "yoy": 23.6
+   },
+   {
+    "k": "CONTROL ARM",
+    "n": 2,
+    "new": 0,
+    "before": 1826.95,
+    "after": 4476.11,
+    "yoy": 145.0
+   },
+   {
+    "k": "INNER TIE ROD",
+    "n": 2,
+    "new": 0,
+    "before": 0.0,
+    "after": 458.9,
+    "yoy": null
+   },
+   {
+    "k": "BUSH",
+    "n": 1,
+    "new": 0,
+    "before": 522.9,
+    "after": 42.3,
+    "yoy": -91.9
+   },
+   {
+    "k": "(미지정)",
+    "n": 0,
+    "new": 0,
+    "before": 2645.28,
+    "after": 0.0,
+    "yoy": -100.0
+   }
+  ],
+  "CIS": [
+   {
+    "k": "STABILIZER LINK",
+    "n": 21,
+    "new": 2,
+    "before": 56195.62,
+    "after": 63379.84,
+    "yoy": 12.8
+   },
+   {
+    "k": "OUTER TIE ROD",
+    "n": 11,
+    "new": 2,
+    "before": 10591.46,
+    "after": 28996.2,
+    "yoy": 173.8
+   },
+   {
+    "k": "BALL JOINT",
+    "n": 4,
+    "new": 0,
+    "before": 332.4,
+    "after": 9185.52,
+    "yoy": 2663.4
+   },
+   {
+    "k": "INNER TIE ROD",
+    "n": 7,
+    "new": 2,
+    "before": 0.0,
+    "after": 6095.81,
+    "yoy": null
+   },
+   {
+    "k": "CONTROL ARM",
+    "n": 4,
+    "new": 0,
+    "before": 1082.94,
+    "after": 3272.58,
+    "yoy": 202.2
+   },
+   {
+    "k": "BUSH",
+    "n": 1,
+    "new": 0,
+    "before": 439.04,
+    "after": 764.42,
+    "yoy": 74.1
+   },
+   {
+    "k": "(미지정)",
+    "n": 0,
+    "new": 0,
+    "before": 1841.06,
+    "after": 0.0,
+    "yoy": -100.0
+   }
+  ],
+  "NA": [
+   {
+    "k": "STABILIZER LINK",
+    "n": 13,
+    "new": 0,
+    "before": 74324.31,
+    "after": 65527.82,
+    "yoy": -11.8
+   },
+   {
+    "k": "CONTROL ARM",
+    "n": 2,
+    "new": 0,
+    "before": 29239.36,
+    "after": 16409.37,
+    "yoy": -43.9
+   },
+   {
+    "k": "BALL JOINT",
+    "n": 1,
+    "new": 0,
+    "before": 85.6,
+    "after": 385.2,
+    "yoy": 350.0
+   },
+   {
+    "k": "(미지정)",
+    "n": 0,
+    "new": 0,
+    "before": 2845.44,
+    "after": 0.0,
+    "yoy": -100.0
+   }
+  ],
+  "LATAM": [
+   {
+    "k": "STABILIZER LINK",
+    "n": 17,
+    "new": 2,
+    "before": 314590.37,
+    "after": 278844.1,
+    "yoy": -11.4
+   },
+   {
+    "k": "OUTER TIE ROD",
+    "n": 36,
+    "new": 10,
+    "before": 51797.6,
+    "after": 43304.87,
+    "yoy": -16.4
+   },
+   {
+    "k": "BALL JOINT",
+    "n": 14,
+    "new": 4,
+    "before": 47218.82,
+    "after": 37798.96,
+    "yoy": -19.9
+   },
+   {
+    "k": "CONTROL ARM",
+    "n": 2,
+    "new": 0,
+    "before": 16689.26,
+    "after": 16157.98,
+    "yoy": -3.2
+   },
+   {
+    "k": "SHOCK ABSORBER",
+    "n": 4,
+    "new": 1,
+    "before": 2241.21,
+    "after": 8752.8,
+    "yoy": 290.5
+   },
+   {
+    "k": "INNER TIE ROD",
+    "n": 19,
+    "new": 2,
+    "before": 4625.4,
+    "after": 5940.44,
+    "yoy": 28.4
+   },
+   {
+    "k": "TIE ROD",
+    "n": 2,
+    "new": 0,
+    "before": 318.0,
+    "after": 821.2,
+    "yoy": 158.2
+   },
+   {
+    "k": "BUSH",
+    "n": 1,
+    "new": 0,
+    "before": 387.0,
+    "after": 478.88,
+    "yoy": 23.7
+   },
+   {
+    "k": "LINK",
+    "n": 2,
+    "new": 0,
+    "before": 0.0,
+    "after": 211.8,
+    "yoy": null
+   },
+   {
+    "k": "(미지정)",
+    "n": 0,
+    "new": 0,
+    "before": 7586.43,
+    "after": 0.0,
+    "yoy": -100.0
+   }
+  ],
+  "OC": [
+   {
+    "k": "STABILIZER LINK",
+    "n": 12,
+    "new": 0,
+    "before": 0.0,
+    "after": 2495.24,
+    "yoy": null
+   },
+   {
+    "k": "CONTROL ARM",
+    "n": 2,
+    "new": 0,
+    "before": 0.0,
+    "after": 685.0,
+    "yoy": null
+   },
+   {
+    "k": "BALL JOINT",
+    "n": 1,
+    "new": 0,
+    "before": 0.0,
+    "after": 54.0,
+    "yoy": null
+   }
+  ]
+ },
  "by_part": [
   {
    "k": "STABILIZER LINK",

@@ -383,6 +383,34 @@ def main():
         return {rg: [{'k': k, 'amt': round(v[0], 2), 'n': v[1]}
                      for k, v in sorted(d.items(), key=lambda y: -y[1][0])[:5] if v[0] > 0]
                 for rg, d in g.items()}
+    # 권역별 · 권역 안의 브랜드/부품군별 — 그 권역에서 난 금액만 셈(전년도 같은 권역).
+    # 예전에는 품번의 전 권역 합계를 걸친 권역마다 통째로 넣어, 공용 품번이 많은 커버 전체 기준에서는
+    # 권역마다 금액이 거의 같게($1M 안팎) 나왔다.
+    brand_of = {}
+    for r in rows: brand_of.setdefault(r['bom'], r['brand'])
+    LIST = os.path.join(ROOT, 'cn_bom_list.csv')
+    if os.path.exists(LIST):
+        for r in csv.DictReader(open(LIST, encoding='utf-8', newline='')): brand_of.setdefault(r['bom'], (r['brand'] or '').upper())
+    part_of_bom = {}
+    for r in rows: part_of_bom.setdefault(r['bom'], r['part'])
+    psel = [r for r in prev if promo_p(r)]
+    newset = {x['sku'] for x in items if x['kind'] == '신규'}
+
+    def rg_roll(keyf, keyp):
+        out = {}
+        for rg in {r['rg'] for r in sel} | {r['rg'] for r in psel}:
+            g = collections.defaultdict(lambda: {'a': 0.0, 'b': 0.0, 's': set()})
+            for r in sel:
+                if r['rg'] == rg: v = g[keyf(r)]; v['a'] += r['usd']; v['s'].add(r['bom'])
+            for r in psel:
+                if r['rg'] == rg: g[keyp(r)]['b'] += r['usd']
+            out[rg] = sorted([{'k': k or '(미지정)', 'n': len(v['s']), 'new': len(v['s'] & newset),
+                               'before': round(v['b'], 2), 'after': round(v['a'], 2),
+                               'yoy': round((v['a'] - v['b']) / v['b'] * 100, 1) if v['b'] > 0 else None}
+                              for k, v in g.items() if v['a'] > 0 or v['b'] > 0], key=lambda x: -x['after'])
+        return out
+    _one = rg_roll(lambda r: '', lambda r: '')
+    by_region = sorted([dict(v[0], k=rg) for rg, v in _one.items() if v and v[0]['after'] > 0], key=lambda x: -x['after'])
     SKU = {
         'src': '2026 Choice Kit 통합 · 중국차_2026_raw',
         'basis': '① 커버 전체 BOM · 외부 고객 · 기존 캠페인 겹침 제외 · 정가(USD) · %s-01 ~ %s · 전년은 2025 같은 달(신규 = 2025 까지 오더 이력이 없던 BOM)' % (FROM, cut),
@@ -394,7 +422,9 @@ def main():
         'new_amt': round(sum(x['after'] for x in byk['신규'])), 'up_amt': 0, 'dn_amt': 0,
         'top': {k: v[:10] for k, v in byk.items()}, 'items': items,
         'by_brand': roll(lambda x: x['brand'] or '(미지정)'),
-        'by_region': roll(lambda x: x['region'], multi=True),
+        'by_region': by_region,
+        'brand_full_by_region': rg_roll(lambda r: r['brand'] or '(미지정)', lambda r: brand_of.get(r['bom'], '(미지정)')),
+        'part_full_by_region': rg_roll(lambda r: r['part'], lambda r: part_of_bom.get(r['bom'], r.get('part') or '(미지정)')),
         'by_part': roll(lambda x: x['part'] or '(미지정)'),
         'veh_by_region': rollby(lambda r: [('%s %s' % (r['brand'], r['model'])).strip()]),
         'part_by_region': rollby(lambda r: [r['part']]),

@@ -434,6 +434,8 @@ def main():
                              veh_by_region=K.get('veh_by_region'),
                              part_by_region=K.get('part_by_region'),
                              brand_by_region=K.get('brand_by_region'),
+                             brand_full_by_region=K.get('brand_full_by_region'),
+                             part_full_by_region=K.get('part_full_by_region'),
                              basis=K.get('basis'), rule=K.get('rule'),
                              # BOM 기준 원장은 2025 오더라인이 없다 — 화면이 '집행 전'을 0 이 아니라 미집계로 적게 함
                              noprev=bool(K.get('noprev')),
