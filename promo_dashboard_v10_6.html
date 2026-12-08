@@ -2078,7 +2078,7 @@ function latamBlock(){
     val:`<span style="font-size:clamp(17px,1.35vw,25px)"><span style="color:var(--muted)">${fmtC(a25)}</span> <span style="color:var(--muted);font-weight:400">→</span> ${fmtC(a26)}`
       +(yoy!=null?`<span style="display:inline-block;margin-left:.3em;font-size:.68em;vertical-align:.14em" class="${cls(yoy)}">${yoy>999?'>+999%':(yoy>=0?'+':'')+yoy.toFixed(0)+'%'}</span>`:'')+`</span>`,
     sub:`캠페인 ${CS.length}개 합계 · 캠페인 기간 기준`
-       +(()=>{const n=cnRegionShare('LATAM');return n?`<br>그중 중국차 프로모션${n.start?`(${n.start}월 시작)`:''} <b>${fmtC(n.a26)}</b> · 오더 품번 ${n.sku} / ${n.tgt}종 · 고객 ${n.cust}곳`:'';})()},
+       +(()=>{const n=cnRegionShare('LATAM');return n?`<br>그중 Chinese <b>${fmtC(n.a26)}</b>${n.start?` (${n.start}월 시작)`:''} · 오더 품번 ${n.sku} / ${n.tgt}종 · 고객 ${n.cust}곳`:'';})()},
    /* 순서: 연관 오더 → 전 품목 오더 → 대상 SKU 전환 → 참여 고객사 */
    oct.ytd?{lab:`전 품목 오더 (1~${+COCT.month.slice(5)}월 누계)`,val:fmtC(oct.ytd),
     sub:`${oct.ytdq.toLocaleString()}개 · 고객 ${oct.n}곳 · 그 고객사의 모든 오더 — 캠페인 대상으로 좁히지 않음`}:null,
@@ -3636,7 +3636,7 @@ function menaMonth(kgrid){
          +`</span>`,
      sub:`전년 대비 <span class="${cls(c.yoy)}">${fmtPC(c.yoy)}</span> · 고객 ${cu.length}곳 · ${nCty}개국`,
      sub2:(att!=null?`달성률 — 캠페인 자체 목표 ${ex(c.so_t)}`:`두 해 모두 1~${M?M.last_month:10}월 같은 구간`)
-          +(CNS?`<br>중국차 프로모션${CNS.start?`(${CNS.start}월 시작)`:''} ${ex(CNS.a26)} 포함 합산 당해 <b>${ex(c.a26+CNS.a26)}</b>${CNS.noprev?' · 중국차 전년은 미집계':''}`:'')},
+          +(CNS?`<br>Chinese ${ex(CNS.a26)}${CNS.start?` (${CNS.start}월 시작)`:''} 포함 합산 당해 <b>${ex(c.a26+CNS.a26)}</b>${CNS.noprev?' · Chinese 전년은 미집계':''}`:'')},
     lastM?{lab:`${+lastM.slice(5)}월 추가분`,val:ex(addUsd),
      sub:(M&&M.last_by&&M.last_by.length)?M.last_by.map(x=>esc(x.k)).join(' · '):'',
      sub2:`${addN}종 · BRAKE PAD · 이 한 건이 당해 증가분의 대부분`}:null,
