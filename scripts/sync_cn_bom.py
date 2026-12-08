@@ -158,6 +158,21 @@ def main():
     n_only = int(re.search(r'ONLY (\d+)개', next(k for (_, k) in yv if k.startswith('②'))).group(1))
     y25 = ycols.index('2025')
     ext25_only = num(yv[('외부 고객', next(k for (g, k) in yv if g == '외부 고객' and k.startswith('②')))][y25])
+    # 전년 참고값 — 이 원장에는 2025 오더라인이 없고 오더분석 시트의 '연도별' 표(연간 합계)만 있음.
+    # 그래서 집계되는 것은 '2025 연간 vs 2026 누계'(외부 고객 · 빼기 전 커버 전체)까지고,
+    # 월별·권역별 전년은 낼 수 없다. 화면은 이 값을 '참고'로만 보인다.
+    def _yr(prefix, col):
+        k = next(k for (g, k) in yv if g == '외부 고객' and k.startswith(prefix))
+        return num(yv[('외부 고객', k)][ycols.index(col)])
+    yoy_ref = {'scope': '외부 고객 · 연도별 합계(오더분석 시트)', 'm26': int(cut[5:7]),
+               'y25': {'cover': round(_yr('①', '2025'), 2), 'only': round(_yr('②', '2025'), 2),
+                       'sku': int(_yr('주문 SKU 수 · 커버', '2025')), 'sku_only': int(_yr('주문 SKU 수 · 중국', '2025')),
+                       'cust': int(_yr('주문 고객사 수 · 커버', '2025'))},
+               'y26': {'cover': round(_yr('①', '2026'), 2), 'only': round(_yr('②', '2026'), 2),
+                       'sku': int(_yr('주문 SKU 수 · 커버', '2026')), 'sku_only': int(_yr('주문 SKU 수 · 중국', '2026')),
+                       'cust': int(_yr('주문 고객사 수 · 커버', '2026'))}}
+    print('  전년 참고(외부 · 연간): 커버 전체 $%s → $%s · 중국전용 $%s → $%s' % tuple(
+        format(round(v), ',') for v in (yoy_ref['y25']['cover'], yoy_ref['y26']['cover'], yoy_ref['y25']['only'], yoy_ref['y26']['only'])))
     print('중국차 BOM 기준 · raw %d행 (분석 제외 %d행) · 원장 ~%s · 오더분석 시트와 월별 대조 일치'
           % (len(rows), skipped, cut))
     print('  커버 BOM %d개 · 중국전용 %d개' % (n_cov, n_only))
@@ -229,7 +244,7 @@ def main():
         'src': '2026 Choice Kit 통합 · 중국차_2026_raw', 'cut': cut, 'tgt_sku': n_cov,
         'basis': 'BOM', 'cover_bom': n_cov, 'noprev': True,
         'prev_note': '전년 동기 미집계 — 이 원장에는 2025 오더라인이 없음 (BOM 기준 2025 는 연간 합계만 있음)',
-        'y25_ext_only': round(ext25_only, 2),
+        'y25_ext_only': round(ext25_only, 2), 'yoy_ref': yoy_ref,
         'rows': prows}
 
     # ── 2. cn_summary.json — 통합(외부+내부), 위 월별 3기준 표와 같은 범위 ──────
