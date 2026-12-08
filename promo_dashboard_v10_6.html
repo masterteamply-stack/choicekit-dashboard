@@ -3673,10 +3673,15 @@ function cisBox(){
 
    전년이 SHOCK ABSORBER 만 잡혀 있던 것을 BRAKE PAD 까지 넣어 바로잡았음.
    구간을 둘로 나눠 둠 — 1~10월 전체와 캠페인 동일 구간. 섞지 않음. */
+/* MENA 표기 기준월 — 11월 오더 없음 확인(2026-12-08) */
+const MENA_THRU={m:11,cut:'2026-11-30',note:'11월 연관 오더 없음 · ~2026-11-30 기준 · 전년 11월은 원본 미포함'};
 function menaMonth(kgrid){
   const c=(typeof camps==='function')?camps().find(x=>x.region==='MENA'):null;
   if(!c) return '';
   const M=(typeof MENA10!=='undefined')?MENA10:null;
+  /* 원본(MEA SA/BP)은 10월까지지만 11월 MENA 연관 오더가 없었음(담당 확인) — 다른 권역과 같은 11월 기준으로 표기.
+     전년 11월은 원본에 없어 비교는 1~10월 값 그대로임. */
+  const thru=Math.max(M?M.last_month:10, MENA_THRU.m);
   const ex=v=>'$'+Math.round(v||0).toLocaleString();   /* 금액이 작아 $K 반올림을 쓰지 않음 */
   const cu=M?M.custs:((typeof D!=='undefined'&&D.cust_delta)
     ? D.cust_delta.filter(r=>r.region==='MENA'&&r.program===c.program)
@@ -3695,12 +3700,12 @@ function menaMonth(kgrid){
    +`</span></div><div class="card">`;
 
   h+=kgrid([
-    {lab:`연관 오더 (1~${M?M.last_month:10}월)`,
+    {lab:`연관 오더 (1~${thru}월)`,
      val:`<span style="font-size:clamp(19px,1.5vw,25px)">${ex(c.a25)} <span style="color:var(--muted);font-weight:400">→</span> ${ex(c.a26)}`
          +(att!=null?`<span style="display:inline-block;margin-left:.3em;padding:1px .34em;border-radius:8px;background:var(--brand);color:#fff;font-size:.8em;vertical-align:.1em">${att.toFixed(0)}%</span>`:'')
          +`</span>`,
-     sub:`전년 대비 <span class="${cls(c.yoy)}">${fmtPC(c.yoy)}</span> · 고객 ${cu.length}곳 · ${nCty}개국`,
-     sub2:(att!=null?`달성률 — 캠페인 자체 목표 ${ex(c.so_t)}`:`두 해 모두 1~${M?M.last_month:10}월 같은 구간`)
+     sub:`전년 대비 <span class="${cls(c.yoy)}">${fmtPC(c.yoy)}</span> · 고객 ${cu.length}곳 · ${nCty}개국`+`<br><span class="sub3">${esc(MENA_THRU.note)}</span>`,
+     sub2:(att!=null?`달성률 — 캠페인 자체 목표 ${ex(c.so_t)}`:`1~${thru}월 기준 · 전년 비교는 1~${M?M.last_month:10}월`)
           +(CNS?`<br>Chinese ${ex(CNS.a26)}${CNS.start?` (${CNS.start}월 시작)`:''} 포함 합산 당해 <b>${ex(c.a26+CNS.a26)}</b>${CNS.noprev?' · Chinese 전년은 미집계':''}`
             +`<div style="margin-top:6px;padding-top:6px;border-top:1px dashed var(--ring);line-height:1.55">`
             +`<b>Portfolio Expansion Program ${ex(c.a26)}</b>${att!=null?` · 목표 대비 <b>${att.toFixed(0)}%</b> 달성 중`:''}`
@@ -3715,7 +3720,7 @@ function menaMonth(kgrid){
   if(cu.length){
     const mx=Math.max(...cu.map(r=>r.a26||0),1);
     h+=`<div class="grid2" style="margin-top:12px">
-      <div><div class="sub3" style="margin:2px 0 4px"><b>고객사별</b> · 1~${M?M.last_month:10}월 · 전년 대비</div>
+      <div><div class="sub3" style="margin:2px 0 4px"><b>고객사별</b> · 1~${thru}월 · 전년 대비</div>
       <div class="tblwrap"><table class="lts" style="font-size:11.5px"><thead><tr>
         <th style="text-align:left">고객사</th><th style="text-align:left">국가</th><th>2025</th><th>2026</th><th>증감</th><th></th></tr></thead><tbody>`
      +cu.map(r=>{const d=(r.a26||0)-(r.a25||0);
@@ -3740,11 +3745,11 @@ function menaMonth(kgrid){
           <td style="min-width:60px"><div style="height:8px;background:var(--track);border-radius:3px;overflow:hidden"><div style="height:100%;width:${p.a26/pmx*100}%;background:var(--s1)"></div></div></td></tr>`).join('')
        +`</tbody></table></div></div>`;
       if(M.months){
-        const mm=M.months.filter(x=>x.a25||x.a26), nx=Math.max(...mm.map(x=>Math.max(x.a25,x.a26)),1);
+        const mm=M.months.filter(x=>x.a25||x.a26).concat(thru>M.last_month?[{m:thru,a25:0,a26:0,none:1}]:[]), nx=Math.max(...mm.map(x=>Math.max(x.a25,x.a26)),1);
         h+=`<div><div class="sub3" style="margin:2px 0 4px"><b>월별 오더</b> · 2025 vs 2026</div>
           <div class="legend"><span><i class="sw" style="background:var(--s1)"></i>2025</span><span><i class="sw" style="background:var(--brand)"></i>2026</span></div>
           <div class="tblwrap"><table class="lts" style="font-size:11.5px"><thead><tr><th>월</th><th>2025</th><th>2026</th><th>추이</th></tr></thead><tbody>`
-         +mm.map(x=>`<tr><td style="text-align:left">${x.m}월</td>
+         +mm.map(x=>`<tr><td style="text-align:left">${x.m}월${x.none?' <span class="sub3" style="font-size:10px">오더 없음</span>':''}</td>
             <td class="num sub3">${x.a25?ex(x.a25):'·'}</td><td class="num"><b>${x.a26?ex(x.a26):'·'}</b></td>
             <td style="min-width:90px"><div style="display:flex;flex-direction:column;gap:2px">
               <div style="height:6px;background:var(--track);border-radius:2px;overflow:hidden"><div style="height:100%;width:${x.a25/nx*100}%;background:var(--s1)"></div></div>
