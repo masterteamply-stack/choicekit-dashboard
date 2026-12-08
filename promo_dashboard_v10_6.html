@@ -4395,6 +4395,25 @@ function octMonth(A){
     const done=ssDone;   /* 올해 미션 완료 — Kailos 는 90% 기준 */
     const rt=(x,y)=>y?`<span class="${x/y>=1?'up':(x/y>=0.5?'':'dn')}">${(x/y*100).toFixed(0)}%</span>`:'<span class="sub3">–</span>';
     h+=`<div style="margin:26px 0 10px;border-left:6px solid var(--brand);padding:3px 0 3px 12px"><span style="font-size:20px;font-weight:800;letter-spacing:-0.5px">SteerStar</span> <span style="font-size:12.5px;color:var(--ink2)">· 파트너별 오더 미션 진행 · 미션 완료 ${rows.filter(done).length} / ${rows.length}곳</span></div><div class="card">`
+     /* 종합 타일 — SteerStar 탭 맨 위 KPI 와 같은 계산(오더·설문 각각 100% 로 끊어 평균). 설문은 전환 파트너 제외. */
+     +(()=>{const live=ss.rows.filter(r=>!r.dropped), lr=live.filter(r=>r.lead_tgt!=null), cv=live.filter(r=>r.conv);
+        const S_=(a,k)=>a.reduce((x,r)=>x+(r[k]||0),0);
+        const lead=S_(lr,'leads'), ltgt=S_(lr,'lead_tgt'), lrate=ltgt?lead/ltgt*100:null, rate=ss.tot_rate;
+        const capped=(rate!=null&&lrate!=null)?(Math.min(rate,100)+Math.min(lrate,100))/2:null;
+        const med=rows.length?[...rows].sort((a,b)=>(a.rate||0)-(b.rate||0))[Math.floor(rows.length/2)].rate:null;
+        const bd=k=>((ss.budget||[]).find(b=>b.k===k)||{}).v||0, spent=bd('실적 (직접사용)')+bd('실적 (판촉물비용대체)');
+        return kgrid([
+          capped!=null?{lab:'종합 달성률',hero:1,val:`${capped.toFixed(1)}%`,
+            sub:`오더 <b class="${rate>=100?'up':'dn'}">${rate.toFixed(1)}%</b> · 설문 <b class="${lrate>=100?'up':'dn'}">${lrate.toFixed(1)}%</b> — 초과분은 100% 로 끊어 평균`}:null,
+          {lab:'오더 미션 목표 → 실적',val:`${fmtC(ss.tot_tgt||0)} <span style="color:var(--muted);font-weight:400">→</span> ${fmtC(ss.tot_got||0)}`,
+            sub:`미션 진행 ${rows.length}곳 합계 · 달성률 <b class="${rate>=100?'up':'dn'}">${rate==null?'–':rate.toFixed(1)+'%'}</b>`},
+          {lab:'미션 완료 파트너',val:`${rows.filter(done).length}<span style="font-size:16px;color:var(--muted)"> / ${rows.length}</span>`,
+            sub:`중간값 달성률 ${med==null?'–':med.toFixed(1)+'%'} · Kailos 는 90% 이상 성공 기준`},
+          {lab:'설문 참여 수',val:`${lead.toLocaleString()}<span style="font-size:16px;color:var(--muted)"> / ${ltgt.toLocaleString()}</span>`,
+            sub:`달성률 <b class="${lrate>=100?'up':'dn'}">${lrate==null?'–':lrate.toFixed(1)+'%'}</b> · 목표 달성 ${lr.filter(r=>(r.lead_rate||0)>=100).length}곳 · 설문 미션 ${lr.length}곳 기준`+(cv.length?` (전환 ${cv.length}곳 제외)`:'')},
+          ss.btot?{lab:'예산 집행 (실적)',val:fmtW(spent),sub:`총 예산 ${fmtW(ss.btot)} 대비 <b>${(spent/ss.btot*100).toFixed(0)}%</b> · 미전환 잔액 ${fmtW(bd('아직 전환안한 비용'))}`}:null
+        ].filter(Boolean),'keq');})()
+     +`<p class="note" style="margin:8px 0 12px;padding-left:0">파트너 ${ss.rows.length}곳${ss.rows.filter(r=>r.dropped).length?` (올해 제외 ${ss.rows.filter(r=>r.dropped).length}곳: ${ss.rows.filter(r=>r.dropped).map(r=>esc(r.name.split(' ')[0])).join(' · ')})`:''} · 오더 미션은 파트너별로 약속한 목표로 영업 Order Target과는 별개임 · 설문 참여 수 목표는 전사 공통 ${ss.lead_target||200}건${ss.rows.some(r=>r.conv)?` · 설문 미션을 전환한 ${ss.rows.filter(r=>r.conv).map(r=>esc(r.name.split(/[ ,]/)[0])).join(' · ')}는 설문 집계에서 빼고 전환 미션 결과로 판정`:''} · 상세는 <b>SteerStar 탭</b></p>`
      +`<div class="tblwrap"><table class="lts" style="font-size:12px"><thead>
        <tr><th rowspan="2" style="text-align:left">권역</th><th rowspan="2" style="text-align:left">파트너</th>
            <th rowspan="2" style="text-align:left">미션</th>
