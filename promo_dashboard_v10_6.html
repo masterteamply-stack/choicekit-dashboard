@@ -3701,9 +3701,6 @@ function menaMonth(kgrid){
      sub:`전년 대비 <span class="${cls(c.yoy)}">${fmtPC(c.yoy)}</span> · 고객 ${cu.length}곳 · ${nCty}개국`,
      sub2:(att!=null?`달성률 — 캠페인 자체 목표 ${ex(c.so_t)}`:`두 해 모두 1~${M?M.last_month:10}월 같은 구간`)
           +(CNS?`<br>Chinese ${ex(CNS.a26)}${CNS.start?` (${CNS.start}월 시작)`:''} 포함 합산 당해 <b>${ex(c.a26+CNS.a26)}</b>${CNS.noprev?' · Chinese 전년은 미집계':''}`:'')},
-    lastM?{lab:`${+lastM.slice(5)}월 추가분`,val:ex(addUsd),
-     sub:(M&&M.last_by&&M.last_by.length)?M.last_by.map(x=>esc(x.k)).join(' · '):'',
-     sub2:`${addN}종 · BRAKE PAD · 이 한 건이 당해 증가분의 대부분`}:null,
     M?{lab:'오더 SKU',val:`${M.n_sku26}<span style="font-size:15px;color:var(--muted);font-weight:400"> / ${(c.tgt_sku||0).toLocaleString()}종</span>`,
      sub:`전년 ${M.n_sku25}종 · 그중 <b>신규 ${M.n_new}종</b>`,
      sub2:`대상 대비 ${c.tgt_sku?(M.n_sku26/c.tgt_sku*100).toFixed(1):'–'}%`}:null,
