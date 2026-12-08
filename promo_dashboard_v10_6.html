@@ -3260,7 +3260,7 @@ function cisOct(){
     +cisTile('오더 집계 고객',`${CQ.n}개사`,
        `4개국 · 상위 5곳이 ${CQ.t26?(CQ.list.slice(0,5).reduce((a,o)=>a+o.t26,0)/CQ.t26*100).toFixed(1):'–'}%`)
     +cisTile('오더 발생 SKU',`${C.n_sku}<span style="font-size:15px;color:var(--muted);font-weight:400"> / ${TN}종</span>`,`대상 SKU 전환율 ${cisConv(C.n_sku,TN)}` + `${C.n_sku>TG?` · 대상 외 ${C.n_sku-TG}종 포함`:''}` + `<br>Asian ${C.target.A.got}/${C.target.A.n} (${cisConv(C.target.A.got,C.target.A.n)}) · European ${C.target.E.got}/${C.target.E.n} (${cisConv(C.target.E.got,C.target.E.n)})`
-      +(()=>{const r=(typeof CNP!=='undefined'&&CNP.rows||[]).find(x=>x.region==='CIS'); return r&&CNP.tgt_sku?` · 중국차 ${r.cn26_sku}/${CNP.tgt_sku} (${cisConv(r.cn26_sku,CNP.tgt_sku)})`:'';})())
+      +(()=>{const r=(typeof CNP!=='undefined'&&CNP.rows||[]).find(x=>x.region==='CIS'); return r&&CNP.tgt_sku?` · Chinese ${r.cn26_sku}/${CNP.tgt_sku} (${cisConv(r.cn26_sku,CNP.tgt_sku)})`:'';})())
     +(CNS?cisTile(`중국차 프로모션${CNS.start?` (${CNS.start}월 시작)`:''}`,fmtC(CNS.a26),`${CNS.when||'4월 카탈로그 배포 후'}<br>오더 품번 ${CNS.sku} / ${CNS.tgt}종 (${cisConv(CNS.sku,CNS.tgt)}) · 고객 ${CNS.cust}곳 · ~${esc(CNS.cut)}`):'')
     +cisTile('Mechanic Kit 지원',`${C.kit.kpi.cust}개사`,`${CISQ(C.kit.kpi.total_set)}세트 · 11월부터 발송 예정`)
     +cisTile('Catalogue 다운로드',CISQ(C.cat.rows[1][2]),`웹사이트 조회 ${CISQ(C.cat.rows[0][2])} · 콘텐츠 ${esc(C.cat.sns_oct)}`+(C.ads?`<br>Meta 광고 클릭 ${CISQ(C.ads.tot.clk)} · CTR ${C.ads.tot.ctr}%`:''))
