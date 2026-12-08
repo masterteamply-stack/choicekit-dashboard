@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""중국차 프로모션의 품번 단위 집행 전/후 — 오더라인_2025 가 생겨서 가능해짐.
+"""Chinese Vehicle Promotion의 품번 단위 집행 전/후 — 오더라인_2025 가 생겨서 가능해짐.
 
   python3 scripts/sync_cn_sku.py --src <중국차 오더분석 xlsx>
 

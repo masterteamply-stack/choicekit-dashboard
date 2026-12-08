@@ -35,7 +35,7 @@
   "basis": "고객사 묶음 · 5.Sell-out by Customer 의 C 표"
  },
  "mser": {
-  "CIS|중국차 프로모션": {
+  "CIS|Chinese Vehicle Promotion": {
    "a26": {
     "2026-05": 5470.2,
     "2026-06": 14493.68,
@@ -50,7 +50,7 @@
    "sku25": 0,
    "why": "오더 원장 밖 — 중국차 오더분석 파일이 원본"
   },
-  "ASIA|중국차 프로모션": {
+  "ASIA|Chinese Vehicle Promotion": {
    "a26": {
     "2026-05": 7409.26,
     "2026-06": 15990.98,
@@ -65,7 +65,7 @@
    "sku25": 0,
    "why": "오더 원장 밖 — 중국차 오더분석 파일이 원본"
   },
-  "MENA|중국차 프로모션": {
+  "MENA|Chinese Vehicle Promotion": {
    "a26": {
     "2026-05": 25357.01,
     "2026-06": 22641.0,
@@ -80,7 +80,7 @@
    "sku25": 0,
    "why": "오더 원장 밖 — 중국차 오더분석 파일이 원본"
   },
-  "LATAM|중국차 프로모션": {
+  "LATAM|Chinese Vehicle Promotion": {
    "a26": {
     "2026-05": 73911.63,
     "2026-06": 63055.61,
@@ -95,7 +95,7 @@
    "sku25": 0,
    "why": "오더 원장 밖 — 중국차 오더분석 파일이 원본"
   },
-  "NA|중국차 프로모션": {
+  "NA|Chinese Vehicle Promotion": {
    "a26": {
     "2026-05": 4424.7,
     "2026-06": 12837.94,
@@ -110,7 +110,7 @@
    "sku25": 0,
    "why": "오더 원장 밖 — 중국차 오더분석 파일이 원본"
   },
-  "EU|중국차 프로모션": {
+  "EU|Chinese Vehicle Promotion": {
    "a26": {
     "2026-05": 22786.57,
     "2026-06": 46483.51,
@@ -124,7 +124,7 @@
    "sku25": 0,
    "why": "오더 원장 밖 — 중국차 오더분석 파일이 원본"
   },
-  "OC|중국차 프로모션": {
+  "OC|Chinese Vehicle Promotion": {
    "a26": {
     "2026-05": 98.28,
     "2026-06": 43.08,
@@ -189,7 +189,7 @@
   },
   {
    "region": "LATAM",
-   "program": "중국차 프로모션",
+   "program": "Chinese Vehicle Promotion",
    "a25": 0,
    "a26": 392311.03,
    "cut": "2026-11-30",
@@ -216,7 +216,7 @@
   },
   {
    "region": "MENA",
-   "program": "중국차 프로모션",
+   "program": "Chinese Vehicle Promotion",
    "a25": 0,
    "a26": 240643.76,
    "cut": "2026-11-30",
@@ -234,7 +234,7 @@
   },
   {
    "region": "EU",
-   "program": "중국차 프로모션",
+   "program": "Chinese Vehicle Promotion",
    "a25": 0,
    "a26": 133325.93,
    "cut": "2026-11-30",
@@ -243,7 +243,7 @@
   },
   {
    "region": "CIS",
-   "program": "중국차 프로모션",
+   "program": "Chinese Vehicle Promotion",
    "a25": 0,
    "a26": 111694.37,
    "cut": "2026-11-30",
@@ -279,7 +279,7 @@
   },
   {
    "region": "NA",
-   "program": "중국차 프로모션",
+   "program": "Chinese Vehicle Promotion",
    "a25": 0,
    "a26": 82322.39,
    "cut": "2026-11-30",
@@ -288,7 +288,7 @@
   },
   {
    "region": "ASIA",
-   "program": "중국차 프로모션",
+   "program": "Chinese Vehicle Promotion",
    "a25": 0,
    "a26": 80481.89,
    "cut": "2026-11-30",
@@ -324,7 +324,7 @@
   },
   {
    "region": "OCEANIA",
-   "program": "중국차 프로모션",
+   "program": "Chinese Vehicle Promotion",
    "a25": 0,
    "a26": 3234.24,
    "cut": "2026-11-30",

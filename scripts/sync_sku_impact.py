@@ -242,7 +242,7 @@ def main():
                     amt_new_mix += a0
     bundle = {
         'basis': '오더 번호가 없어 고객×주문일자를 오더 한 건으로 셈 · '
-                 '중국차 프로모션은 원장이 따로라 여기서 빠짐',
+                 'Chinese Vehicle Promotion은 원장이 따로라 여기서 빠짐',
         'batches': len(batch),
         'avg_sku': round(sum(sizes) / len(sizes), 1) if sizes else None,
         'med_sku': sorted(sizes)[len(sizes) // 2] if sizes else None,
@@ -399,7 +399,7 @@ def main():
         'up_sum': round(sum(x['inc'] for x in up), 2),
     }
 
-    # ── 중국차 프로모션 — orders.csv 에 태그가 없고 원장이 따로임 ──────────────
+    # ── Chinese Vehicle Promotion — orders.csv 에 태그가 없고 원장이 따로임 ──────────────
     #   금액·품번 수는 cn_promo.json(② 중국전용 품번) 을 그대로 가져온다.
     #   기준이 다름: 월 단위 · 기준일 2026-10-26 · 2026-04 부터. 섞지 않게 따로 둠.
     cnf = os.path.join(ROOT, 'cn_promo.json')
@@ -410,7 +410,7 @@ def main():
             b = round(sum(r.get('cn25') or 0 for r in rs), 2)
             af = round(sum(r.get('cn26') or 0 for r in rs), 2)
             D['extra'].append({
-                'p': '중국차 프로모션', 'start': min(r.get('from') or '' for r in rs),
+                'p': 'Chinese Vehicle Promotion', 'start': min(r.get('from') or '' for r in rs),
                 'cut': CN.get('cut'), 'n': CN.get('tgt_sku'),
                 'conv': CN.get('union26'), 'conv_prev': CN.get('union25'),
                 'new': None,

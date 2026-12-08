@@ -42,8 +42,8 @@ for cid, rule in PARTNERS.items():
     else:
         a25 = float(sum(cd['y25'][:int(cut[5:7])])); basis = '전년 = 2025 1~%d월 전 품목 오더' % int(cut[5:7])
     st, en, ob = (datetime.date.fromisoformat(x) for x in (START, '2026-12-31', cut))
-    # 중국차 프로모션 줄(sync_cn_promo.py 가 맨 끝에 다시 붙임) 앞에 넣어 두 스크립트가 순서를 두고 다투지 않게 함
-    at = next((i for i, c in enumerate(D['campaigns']) if c.get('program') == '중국차 프로모션'), len(D['campaigns']))
+    # Chinese Vehicle Promotion 줄(sync_cn_promo.py 가 맨 끝에 다시 붙임) 앞에 넣어 두 스크립트가 순서를 두고 다투지 않게 함
+    at = next((i for i, c in enumerate(D['campaigns']) if c.get('program') == 'Chinese Vehicle Promotion'), len(D['campaigns']))
     D['campaigns'].insert(at, {
         'code': cd['code'], 'customer': cd['name'], 'region': cd['region'], 'program': PROG, 'scope': 'ALL',
         'sell': 'SELL-IN', 'note': 'SteerStar 공식 미션 실적 기준 · ' + basis + ' · 대조군 미적용.',

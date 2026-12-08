@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""중국차 프로모션을 캠페인 한 줄로 만들어 ChoiceKit 합계에 넣음.
+"""Chinese Vehicle Promotion을 캠페인 한 줄로 만들어 ChoiceKit 합계에 넣음.
 
   python3 scripts/sync_cn_promo.py --src <중국차 오더분석 xlsx>     # 예전 237 CTR Code 기준 파일
   (2026-12 부터는 BOM 기준 — scripts/sync_cn_bom.py 가 cn_promo.json 을 만들고
@@ -29,7 +29,7 @@ import argparse, collections, datetime, json, os, re, sys
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 HTML = os.path.join(ROOT, 'promo_dashboard_v10_6.html')
 OUT = os.path.join(ROOT, 'cn_promo.json')
-PROGRAM = '중국차 프로모션'    # 화면 표기 — 다른 캠페인과 달리 한글로 둠(권역 표에서 바로 눈에 띄게)
+PROGRAM = 'Chinese Vehicle Promotion'    # 화면 표기 — 2026-12 에 한글 이름에서 영어로 바꿈
 
 # 권역 → (카탈로그 배포월, 집계 시작월, 화면에 적을 말)
 # 카탈로그는 2026-04 에 전 권역으로 나갔음. 집계 기산은 세 권역 모두 5월 오더부터로
@@ -150,7 +150,7 @@ def main():
                 v = agg.get((d['region'], True, m))
                 if v: u25 |= v[2]
         agg2 = {'union26': len(u26), 'union25': len(u25),
-                '_readme': '중국차 프로모션 — 카탈로그 배포 다음 달부터의 오더. '
+                '_readme': 'Chinese Vehicle Promotion — 카탈로그 배포 다음 달부터의 오더. '
                            'a25/a26(합산 대상)는 ② 중국전용, all25/all26 은 ① 커버 전체(참고). '
                            '재생성: python3 scripts/sync_cn_promo.py --src <xlsx>',
                 '_basis': '① 커버 전체는 공용 부품이 섞여 ChoiceKit 대상 SKU 와 겹치므로 연관 오더에 더하지 않음.',
@@ -169,7 +169,7 @@ def main():
     m = re.search(r'<script>const D = (\{.*?\});</script>', html, re.S)
     D = json.loads(m.group(1))
     D['campaigns'] = [c for c in D['campaigns']
-                      if c.get('program') not in (PROGRAM, 'Chinese Vehicle Promotion')]
+                      if c.get('program') not in (PROGRAM, '중국차' + ' 프로모션')]     # 예전 한글 이름으로 남은 줄도 같이 걷어냄
     # 권역 표의 '집계 대상'·'스코프 규칙' 칸이 비지 않게 scope 설명도 같이 넣음
     D.setdefault('scope_meta', {})['CN'] = {
         'label': ('① 중국차 커버 전체 BOM · 외부 고객' if agg2.get('promo_basis') == 'cover_ext' else '② 중국전용 품번 (중국차)'),
@@ -184,7 +184,7 @@ def main():
         'src': '카탈로그', 'n_list': agg2['tgt_sku'],
         'n_sku': max([r['cn26_sku'] for r in agg2['rows']] or [0]), 'share': None}
 
-    print(f"중국차 프로모션 · 원장 ~{agg2['cut']} · 카탈로그 대상 품번 {agg2['tgt_sku']}종")
+    print(f"Chinese Vehicle Promotion · 원장 ~{agg2['cut']} · 카탈로그 대상 품번 {agg2['tgt_sku']}종")
     for r in agg2['rows']:
         if not r['cn26'] and r.get('int26'): continue     # 내부거래뿐인 권역(RUS)은 캠페인 줄을 만들지 않음
         has = bool(r['months']) and r['cn26'] + r['cn25'] > 0

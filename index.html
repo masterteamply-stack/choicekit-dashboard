@@ -6628,10 +6628,10 @@ function renderPromoCtrDetail(fOrders, dim, filterVal) {
         오더를 해당 기간 동안 빼낸다 (이중계상 방지)
      ⑥ SELL-OUT 캠페인은 SELL-IN 오더만 — 셀아웃 실적은 별도 칸에서 본다
 
-   ※ 중국차 프로모션은 오더 원장(orders.csv) 밖이라 이 게이트로는 잡히지 않는다.
+   ※ Chinese Vehicle Promotion은 오더 원장(orders.csv) 밖이라 이 게이트로는 잡히지 않는다.
      종합 지표는 효과 분석 브리지(campaign_kpi.json)에서 받아 더하므로 원장 기반
      위젯 합계보다 그만큼($19,387) 크다. 이 차이는 위젯 각주에 적어 둔다. */
-const CK_LEDGER_EXTERNAL_NOTE = '중국차 프로모션은 오더 원장(orders.csv) 밖이라 이 위젯 합계에는 빠져 있음';
+const CK_LEDGER_EXTERNAL_NOTE = 'Chinese Vehicle Promotion은 오더 원장(orders.csv) 밖이라 이 위젯 합계에는 빠져 있음';
 function ckRelatedGate() {
   const src = state.orders || [];
   const c = window._ckRelCache;
@@ -7070,7 +7070,7 @@ function renderRegionExecSummary(fOrders, fMkt) {
     /* ── 종합 지표(캠페인 KPI 브리지)와 같은 값으로 맞춤 ─────────────────────
        이 표는 orders.csv + baseline 을 여기서 다시 집계해 왔음. 그래서 위
        Marketing KPI 의 연관 오더와 어긋났음 —
-         · 중국차 프로모션 3건이 orders.csv 에 태그가 없어 통째로 빠짐($19,387)
+         · Chinese Vehicle Promotion 3건이 orders.csv 에 태그가 없어 통째로 빠짐($19,387)
          · 전년 집계 기준이 달라 $3.71M vs $3.28M
        효과 분석이 원본이므로 campaign_kpi.json 의 (권역×캠페인) 값으로 덮어씀.
        자식(국가·고객)은 비율대로 같이 늘리고 줄여 합이 부모와 맞게 둠. */
@@ -7927,7 +7927,7 @@ async function renderPromoChart(fOrders, fMkt) {
   if (_ppRgnSel) _ppRgnSel.innerHTML = _regionOptsHTML(state.orders||[], _regSel);
   const filterSel = document.getElementById('promoFilterSel');
   {
-    // 드롭다운 옵션은 오더 원장에서 뽑는다. 중국차 프로모션은 원장 밖이라 선택지
+    // 드롭다운 옵션은 오더 원장에서 뽑는다. Chinese Vehicle Promotion은 원장 밖이라 선택지
     // 자체가 없었다 — 브리지(CKPI.rows)에 있는 캠페인은 가짜 행을 하나씩 얹어
     // 옵션이 생기게 한다. 집계에는 쓰이지 않고 옵션 목록에만 쓰인다.
     let _optScopeX = (typeof _optScope !== 'undefined' && _optScope) ? _optScope.slice() : [];
@@ -9420,7 +9420,7 @@ function renderPromoTable() {
   }
   // ── 브리지 정합 — 이 표의 캠페인 금액을 종합 지표와 같은 값으로 ───────────
   // 이 표는 캠페인별 자체 집계(buildBaStats)를 써서 총계가 상단 카드
-  // ($3,460,240)·권역 종합 현황과 갈려 있었다. 중국차 프로모션은 오더 원장
+  // ($3,460,240)·권역 종합 현황과 갈려 있었다. Chinese Vehicle Promotion은 오더 원장
   // 밖이라 행이 아예 없었고(그만큼 총계가 모자랐음). 효과 분석 브리지
   // (CKPI.rows)를 기준으로 캠페인 금액을 맞추고, 빠진 캠페인은 행을 만든다.
   // 하위(국가·고객사) 값은 같은 비율로 눌러 드릴다운 합이 깨지지 않게 한다.
@@ -9462,7 +9462,7 @@ function renderPromoTable() {
         s.beforeAmt = w.a25;
         if (s.actual > 0) s.roi = ((w.a26 - s.actual) / s.actual) * 100;
       });
-      // 브리지에는 있는데 표에 없는 캠페인 — 중국차 프로모션
+      // 브리지에는 있는데 표에 없는 캠페인 — Chinese Vehicle Promotion
       const _seen = new Set(summary.map(s => (s.promotion || s.key || '').split(_RS)[0]));
       Object.keys(_brg).forEach(pg => {
         if (_seen.has(pg)) return;
@@ -9477,7 +9477,7 @@ function renderPromoTable() {
             orders: 0, afterAmt: v.a26 * _usd, orderAmt: v.a26 * _usd, beforeAmt: v.a25 * _usd,
             expected: 0, actual: 0, roi: null, baStart: '' });
         };
-        // 드롭다운에서 '[LATAM] 중국차 프로모션' 처럼 지역을 집어 고른 경우 그 지역만.
+        // 드롭다운에서 '[LATAM] Chinese Vehicle Promotion' 처럼 지역을 집어 고른 경우 그 지역만.
         // 이 캠페인들은 오더 원장에 없어서 _ppRgn 이 안 잡히므로 선택값을 직접 본다.
         const _selRaw = String(state.promoFilter || '');
         const _selRg = _selRaw.indexOf(_RS) >= 0 ? normalizeRegion(_selRaw.split(_RS)[1] || '') : '';
@@ -11412,7 +11412,7 @@ function renderSkuAggregate(fOrders) {
     if (meta) meta.innerHTML = X
       ? `<b>${X.p}</b> · ${(X.region||[]).join(' · ')} · 대상 ${X.n}종 · 오더 전환 ${X.conv}종 · `
         + `고객 ${X.cust}곳 · ${X.basis}`
-      : '중국차 프로모션 자료를 아직 불러오지 못했음.';
+      : 'Chinese Vehicle Promotion 자료를 아직 불러오지 못했음.';
     clearSkuPanels();
     const _e = document.getElementById('skuAggEffect');
     if (_e) _e.innerHTML = X ? `<div class="skui"><div class="skui-hd"><span class="skui-bar"></span><div>`
@@ -14302,7 +14302,7 @@ function kjkSectionHTML(A){
 }
 
 
-/* 중국차 프로모션을 한 단계 더 — 브랜드·권역·부품군 축으로 어디서 오더가 났는지 */
+/* Chinese Vehicle Promotion을 한 단계 더 — 브랜드·권역·부품군 축으로 어디서 오더가 났는지 */
 function cnDeepHTML(X){
   if(!X||!X.by_brand) return '';
   const M=skuiMoney, N=skuiNum, E=skuiEsc;
@@ -14328,7 +14328,7 @@ function cnDeepHTML(X){
     });
     return t+'</tbody></table></div>';
   };
-  let h='<div class="skui-cls" style="margin-top:16px"><b>중국차 프로모션 · 어디서 오더가 났나</b> '
+  let h='<div class="skui-cls" style="margin-top:16px"><b>Chinese Vehicle Promotion · 어디서 오더가 났나</b> '
    +'<span class="skui-mut">'+E(X.basis)+'</span></div>';
   h+=axis('권역별', X.by_region, '품번이 여러 권역에 걸리면 양쪽에 셈');
   h+=axis('중국 브랜드별', X.by_brand, null);

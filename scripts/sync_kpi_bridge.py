@@ -68,7 +68,7 @@ def main():
     # 그 원장 밖이라 월 합계가 비고, TOTAL 이 상단 카드와 어긋났다. 여기서 월별
     # 원본을 그대로 내려보내면 메인은 '원장 행 대신 이 시계열'을 쓰면 된다
     # (더하는 게 아니라 대체 — 겹치면 두 번 세니까).
-    #   중국차 프로모션  오더 원장이 아예 다른 파일 → CNP.rows[].mser 가 원본
+    #   Chinese Vehicle Promotion  오더 원장이 아예 다른 파일 → CNP.rows[].mser 가 원본
     #   NA Lordco       orders.csv 에 2026-01 · 2025 여러 달이 통째로 없음
     #                   → lordco_data.json 의 order_usd 가 원본 (전 품목 · 연간)
     mser = {}

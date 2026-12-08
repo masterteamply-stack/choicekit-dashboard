@@ -9,7 +9,7 @@
  },
  "union_only": 78,
  "only_bom": 406,
- "_readme": "중국차 프로모션 — 4월 카탈로그 배포 뒤 5월부터의 오더. cn26(연관 오더 합산분)은 ① 커버 전체 중 외부 고객 · 기존 캠페인 오더와 겹치는 줄 제외. only26 은 그중 ② 중국전용, all26 은 빼기 전 커버 전체(참고). 재생성: python3 scripts/sync_cn_bom.py --src <xlsx>",
+ "_readme": "Chinese Vehicle Promotion — 4월 카탈로그 배포 뒤 5월부터의 오더. cn26(연관 오더 합산분)은 ① 커버 전체 중 외부 고객 · 기존 캠페인 오더와 겹치는 줄 제외. only26 은 그중 ② 중국전용, all26 은 빼기 전 커버 전체(참고). 재생성: python3 scripts/sync_cn_bom.py --src <xlsx>",
  "_basis": "① 커버 전체를 연관 오더로 집계함(2026-12 결정). 내부거래와 기존 캠페인 오더 겹침은 뺌.",
  "promo_basis": "cover_ext",
  "src": "2026 Choice Kit 통합 · 중국차_2026_raw",
@@ -23,7 +23,7 @@
  "rows": [
   {
    "region": "CIS",
-   "program": "중국차 프로모션",
+   "program": "Chinese Vehicle Promotion",
    "publish": "2026-04",
    "from": "2026-05",
    "why": "4월 카탈로그 배포 · 11월 이메일·카탈로그 배포 완료",
@@ -166,7 +166,7 @@
   },
   {
    "region": "RUS",
-   "program": "중국차 프로모션",
+   "program": "Chinese Vehicle Promotion",
    "publish": "2026-04",
    "from": "2026-05",
    "why": "4월 카탈로그 배포 · 법인 내부거래라 연관 오더에서 제외",
@@ -301,7 +301,7 @@
   },
   {
    "region": "ASIA",
-   "program": "중국차 프로모션",
+   "program": "Chinese Vehicle Promotion",
    "publish": "2026-04",
    "from": "2026-05",
    "why": "4월 카탈로그 배포",
@@ -448,7 +448,7 @@
   },
   {
    "region": "MENA",
-   "program": "중국차 프로모션",
+   "program": "Chinese Vehicle Promotion",
    "publish": "2026-04",
    "from": "2026-05",
    "why": "4월 카탈로그 배포 · 10월 프로모션 콘텐츠 배포",
@@ -599,7 +599,7 @@
   },
   {
    "region": "LATAM",
-   "program": "중국차 프로모션",
+   "program": "Chinese Vehicle Promotion",
    "publish": "2026-04",
    "from": "2026-05",
    "why": "4월 카탈로그 배포 · 10월 프로모션 콘텐츠 배포",
@@ -754,7 +754,7 @@
   },
   {
    "region": "NA",
-   "program": "중국차 프로모션",
+   "program": "Chinese Vehicle Promotion",
    "publish": "2026-04",
    "from": "2026-05",
    "why": "4월 카탈로그 배포",
@@ -892,7 +892,7 @@
   },
   {
    "region": "EU",
-   "program": "중국차 프로모션",
+   "program": "Chinese Vehicle Promotion",
    "publish": "2026-04",
    "from": "2026-05",
    "why": "4월 카탈로그 배포",
@@ -1029,7 +1029,7 @@
   },
   {
    "region": "OC",
-   "program": "중국차 프로모션",
+   "program": "Chinese Vehicle Promotion",
    "publish": "2026-04",
    "from": "2026-05",
    "why": "4월 카탈로그 배포",

@@ -39,7 +39,7 @@ import argparse, collections, datetime, json, os, re, sys
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 HTML = os.path.join(ROOT, 'promo_dashboard_v10_6.html')
-PROGRAM = '중국차 프로모션'
+PROGRAM = 'Chinese Vehicle Promotion'
 ZONE = {'남아메리카': 'LATAM', '중동': 'MENA', '아프리카': 'MENA', 'CIS': 'CIS', '러시아': 'RUS',
         '아시아': 'ASIA', '북아메리카': 'NA', '유럽': 'EU', '오세아니아': 'OC'}
 CTY_REGION = {'RU': 'RUS', 'UA': 'EU', 'CN': 'ASIA'}
@@ -221,7 +221,7 @@ def main():
           % (overlap['n'], format(round(overlap['usd']), ','), overlap['who']))
     CNP = {
         'union26': len(u26), 'union25': 0, 'overlap': overlap, 'union_only': len(u_only), 'only_bom': n_only,
-        '_readme': '중국차 프로모션 — 4월 카탈로그 배포 뒤 5월부터의 오더. cn26(연관 오더 합산분)은 ① 커버 전체 중 '
+        '_readme': 'Chinese Vehicle Promotion — 4월 카탈로그 배포 뒤 5월부터의 오더. cn26(연관 오더 합산분)은 ① 커버 전체 중 '
                    '외부 고객 · 기존 캠페인 오더와 겹치는 줄 제외. only26 은 그중 ② 중국전용, all26 은 빼기 전 커버 전체(참고). '
                    '재생성: python3 scripts/sync_cn_bom.py --src <xlsx>',
         '_basis': '① 커버 전체를 연관 오더로 집계함(2026-12 결정). 내부거래와 기존 캠페인 오더 겹침은 뺌.',

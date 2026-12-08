@@ -43,7 +43,7 @@
   "이탈": 9
  },
  "bundle": {
-  "basis": "오더 번호가 없어 고객×주문일자를 오더 한 건으로 셈 · 중국차 프로모션은 원장이 따로라 여기서 빠짐",
+  "basis": "오더 번호가 없어 고객×주문일자를 오더 한 건으로 셈 · Chinese Vehicle Promotion은 원장이 따로라 여기서 빠짐",
   "batches": 103,
   "avg_sku": 30.6,
   "med_sku": 7,
@@ -736,7 +736,7 @@
  ],
  "extra": [
   {
-   "p": "중국차 프로모션",
+   "p": "Chinese Vehicle Promotion",
    "start": "2026-05",
    "cut": "2026-11-30",
    "n": 448,
