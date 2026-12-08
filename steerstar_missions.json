@@ -22,8 +22,8 @@
    "tgt": 74282.0,
    "got": 70086.3,
    "rate": 94.4,
-   "leads": 13,
-   "lead_tgt": 200,
+   "leads": null,
+   "lead_tgt": null,
    "total": {
     "name": "Kailos International Pty Ltd",
     "region": "Asia & Pacific",
@@ -1507,6 +1507,17 @@
     "n26": 200,
     "tgt": 180,
     "cut": "2026-11-23"
+   },
+   "conv": {
+    "from": "설문 리드 수집 200건",
+    "to": "신규 SKU 추가 — 오더 품번 확대",
+    "goal": "180 SKU (작년 168 SKU)",
+    "rate_txt": "90% 초과",
+    "ok": true,
+    "closed": true,
+    "leads_pre": 13,
+    "why": "호주는 마케팅 활동보다 재고를 확보해 요청 즉시 납품하는 것이 브랜드 인지도에 더 기여한다는 현지 의견을 반영해, 리드 수집을 신규 SKU 확대로 바꿨음.",
+    "src": "SteerStar 2026 management · 영업 확인 (2026-12)"
    }
   },
   {

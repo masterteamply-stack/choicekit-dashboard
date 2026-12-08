@@ -32,6 +32,23 @@ SUB_FIX = {
         ('이벤트기간 (4/19~10/31) 오더 $180,000 창출',
          'Seri Expo 이후 (4~11월) 오더 $180,000 창출'),
 }
+# 설문 미션을 다른 미션으로 바꾼 파트너.
+# 엑셀에는 설문 목표 200건이 그대로 남아 있어 돌릴 때마다 '6.5% 미달'로 되돌아오므로
+# 여기에 전환 사실을 적어 둔다. 전환된 곳은 leads/lead_tgt/lead_rate 를 모두 None 으로
+# 비워 전사 설문 집계의 분모·분자에서 빠지고, 화면에는 전환 미션 결과로 판정된다.
+# (폐지된 미션을 0% 로 남기면 남은 파트너의 달성률이 실제보다 낮게 보인다.)
+LEAD_CONV = {
+    'Kailos International': dict(
+        **{'from': '설문 리드 수집 200건'},
+        to='신규 SKU 추가 — 오더 품번 확대',
+        goal='180 SKU (작년 168 SKU)',
+        rate_txt='90% 초과',
+        ok=True, closed=True, leads_pre=13,
+        why='호주는 마케팅 활동보다 재고를 확보해 요청 즉시 납품하는 것이 브랜드 인지도에 '
+            '더 기여한다는 현지 의견을 반영해, 리드 수집을 신규 SKU 확대로 바꿨음.',
+        src='SteerStar 2026 management · 영업 확인 (2026-12)'),
+}
+
 # 비고(note) 도 같은 방식으로 고정함
 NOTE_FIX = {
     'Retems Logistics':
@@ -161,11 +178,22 @@ for name in order_of:
         credit=p['credit'], note=p['note'], dropped=drop, ch=p['ch'],
         yoy=yoy_of.get(name), **(base_of.get(name) or {})))
 
+# 설문 미션을 전환한 파트너는 설문 칸을 비우고 전환 내용을 붙인다 (LEAD_CONV 참고)
+for r in rows:
+    cv = LEAD_CONV.get(r['name'])
+    if not cv or r['dropped']: continue
+    r['conv'] = dict(cv)
+    r['leads'] = r['lead_tgt'] = r['lead_rate'] = None
+    r['lser'] = []
+    print(f"  설문 미션 전환 — {r['name']}: {cv['from']} → {cv['to']} ({cv['rate_txt']})")
+
 live = [r for r in rows if not r['dropped']]
 scored = [r for r in live if r['tgt']]
+lrows = [r for r in live if r['lead_tgt'] is not None]   # 전환된 곳은 설문 집계 제외
+conv_rows = [r for r in live if r.get('conv')]
 S = lambda a, k: round(sum(r[k] or 0 for r in a), 2)
 tot_tgt, tot_got = S(scored, 'tgt'), S(scored, 'got')
-lead, ltgt = int(S(live, 'leads')), int(S(live, 'lead_tgt'))
+lead, ltgt = int(S(lrows, 'leads')), int(S(lrows, 'lead_tgt'))
 
 budget = [dict(k=txt(r[0]), v=float(r[1] or 0), d=txt(r[2]).replace(' · ', '\n'))
           for r in sheet(wb, '예산')[1:] if txt(r[0])]
@@ -180,7 +208,8 @@ SS = dict(src=src_name, lead_target=LEAD_TGT,
           leads=lead, lead_tgt=ltgt,
           lead_rate=(round(lead / ltgt * 100, 1) if ltgt else None),
           hit=sum(1 for r in scored if (r['rate'] or 0) >= 100),
-          lead_hit=sum(1 for r in live if (r['lead_rate'] or 0) >= 100),
+          lead_hit=sum(1 for r in lrows if (r['lead_rate'] or 0) >= 100),
+          n_lead=len(lrows), n_conv=len(conv_rows),
           n_scored=len(scored), months=MONTHS,
           mser=SSold.get('mser', []), budget=budget, btot=btot, rows=rows)
 
@@ -196,6 +225,8 @@ for c in CD['custs']:
              leads=r['leads'], lead_tgt=r['lead_tgt'], lead_rate=r['lead_rate'],
              pre_sum=r['pre_sum'], credit=r['credit'], note=r['note'],
              dropped=r['dropped'], ch=r['ch'], yoy=r['yoy'])
+    if r.get('conv'): m['conv'] = dict(r['conv'])
+    else: m.pop('conv', None)
     touched.append(c['id'])
 
 J = lambda o: json.dumps(o, ensure_ascii=False, separators=(',', ':'))
