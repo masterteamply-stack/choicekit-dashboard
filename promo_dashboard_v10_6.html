@@ -1608,7 +1608,9 @@ function steerStarExtra(){
  let h=`<div class="cdet-head"><div><div class="cdet-t">고객사 상세 · SteerStar 파트너 ${reg==='ALL'?'전체 권역':esc(reg)+' · '+esc(CD.reg_ko[reg]||'')} ${show.length}곳</div>`
    +`</div>`
    +`<label class="sepdd">권역 <select id="cdetReg">${opts}</select></label></div>`;
- h+=`<div class="card" style="margin-bottom:12px"><h3>고객사 요약 · ${reg==='ALL'?'전체 권역':esc(reg)}</h3><p class="note">행을 클릭하면 해당 고객사 상세로 이동. 권역을 고르면 그 권역 고객사의 상세가 모두 펼쳐짐.</p>${cdetSummary(show)}</div>`;
+ h+=`<div class="card" style="margin-bottom:12px"><h3>고객사 요약 · ${reg==='ALL'?'전체 권역':esc(reg)}</h3><p class="note">행을 클릭하면 해당 고객사 상세로 이동. 권역을 고르면 그 권역 고객사의 상세가 모두 펼쳐짐.</p>${cdetSummary(show)}`
+   +(($('#w6')&&$('#w6').innerHTML)?`<p class="note" style="margin:10px 0 0;padding:8px 10px;border-left:3px solid var(--brand);background:var(--surface-2,rgba(127,127,127,.06))">${$('#w6').innerHTML}</p>`:'')
+   +`</div>`;
  /* 권역을 골랐으면 카드를 펼치고, 전체 권역이면 접어 둠 (사용자가 토글한 상태는 기억) */
  let lastReg='';
  h+=show.map(c=>{const open=(c.id in CDET_OPENED)?CDET_OPENED[c.id]:(reg!=='ALL');
@@ -1731,7 +1733,6 @@ function lordcoCard(lo){const C25='var(--s1)',C26b='var(--brand)';
  return h;
 }
 function ssPage(){
-  cdetRender();
   const rows=ssRows(), live=rows.filter(r=>!r.dropped), drop=rows.filter(r=>r.dropped);
   const scored=live.filter(r=>r.tgt);
   const sum=(a,k)=>a.reduce((s,r)=>s+(r[k]||0),0);
@@ -1754,12 +1755,16 @@ function ssPage(){
           +`현재 파트너: ${[...new Set((SS.rows||[]).map(r=>r.region))].join(' · ')}`)
       +`</div></div>`;
     $('#ssTail').innerHTML='';   /* 앞서 그린 하단 카드가 남지 않게 */
+    cdetRender();
     return;}
   $('#w6').innerHTML=`<b>SteerStar 2026</b> · 파트너 ${rows.length}곳`
     +(drop.length?` (올해 제외 ${drop.length}곳: ${drop.map(r=>esc(r.name.split(' ')[0])).join(' · ')})`:'')
     +` · 오더 미션은 파트너별로 약속한 목표로 영업 Order Target과는 별개임.`
     +` 설문 참여 수 목표는 전사 공통 ${SS.lead_target}건임.`
     +(conv.length?` 설문 미션을 다른 미션으로 전환한 ${conv.length}곳(${conv.map(r=>esc(r.name.split(/[ ,]/)[0])).join(' · ')})은 설문 집계에서 빼고, 전환 미션 결과로 판정함.`:'');
+  /* 이 안내문은 맨 위 경고 상자가 아니라 고객사 요약 표 아래에 보임 (steerStarExtra 가 #w6 내용을 가져다 씀) */
+  $('#w6').style.display='none';
+  cdetRender();
 
   const K=[
     /* 종합 달성률을 맨 앞에(히어로). SteerStar 목표는 오더 미션과 설문 참여 둘임. 각각 100% 로 끊어 평균 —
