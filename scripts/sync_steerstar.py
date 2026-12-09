@@ -193,7 +193,9 @@ lrows = [r for r in live if r['lead_tgt'] is not None]   # 전환된 곳은 설�
 conv_rows = [r for r in live if r.get('conv')]
 S = lambda a, k: round(sum(r[k] or 0 for r in a), 2)
 tot_tgt, tot_got = S(scored, 'tgt'), S(scored, 'got')
-lead, ltgt = int(S(lrows, 'leads')), int(S(lrows, 'lead_tgt'))
+# 설문 합계에는 전환 파트너가 전환 전 모은 설문(leads_pre)도 넣는다(2026-12-09 확정). 목표는 설문 미션 파트너만.
+lead = int(S(lrows, 'leads')) + sum(int(r['conv'].get('leads_pre') or 0) for r in conv_rows)
+ltgt = int(S(lrows, 'lead_tgt'))
 
 budget = [dict(k=txt(r[0]), v=float(r[1] or 0), d=txt(r[2]).replace(' · ', '\n'))
           for r in sheet(wb, '예산')[1:] if txt(r[0])]
