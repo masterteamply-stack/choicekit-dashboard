@@ -5,14 +5,14 @@
  "cut": "2026-11-30",
  "cut_from": "2026-09-23",
  "a25": 4363162.73,
- "a26": 4920420.78,
- "yoy": 12.8,
+ "a26": 4980350.48,
+ "yoy": 14.1,
  "target_mult": 1.2,
  "target": 5250532.42,
  "target_fix": {
   "MENA|Portfolio Expansion Program": 30000.0
  },
- "achv": 93.7128,
+ "achv": 94.8542,
  "camps_started": 19,
  "camps_total": 19,
  "n_cust": 61,
@@ -281,6 +281,15 @@
    "s26": 155
   },
   {
+   "region": "LATAM",
+   "program": "SteerStar 오더 미션",
+   "a25": 59928.0,
+   "a26": 157649.1,
+   "cut": "2026-11-30",
+   "tgt": 71913.6,
+   "s26": 0
+  },
+  {
    "region": "EU",
    "program": "Chinese Vehicle Promotion",
    "a25": 116985.97,
@@ -306,15 +315,6 @@
    "cut": "2026-11-23",
    "tgt": 105500.9,
    "s26": 176
-  },
-  {
-   "region": "LATAM",
-   "program": "SteerStar 오더 미션",
-   "a25": 59928.0,
-   "a26": 97719.4,
-   "cut": "2026-10-12",
-   "tgt": 71913.6,
-   "s26": 0
   },
   {
    "region": "LATAM",
