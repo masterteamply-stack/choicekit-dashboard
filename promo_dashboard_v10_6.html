@@ -1435,7 +1435,7 @@ document.addEventListener('click',e=>{const b=e.target.closest('button[data-so]'
   soSel=b.dataset.so; soPage();});
 /* Sell-out 연계 화면에는 프로그램 차원이 없다(재고표·셀아웃 원장에 프로그램 태그가 없음).
    고를 수는 있는데 아무것도 안 바뀌는 필터는 감추고, 고객이 속한 프로그램은 머리말에 적음. */
-function soFilterUI(pg){const on=(pg==='p5'||pg==='p6');
+function soFilterUI(pg){const on=(pg==='p5'||pg==='p6'||pg==='p9');   /* p9 설문: 프로그램 차원 없음 — 권역만 적용 */
   $('#fProgWrap').style.display=on?'none':'';
   if(on&&$('#fProgram').value!=='ALL'){$('#fProgram').value='ALL';draw();}
   const fb=document.querySelector('.filters'); if(fb) fb.style.display=(pg==='p8')?'none':'';}
@@ -1886,7 +1886,7 @@ function ssSvg(MS,W){
 function fill(id,vals,label){$('#'+id).innerHTML=`<option value="ALL">${label}</option>`
   +[...new Set(vals)].filter(Boolean).sort().map(v=>`<option>${esc(v)}</option>`).join('');}
 function draw(){
-  kpis(); campGrow(); tblMerged(); chartDid(); regionSecs(); persist(); custBars(); skuBars(); costRomi(); soPage(); ssPage(); asiaBox(); cisBox(); sepReport();
+  kpis(); campGrow(); tblMerged(); chartDid(); regionSecs(); persist(); custBars(); skuBars(); costRomi(); soPage(); ssPage(); asiaBox(); cisBox(); sepReport(); surveyPage();
 }
 
 /* ══════════ ASIA 참여 고객사 오더 (단일 소스: asia_choicekit.json) ══════════ */
@@ -2842,23 +2842,28 @@ function surveyPage(){
   const lt=A.latam, pl=lt.pluscar||{}, sr=lt.super_repuestos||{}, rj=(lt.steerstar&&lt.steerstar.refatrix)?lt.steerstar.refatrix.rujac:null;
   const nf=v=>Number(v||0).toLocaleString();
   const tile=(lab,val,sub,hero)=>`<div class="tile${hero?' hero':''}"><div class="lab">${esc(lab)}</div><div class="val">${val}</div>${sub?`<div class="sub2">${sub}</div>`:''}</div>`;
-  const ssAll=((typeof SS!=='undefined'&&SS.rows)||[]).filter(r=>!r.dropped);
+  /* 상단 권역 필터를 따름. 프로그램 필터는 이 탭에서 감춤(설문 원장에 프로그램 태그가 없음).
+     전에는 어느 필터를 골라도 아무것도 안 바뀌었음. */
+  const rg=F().region, rgOn=rg!=='ALL', inRg=r=>!rgOn||r===rg;
+  const ssAll=((typeof SS!=='undefined'&&SS.rows)||[]).filter(r=>!r.dropped&&inRg(r.region));
   const ssLive=ssAll.filter(r=>r.lead_tgt!=null);
   /* 설문 미션을 다른 미션으로 전환한 파트너 — 합계에서 빼고 표 아래에 결과만 적음 */
   const ssConv=ssAll.filter(r=>r.conv);
   const leadSum=ssLive.reduce((a,r)=>a+(r.leads||0),0), ltgtSum=ssLive.reduce((a,r)=>a+(r.lead_tgt||0),0);
   const plEmp=34, plTotal=plEmp+(pl.survey_after||0);
   let h='';
-  h+=`<div style="margin:6px 0 10px;border-left:6px solid var(--brand);padding:3px 0 3px 12px"><span style="font-size:20px;font-weight:800;letter-spacing:-0.5px">설문 인사이트</span> <span style="font-size:12.5px;color:var(--ink2)">· 전 지역 설문 통합 · 참여 현황 · 소비자/시장 인사이트</span></div>`;
+  h+=`<div style="margin:6px 0 10px;border-left:6px solid var(--brand);padding:3px 0 3px 12px"><span style="font-size:20px;font-weight:800;letter-spacing:-0.5px">설문 인사이트</span> <span style="font-size:12.5px;color:var(--ink2)">· ${rgOn?`<b style="color:var(--brand)">${esc(rg)}</b> 권역 설문`:'전 지역 설문 통합'} · 참여 현황 · 소비자/시장 인사이트${rgOn?' · 프로그램 필터는 이 탭에 적용되지 않음(설문에 프로그램 구분 없음)':''}</span></div>`;
+  const latamOn=inRg('LATAM');   /* RUJAC · Super Repuestos · PLUSCAR 는 모두 LATAM 설문 */
   // 1. 종합 요약
   h+=`<div class="card"><h3>설문 종합 요약</h3><div class="kpis" style="grid-template-columns:repeat(4,1fr)">`
     +tile('SteerStar 설문 참여',nf(leadSum)+' / '+nf(ltgtSum),`목표 ${(SS&&SS.lead_target)||200}건/파트너 · 달성 ${ltgtSum?(leadSum/ltgtSum*100).toFixed(0):0}%`,true)
-    +tile('REFATRIX RUJAC',(rj?rj.n:0)+'건','멕시코 전시회 현장')
-    +tile('Super Repuestos',(sr.survey_responses||0)+'건','LATAM 직원 설문')
-    +tile('PLUSCAR O2O',plTotal+'건',`직원 ${plEmp} + End-User ${pl.survey_after||0}`)
+    +(latamOn?tile('REFATRIX RUJAC',(rj?rj.n:0)+'건','멕시코 전시회 현장')
+      +tile('Super Repuestos',(sr.survey_responses||0)+'건','LATAM 직원 설문')
+      +tile('PLUSCAR O2O',plTotal+'건',`직원 ${plEmp} + End-User ${pl.survey_after||0}`):'')
     +`</div><p class="note" style="margin:10px 0 0;padding-left:0">설문은 프로그램·지역별로 진행 · SteerStar는 파트너별 목표 ${(SS&&SS.lead_target)||200}건 기준 · 아래 소스별 상세.</p></div>`;
   // 2. SteerStar 설문 참여
-  h+=`<div class="card"><h3>SteerStar 파트너별 설문 참여 현황</h3>`
+  h+=`<div class="card"><h3>SteerStar 파트너별 설문 참여 현황${rgOn?` · ${esc(rg)}`:''}</h3>`
+    +(!ssAll.length?`<div class="empty">${esc(rg)} 권역에는 SteerStar 설문 미션 파트너가 없음.</div>`:'')
     +`<div class="tblwrap"><table class="lts"><thead><tr><th style="width:92px">국가</th><th style="text-align:left">파트너</th><th style="text-align:left">활동</th><th style="text-align:left">시기</th><th>설문 참여</th><th>목표</th><th>달성률</th></tr></thead><tbody>`
     +ssLive.map(r=>{const rate=r.lead_rate;const cls=rate>=100?'up':'dn';return `<tr><td>${esc(r.country||'')}</td><td style="text-align:left">${esc(r.name||'')}</td><td style="text-align:left">${esc(r.act||'–')}</td><td style="text-align:left">${esc(r.when||'–')}</td><td class="num">${nf(r.leads)}</td><td class="num sub3">${nf(r.lead_tgt)}</td><td class="num"><b class="${cls}">${rate!=null?rate.toFixed(0)+'%':'–'}</b></td></tr>`;}).join('')
     +`<tr style="border-top:2px solid var(--ring)"><td><b>합계</b></td><td></td><td></td><td></td><td class="num"><b>${nf(leadSum)}</b></td><td class="num sub3">${nf(ltgtSum)}</td><td class="num"><b>${ltgtSum?(leadSum/ltgtSum*100).toFixed(0):0}%</b></td></tr>`
@@ -2870,7 +2875,7 @@ function surveyPage(){
     +(ssConv.length?` · 설문 미션을 전환한 ${ssConv.length}곳(${ssConv.map(r=>esc(r.name.split(/[ ,]/)[0])).join(' · ')})은 합계에서 빼고 전환 미션 결과로 판정함 — 폐지된 설문 미션을 0% 로 남기면 남은 파트너 달성률이 실제보다 낮게 보임.`:'')
     +`</p></div>`;
   // 3. RUJAC
-  if(rj){
+  if(rj&&latamOn){
   h+=`<div class="card"><h3>REFATRIX · RUJAC 소비자 설문 (멕시코)</h3>`
     +`<div class="kpis" style="grid-template-columns:repeat(4,1fr);margin-bottom:12px">`
     +tile('설문 응답',rj.n+'건','RUJAC 전시회 현장',true)
@@ -2882,14 +2887,14 @@ function surveyPage(){
     +`<p class="note" style="margin:8px 0 0;padding-left:0;line-height:1.6">경력 15년 이상 ${rj.exp15}% · 조향·현가 취급 ${rj.ds}%로 CTR 주력 카테고리와 일치 · 사전 미인지 ${rj.aware_none}%지만 접촉 후 구매·추천 의향 ${rj.after_pos}%로 전환 여지 큼.</p></div>`;
   }
   // 4. Super Repuestos
-  h+=`<div class="card"><h3>Super Repuestos 시장 설문 (LATAM)</h3>`
+  if(latamOn) h+=`<div class="card"><h3>Super Repuestos 시장 설문 (LATAM)</h3>`
     +`<div class="kpis" style="grid-template-columns:repeat(3,1fr);margin-bottom:12px">`
     +tile('설문 응답',(sr.survey_responses||0)+'건',esc(sr.incentive||''),true)
     +tile('보증 선호',((sr.warranty_rate||0)*100).toFixed(0)+'%','브랜드 선택 기준 1위')
     +tile('시장 니즈','가격 < 보증·교육','커버리지·브랜드 인지도')
     +`</div><p class="note" style="margin:0;padding-left:0;line-height:1.6">${esc(sr.market||'')} · 핵심 니즈: ${(sr.key_needs||[]).map(esc).join(' · ')}.</p></div>`;
   // 5. PLUSCAR
-  h+=`<div class="card"><h3>PLUSCAR O2O 설문 (LATAM)</h3>`
+  if(latamOn) h+=`<div class="card"><h3>PLUSCAR O2O 설문 (LATAM)</h3>`
     +`<div class="kpis" style="grid-template-columns:repeat(3,1fr)">`
     +tile('직원 설문',plEmp+'건','판매 인센티브 대상',true)
     +tile('End-User 설문',(pl.survey_after||0)+'건',`8월 ${pl.survey_before||0}건 → +${(pl.survey_after||0)-(pl.survey_before||0)}건`)
