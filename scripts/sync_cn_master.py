@@ -90,24 +90,43 @@ def main():
     meta = {}
     with open(BOMLIST, encoding='utf-8') as fo:
         for r in csv.DictReader(fo): meta[r['bom']] = r
-    ins = {}
-    m = re.search(r'const CNINS=(\{.*?\});\n', open(HTML, encoding='utf-8').read(), re.S)
-    if m:
-        try: ins = json.loads(m.group(1))
-        except json.JSONDecodeError: ins = {}
-    vehs = list(ins.get('vehs', [])); vehyear = list(ins.get('vehyear', [])); vidx = {v: i for i, v in enumerate(vehs)}
+    # 차종·연식·부품 종류 — 종전 브랜드커버 자료(CTR Code 237개 기준, 옛 const CNINS 에서 떼어 둔 것)
+    ins = json.load(open(os.path.join(ROOT, 'cn_veh_meta.json'), encoding='utf-8'))
+    vehs = list(ins.get('vehs', [])); vehyear = list(ins.get('vehyear', []))
+    # 옛 차종 목록은 세대(연식)별 행 — 'MG MG ZS 2017' 같은 브랜드 중복은 한 번만 남기고,
+    # 연식을 뗀 모델 이름(models)을 따로 둬 차종 표는 모델로, 연식대 표는 세대로 셈
+    def collapse(v):
+        w = v.split()
+        while len(w) > 2 and w[0].upper() == w[1].upper(): w = w[1:]
+        return ' '.join(w)
+    YR = re.compile(r'\s+(19|20)\d\d(\s*~\s*\d{2,4})?$')
+    vehs = [collapse(v) for v in vehs]
+    def norm(v, brand=''):
+        u = YR.sub('', v.strip().upper())
+        b = (brand or '').strip().upper()
+        while b and u.startswith(b + ' '): u = u[len(b) + 1:]
+        return re.sub(r'[^A-Z0-9]', '', u)
+    models = []; midx = {}; vehmodel = []
+    for v in vehs:
+        nm = YR.sub('', v).strip(); k = re.sub(r'[^A-Z0-9]', '', nm.upper())
+        if k not in midx: midx[k] = len(models); models.append(nm)
+        vehmodel.append(midx[k])
     def veh_of(bom):
         r = meta.get(bom); out = []
         if r and r['ctr_code'] in ins.get('codeveh', {}): out = list(ins['codeveh'][r['ctr_code']])
         if r and r.get('model') and r['model'] not in ('', '-'):
-            nm = f"{r['brand']} {r['model']}".strip()
-            if nm not in vidx:
-                # 같은 브랜드+모델 이름(연식 제외)이 이미 있으면 그걸 씀
-                hit = [i for i, v in enumerate(vehs) if v.upper().startswith(nm.upper())]
-                if hit: out += [i for i in hit if i not in out]
+            md, br = r['model'].strip(), r['brand'].strip()
+            nm = md if md.upper().startswith(br.upper()) else f'{br} {md}'
+            key = norm(md, br)
+            # 같은 브랜드의 모델(연식 제외)과 맞으면 그 모델의 세대 전부를 붙임
+            hit = [i for i, v in enumerate(vehs) if v.upper().startswith(br.upper()) and norm(v, br) == key] if key else []
+            if not hit:
+                k = re.sub(r'[^A-Z0-9]', '', nm.upper())
+                if k in midx:
+                    hit = [i for i, m in enumerate(vehmodel) if m == midx[k]]
                 else:
-                    vidx[nm] = len(vehs); vehs.append(nm); vehyear.append(None); out.append(vidx[nm])
-            elif vidx[nm] not in out: out.append(vidx[nm])
+                    midx[k] = len(models); models.append(nm); vehs.append(nm); vehyear.append(None); vehmodel.append(midx[k]); hit = [len(vehs) - 1]
+            out += [i for i in hit if i not in out]
         return out
     boms = {}; bi = {}
     def bom_idx(b, only):
@@ -147,7 +166,7 @@ def main():
         'src': 'Order_KV_2020~2026_Master.xlsx (KV 중복 제외 · 법인 셀인오더 제외)', 'cut': args.cut, 'y': YEAR,
         'months': [f'{m:02d}' for m in range(1, 12)], 'regions': REGIONS, 'catalog_m': 4, 'content_m': {'CIS': 11, 'LATAM': 11, 'MENA': 11},
         'typ': ['실제 고객', '내부거래 (법인오더)'],
-        'boms': [boms[b] for b in sorted(boms, key=lambda b: bi[b])], 'vehs': vehs, 'vehyear': vehyear,
+        'boms': [boms[b] for b in sorted(boms, key=lambda b: bi[b])], 'vehs': vehs, 'vehyear': vehyear, 'models': models, 'vehmodel': vehmodel,
         'custs': [[n, ri, cty] for (n, ri, cty) in sorted(custs, key=lambda k: custs[k])],
         'oc': [[k, ci, m, t, R(v[0]), v[1]] for (k, ci, m, t), v in sorted(oc.items())],
         'hist': [[y, ri, m, t, R(v[0]), R(v[1]), R(v[2]), v[3]] for (y, ri, m, t), v in sorted(hist.items())],
