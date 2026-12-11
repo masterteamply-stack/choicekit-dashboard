@@ -533,7 +533,7 @@ tfoot td.ocol{background:#15605a;color:#fff}
   <div class="page on" id="p7"><div id="sepFilter" class="sepfilter"></div><div id="sepBody"></div></div>
 
   <!-- P8 중국차 오더 리포트 -->
-  <div class="page" id="p8"><div class="sepfilter" style="flex-wrap:wrap;gap:6px 0;align-items:center"><label style="font-size:12px;font-weight:600;margin-right:6px">권역</label><select id="cnRegion" style="padding:4px 8px;border-radius:6px;border:1px solid var(--ring);background:var(--card);color:var(--ink);max-width:260px"></select><label style="font-size:12px;font-weight:600;margin:0 6px 0 14px">고객사</label><select id="cnCust" style="padding:4px 8px;border-radius:6px;border:1px solid var(--ring);background:var(--card);color:var(--ink);max-width:260px" style="max-width:300px"></select><label style="font-size:12px;font-weight:600;margin:0 6px 0 14px">내부거래</label><span class="seg" id="cnIntToggle" style="font-size:12px"><button data-int="1" style="font-size:12.5px;padding:4px 10px">포함 · A 공장 기준</button><button data-int="0" style="font-size:12.5px;padding:4px 10px">미포함 · B 실제 고객만</button></span><span class="sub3" style="font-size:11px;margin-left:12px">세 필터 모두 이 탭의 모든 표·그래프에 걸림 · 내부거래 = CTR RUS·Europe·America 법인의 창고 보충 오더</span></div><div id="cnBody"></div></div>
+  <div class="page" id="p8"><div class="sepfilter" style="flex-wrap:wrap;gap:6px 0;align-items:center"><label style="font-size:12px;font-weight:600;margin-right:6px">권역</label><select id="cnRegion" style="padding:4px 8px;border-radius:6px;border:1px solid var(--ring);background:var(--card);color:var(--ink);max-width:260px"></select><label style="font-size:12px;font-weight:600;margin:0 6px 0 14px">고객사</label><select id="cnCust" style="padding:4px 8px;border-radius:6px;border:1px solid var(--ring);background:var(--card);color:var(--ink);max-width:260px" style="max-width:300px"></select><label style="font-size:12px;font-weight:600;margin:0 6px 0 14px">내부거래</label><span class="seg" id="cnIntToggle" style="font-size:12px"><button data-int="1" style="font-size:12.5px;padding:4px 12px">포함</button><button data-int="0" style="font-size:12.5px;padding:4px 12px">미포함</button></span><span style="font-size:12px;margin-left:8px;color:var(--ink2)">내부거래 = CTR RUS · CTR EUROPE · CTR AMERICA 오더</span><span class="sub3" style="font-size:11px;margin-left:12px">세 필터 모두 이 탭의 모든 표·그래프에 걸림</span></div><div id="cnBody"></div></div>
   <!-- P9 설문 인사이트 -->
   <div class="page" id="p9"><div id="survBody"></div></div>
 
@@ -6098,7 +6098,7 @@ function cnFmt(v){ if(!v) return '·'; v=Math.round(v);
   if(v>=1e6) return '$'+(v/1e6).toFixed(2)+'M';
   if(v>=1000) return '$'+(v/1000).toFixed(1)+'K';
   return '$'+v.toLocaleString(); }
-let CN_INT=0, CN_CUST='ALL';                       /* 내부거래 포함(1)/미포함(0) · 고객사 */
+let CN_INT=1, CN_CUST='ALL';                       /* 내부거래 포함(1)/미포함(0) · 기본 포함 · 고객사 */
 const CN_BASIS=()=>CN_INT?'A. 공장 기준 · 내부거래 포함':'B. 공장 기준 · 실제 고객만';
 const CN_RNAME={CIS:'CIS',LATAM:'LATAM (중남미)',MENA:'MENA (중동·아프리카)',ASIA:'ASIA (아시아·태평양)',EU:'EU (유럽)',NA:'NA (북미)',RUS:'RUS (러시아)'};
 /* 현재 선택(토글·권역·고객사)에 걸리는 2026 오더 행 — [bomIdx, custIdx, 월, 거래유형, 금액, 수량] */
@@ -6134,46 +6134,39 @@ function cnMonthly(rows){
   const tot=o=>M.reduce((a,m)=>a+o[m],0), uni=s=>{const u=new Set(); Object.values(s).forEach(x=>x.forEach(v=>u.add(v))); return u.size;};
   return {M,a1,a2,a3,cOld,cNew,oOld,oNew,t1:tot(a1),t2:tot(a2),t3:tot(a3),n1:uni(s1),n2:uni(s2),n3:uni(s3)};
 }
-/* 막대그래프 — 달마다 공용(파랑)·전용(청록) 두 색, 각 색은 기존(연함)·신규 SKU(진함)로 나눠 쌓음 */
+/* 막대그래프 — 달마다 공용(회색)·전용(CTR 빨강) 두 조각을 쌓음 · 높이 = ① 커버 전체 */
 function cnStackChart(d,h){
   const H=h||170, mx=Math.max(1,...d.M.map(m=>d.a1[m]));
   const seg=(v,col,lab)=>v>0?`<div title="${lab} ${cnFmt(v)}" style="height:${(v/mx*100).toFixed(2)}%;background:${col}"></div>`:'';
   return `<div style="display:flex;gap:6px;align-items:stretch;margin:10px 0 2px">`
-   +d.M.map(m=>`<div style="flex:1;min-width:0;text-align:center"><div style="font-size:10px;font-weight:700;color:var(--ink2);margin-bottom:2px">${d.a1[m]?cnFmt(d.a1[m]):''}</div>`
+   +d.M.map(m=>{const com=d.a1[m]-d.a2[m]; return `<div style="flex:1;min-width:0;text-align:center"><div style="font-size:10px;font-weight:700;color:var(--ink2);margin-bottom:2px">${d.a1[m]?cnFmt(d.a1[m]):''}</div>`
      +`<div style="height:${H}px;display:flex;flex-direction:column-reverse;justify-content:flex-start;align-items:stretch;width:64%;margin:0 auto;border-bottom:1px solid var(--ring)">`
-     +seg(d.cOld[m],'#93c5fd','공용 · 기존')+seg(d.cNew[m],'#1d4ed8','공용 · 신규 SKU')+seg(d.oOld[m],'#5eead4','전용 · 기존')+seg(d.oNew[m],'#0f766e','전용 · 신규 SKU')
-     +`</div><div style="font-size:11px;margin-top:3px;color:${+m>=11?'var(--brand)':'var(--ink2)'};font-weight:${+m>=11?800:400}">${+m}월</div></div>`).join('')
+     +seg(com,'#c4c8cf','공용')+seg(d.a2[m],'var(--brand)','중국 전용')
+     +`</div><div style="font-size:11px;margin-top:3px;color:${+m>=11?'var(--brand)':'var(--ink2)'};font-weight:${+m>=11?800:400}">${+m}월</div>`
+     +`<div style="font-size:10px;color:var(--brand);font-weight:700">${d.a2[m]?cnFmt(d.a2[m]):''}</div></div>`;}).join('')
    +`</div><div class="sub3" style="font-size:11px;display:flex;gap:14px;flex-wrap:wrap;margin-top:6px">`
-   +[['#93c5fd','공용 · 기존 품번'],['#1d4ed8','공용 · 신규 SKU'],['#5eead4','중국 전용 · 기존 품번'],['#0f766e','중국 전용 · 신규 SKU']].map(([c,l])=>`<span><i style="display:inline-block;width:10px;height:10px;background:${c};border-radius:2px;vertical-align:-1px;margin-right:4px"></i>${l}</span>`).join('')
-   +`<span>· 막대 높이 = ① 커버 전체 · 진한 색 두 개의 합 = ③ 신규 SKU · 청록 두 개의 합 = ② 중국 전용</span></div>`;
+   +[['#c4c8cf','공용 품번'],['var(--brand)','중국 전용 품번']].map(([c,l])=>`<span><i style="display:inline-block;width:10px;height:10px;background:${c};border-radius:2px;vertical-align:-1px;margin-right:4px"></i>${l}</span>`).join('')
+   +`<span>· 막대 높이 = ① 커버 전체 · 막대 아래 빨간 숫자 = ② 중국 전용</span></div>`;
 }
-/* 콘텐츠 배포 전후 권역 추이 — 전체(①)로 그래프, 표에는 전체·전용을 나란히 */
+/* 콘텐츠 배포 전후 권역 추이 — 한 줄에 세 권역 · 4월 카탈로그부터 11월까지 · 전체(①)로 그래프, 표에는 전체·전용 */
 function cnRegionTrend(reg){
   const ri=CNM.regions.indexOf(reg), ct=CNM.content_m[reg]||11, cat=CNM.catalog_m||4;
   const rows=CNM.oc.filter(r=>(CN_INT||r[3]===0)&&CNM.custs[r[1]][1]===ri&&(CN_CUST==='ALL'||r[1]===+CN_CUST));
-  const d=cnMonthly(rows), M=d.M, mx=Math.max(1,...M.map(m=>d.a1[m]));
+  const d=cnMonthly(rows), M=d.M.filter(m=>+m>=cat), mx=Math.max(1,...M.map(m=>d.a1[m]));
   const pre=M.filter(m=>+m>cat&&+m<ct), post=M.filter(m=>+m>=ct);
   const avg=(o,ms)=>ms.length?ms.reduce((a,m)=>a+o[m],0)/ms.length:0;
   const pA1=avg(d.a1,pre), pA2=avg(d.a2,pre), qA1=avg(d.a1,post), qA2=avg(d.a2,post);
   const pct=(a,b)=>b>0?Math.round((a/b-1)*100):null, pf=p=>p==null?'<span class="sub3">–</span>':`<b style="color:${p>=0?'var(--up,#0d9488)':'var(--down,#dc2626)'}">${p>=1000?((p+100)/100).toFixed(0)+'배':(p>=0?'+':'')+p+'%'}</b>`;
-  /* 전년 같은 달(2025) — 마스터 2025 파일, 같은 토글 기준 */
   const h25={}; CNM.hist.forEach(r=>{ if(r[0]!==CNM.y-1||r[1]!==ri||(!CN_INT&&r[3]!==0)) return; const m=String(r[2]).padStart(2,'0'); h25[m]=(h25[m]||0)+r[4]; });
   const yoy=post.length?pct(post.reduce((a,m)=>a+d.a1[m],0),post.reduce((a,m)=>a+(h25[m]||0),0)):null;
-  let h=`<div class="card" style="border-top:3px solid var(--brand)"><h3>${esc(CN_RNAME[reg]||reg)} <span class="sub3" style="font-weight:400">· ${cat}월 카탈로그 배포 → ${ct}월 콘텐츠 배포 · ${CN_CUST==='ALL'?'권역 전체':'선택 고객사'}</span></h3>`;
-  h+=`<div class="kpis k4" style="margin:6px 0 10px">`
-   +`<div class="tile"><div class="lab">콘텐츠 배포 후 ${ct}월 · ① 커버 전체</div><div class="val">${cnFmt(qA1)}</div><div class="sub2">배포 전 ${pre[0]?+pre[0]:cat+1}~${ct-1}월 월평균 ${cnFmt(pA1)} 대비 ${pf(pct(qA1,pA1))}</div></div>`
-   +`<div class="tile"><div class="lab">콘텐츠 배포 후 ${ct}월 · ② 중국 전용</div><div class="val">${cnFmt(qA2)}</div><div class="sub2">배포 전 월평균 ${cnFmt(pA2)} 대비 ${pf(pct(qA2,pA2))}</div></div>`
-   +`<div class="tile"><div class="lab">전년 같은 달 대비 · ① 커버 전체</div><div class="val">${pf(yoy)}</div><div class="sub2">2025년 ${ct}월 ${cnFmt(post.reduce((a,m)=>a+(h25[m]||0),0))} → 2026년 ${cnFmt(post.reduce((a,m)=>a+d.a1[m],0))}</div></div>`
-   +`<div class="tile"><div class="lab">1~${+M[M.length-1]}월 누계</div><div class="val">${cnFmt(d.t1)}</div><div class="sub2">전용 ${cnFmt(d.t2)} · 신규 SKU ${d.n3}개 ${cnFmt(d.t3)}</div></div></div>`;
-  h+=`<div style="display:flex;gap:5px;align-items:flex-end;height:120px;margin:4px 0 2px;border-bottom:1px solid var(--ring)">`
-   +M.map(m=>{const on=+m>=ct, c2=+m>=cat+1; return `<div style="flex:1;min-width:0;text-align:center;height:100%;display:flex;flex-direction:column;justify-content:flex-end"><div style="font-size:9.5px;color:var(--ink2)">${d.a1[m]?cnFmt(d.a1[m]):''}</div><div style="width:62%;margin:0 auto;height:${Math.max(2,d.a1[m]/mx*100).toFixed(1)}%;background:${on?'var(--brand)':c2?'#93c5fd':'var(--ring)'};border-radius:3px 3px 0 0"></div></div>`;}).join('')+`</div>`
-   +`<div style="display:flex;gap:5px">`+M.map(m=>`<div style="flex:1;text-align:center;font-size:10.5px;font-weight:${+m>=ct?800:400};color:${+m>=ct?'var(--brand)':'var(--ink2)'}">${+m}월${+m===cat?'<br><span class="sub3">카탈로그</span>':+m===ct?'<br><span class="sub3">콘텐츠</span>':''}</div>`).join('')+`</div>`;
-  h+=`<div class="tblwrap" style="margin-top:8px"><table class="lts" style="font-size:11.5px"><thead><tr><th style="text-align:left">기준</th>`+M.map(m=>`<th style="${+m>=ct?'color:var(--brand)':''}">${+m}월</th>`).join('')+`<th>합계</th><th>SKU</th></tr></thead><tbody>`
-   +`<tr><td style="text-align:left;font-weight:700">① 커버 전체</td>`+M.map(m=>`<td class="num ${d.a1[m]?'':'sub3'}" style="${+m>=ct?'background:color-mix(in srgb,var(--brand) 8%,transparent)':''}">${cnFmt(d.a1[m])}</td>`).join('')+`<td class="num"><b>${cnFmt(d.t1)}</b></td><td class="num">${d.n1}</td></tr>`
-   +`<tr><td style="text-align:left;font-weight:700;color:#0f766e">② 중국 전용</td>`+M.map(m=>`<td class="num ${d.a2[m]?'':'sub3'}" style="${+m>=ct?'background:color-mix(in srgb,var(--brand) 8%,transparent)':''}">${cnFmt(d.a2[m])}</td>`).join('')+`<td class="num"><b>${cnFmt(d.t2)}</b></td><td class="num">${d.n2}</td></tr>`
-   +`<tr><td style="text-align:left;font-weight:700;color:#1d4ed8">③ 신규 SKU</td>`+M.map(m=>`<td class="num ${d.a3[m]?'':'sub3'}" style="${+m>=ct?'background:color-mix(in srgb,var(--brand) 8%,transparent)':''}">${cnFmt(d.a3[m])}</td>`).join('')+`<td class="num"><b>${cnFmt(d.t3)}</b></td><td class="num">${d.n3}</td></tr>`
-   +`</tbody></table></div>`
-   +`<p class="note" style="margin:6px 0 0">그래프는 ① 커버 전체(공용 포함) 기준. 전용 품번만 보면 콘텐츠 배포 뒤에도 줄어드는 권역이 있어 전체와 전용을 같이 둠. 배포 전 월평균은 카탈로그 배포 다음 달(${cat+1}월)부터 콘텐츠 배포 전 달(${ct-1}월)까지.</p></div>`;
+  let h=`<div class="card" style="border-top:3px solid var(--brand);min-width:0"><h3 style="margin-bottom:2px">${esc(CN_RNAME[reg]||reg)}</h3>`
+   +`<div style="font-size:12.5px;line-height:1.5;margin:2px 0 8px">${ct}월 콘텐츠 배포 후 ① 커버 전체 <b>${cnFmt(qA1)}</b> · 배포 전 ${cat+1}~${ct-1}월 월평균 ${cnFmt(pA1)} 대비 ${pf(pct(qA1,pA1))} · 전년 ${ct}월 대비 ${pf(yoy)}<br>`
+   +`② 중국 전용 <b style="color:var(--brand)">${cnFmt(qA2)}</b> · 배포 전 월평균 ${cnFmt(pA2)} 대비 ${pf(pct(qA2,pA2))}</div>`;
+  h+=`<div style="display:flex;gap:4px;align-items:flex-end;height:96px;border-bottom:1px solid var(--ring)">`
+   +M.map(m=>{const on=+m>=ct; return `<div style="flex:1;min-width:0;text-align:center;height:100%;display:flex;flex-direction:column;justify-content:flex-end"><div style="font-size:9px;color:var(--ink2);white-space:nowrap">${d.a1[m]?cnFmt(d.a1[m]):''}</div><div style="width:68%;margin:0 auto;height:${Math.max(2,d.a1[m]/mx*100).toFixed(1)}%;background:${on?'var(--brand)':+m===cat?'#c4c8cf':'#93c5fd'};border-radius:3px 3px 0 0"></div></div>`;}).join('')+`</div>`
+   +`<div style="display:flex;gap:4px">`+M.map(m=>`<div style="flex:1;text-align:center;font-size:10px;line-height:1.2;font-weight:${+m>=ct?800:400};color:${+m>=ct?'var(--brand)':'var(--ink2)'}">${+m}월<br><span style="color:var(--brand);font-weight:700;white-space:nowrap">${d.a2[m]?cnFmt(d.a2[m]):'·'}</span>${+m===cat?'<br><span class="sub3" style="font-size:9px;white-space:nowrap">카탈로그</span>':+m===ct?'<br><span class="sub3" style="font-size:9px;white-space:nowrap">콘텐츠</span>':''}</div>`).join('')+`</div>`
+   +`<div class="sub3" style="font-size:10px;margin-top:4px">막대 = ① 커버 전체 · 월 아래 빨간 숫자 = ② 중국 전용</div>`;
+  h+=`</div>`;
   return h;
 }
 function cnOrderReport(){
@@ -6198,7 +6191,8 @@ function cnOrderReport(){
   const trio=['CIS','LATAM','MENA'].filter(g=>reg==='ALL'||reg===g);
   if(trio.length){
     h+=`<div style="margin:26px 0 8px;border-left:6px solid var(--brand);padding:3px 0 3px 12px"><span style="font-size:19px;font-weight:800">콘텐츠 배포 이후 오더 추이</span> <span class="sub3" style="font-size:12px">· 4월 카탈로그 1차 배포 → 11월 첫 주부터 한 달간 CIS·LATAM·MENA 콘텐츠 배포 · ${CN_BASIS()}</span></div>`;
-    trio.forEach(g=>{h+=cnRegionTrend(g);});
+    h+=`<div style="display:grid;grid-template-columns:repeat(${trio.length},minmax(0,1fr));gap:12px">`+trio.map(cnRegionTrend).join('')+`</div>`
+     +`<p class="note" style="margin:6px 0 0">4월 카탈로그 배포(회색)부터 11월까지 · 그래프는 ① 커버 전체(공용 포함) 기준이고, 전용 품번만 보면 콘텐츠 배포 뒤에도 줄어드는 권역이 있어 표에 전체·전용을 같이 둠. 배포 전 월평균 = 5~10월. 1~3월은 월별 비교표에서 봄.</p>`;
   }
   /* 3 · 오더 분석 */
   const geoAll=reg==='ALL', geoLabel=geoAll?'권역':'국가';
