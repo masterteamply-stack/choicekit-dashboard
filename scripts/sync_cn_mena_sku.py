@@ -13,7 +13,7 @@ import csv, json, os, re, sys, collections
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 HTML = os.path.join(ROOT, 'promo_dashboard_v10_6.html')
 BOM = os.path.join(ROOT, 'cn_bom_list.csv')
-RG, FROM, START = 'MENA', '05', '10'        # 5월 오더부터 집계 · 10월 프로모션 시작
+RG, FROM, START = 'MENA', '05', '11'        # 5월 오더부터 집계 · 11월 콘텐츠 배포(2026-12-11 통일)
 PART = {'CSL': 'STABILIZER LINK', 'CBJ': 'BALL JOINT', 'ROT': 'OUTER TIE ROD',
         'RIT': 'INNER TIE ROD', 'CLC': 'CONTROL ARM', 'CBH': 'BUSH'}
 
