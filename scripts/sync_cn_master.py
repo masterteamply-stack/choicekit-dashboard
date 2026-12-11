@@ -133,7 +133,7 @@ def main():
         if b not in bi:
             r = meta.get(b, {}); code = r.get('ctr_code', '')
             bi[b] = len(boms)
-            boms[b] = [b, 1 if only else 0, (r.get('brand') or ins.get('cnbrand', {}).get(code) or '기타').upper(), r.get('model', ''), ins.get('part', {}).get(code, ''), 0, veh_of(b)]
+            boms[b] = [b, 1 if only else 0, (r.get('brand') or ins.get('cnbrand', {}).get(code) or '기타').upper(), r.get('model', ''), ins.get('part', {}).get(code, ''), 0, veh_of(b), set()]
         return bi[b]
     oc = collections.defaultdict(lambda: [0.0, 0]); custs = {}
     def cust_idx(n, ri, cty):
@@ -155,6 +155,8 @@ def main():
         nlines[y] += 1
         if y == YEAR:
             if new: boms[b][5] = 1
+            cc = str(r.get('CTR Code') or '').strip()
+            if cc: boms[b][7].add(cc)
             ci = cust_idx(str(r['판매처(명)']).strip(), ri, str(r['국가(명)']).strip())
             o = oc[(k, ci, mth, typ)]; o[0] += usd; o[1] += qty
         else:
@@ -166,7 +168,8 @@ def main():
         'src': 'Order_KV_2020~2026_Master.xlsx (KV 중복 제외 · 법인 셀인오더 제외)', 'cut': args.cut, 'y': YEAR,
         'months': [f'{m:02d}' for m in range(1, 12)], 'regions': REGIONS, 'catalog_m': 4, 'content_m': {'CIS': 11, 'LATAM': 11, 'MENA': 11},
         'typ': ['실제 고객', '내부거래 (법인오더)'],
-        'boms': [boms[b] for b in sorted(boms, key=lambda b: bi[b])], 'vehs': vehs, 'vehyear': vehyear, 'models': models, 'vehmodel': vehmodel,
+        'boms': [boms[b][:7] + [', '.join(sorted(boms[b][7])) or meta.get(b, {}).get('ctr_code', '')] for b in sorted(boms, key=lambda b: bi[b])],   # [7] = 2026 오더의 CTR Code(들), 없으면 제품리스트 코드
+        'vehs': vehs, 'vehyear': vehyear, 'models': models, 'vehmodel': vehmodel,
         'custs': [[n, ri, cty] for (n, ri, cty) in sorted(custs, key=lambda k: custs[k])],
         'oc': [[k, ci, m, t, R(v[0]), v[1]] for (k, ci, m, t), v in sorted(oc.items())],
         'hist': [[y, ri, m, t, R(v[0]), R(v[1]), R(v[2]), v[3]] for (y, ri, m, t), v in sorted(hist.items())],
