@@ -1994,8 +1994,8 @@ function ssPage(){
       return {lab:'종합 달성률',hero:1,val:`${capped.toFixed(1)}%`,
         sub:`오더 <b class="${rate>=100?'up':'dn'}">${rate.toFixed(1)}%</b> · 설문 <b class="${lrate>=100?'up':'dn'}">${lrate.toFixed(1)}%</b> — 초과분은 100% 로 끊어 평균`,
         meter:capped};})():null,
-    {lab:'오더 미션 목표 → 실적',val:`${fmtC(tgt)} <span style="color:var(--muted);font-weight:400">→</span> ${fmtC(got)}`,
-     sub:`미션 진행 ${scored.length}곳 합계`,sub2:`합계 달성률 <b class="${rate>=100?'up':'dn'}">${rate==null?'–':rate.toFixed(1)+'%'}</b>`},
+    {lab:'오더 미션 실적 / 목표',val:`${fmtC(got)}<div style="font-size:13px;color:var(--muted);font-weight:500;margin-top:1px">목표 ${fmtC(tgt)}</div>`,
+     sub:`달성률 <b class="${rate>=100?'up':'dn'}">${rate==null?'–':rate.toFixed(1)+'%'}</b>${got>tgt?` · 목표 초과 <b class="up">+${fmtC(got-tgt)}</b> (+${(rate-100).toFixed(1)}%)`:''} · 미션 진행 ${scored.length}곳 합계`,over:rate},
     {lab:'미션 완료 파트너',val:`${hit}`,val2:`/ ${scored.length}`,
      sub:`중간값 달성률 ${med==null?'–':med.toFixed(1)+'%'} — 합계는 상위 소수가 끌어올림 · Kailos 는 달성률 90% 이상 성공 기준`},
     {lab:'설문 참여 수',val:fmtQ(lead),val2:`/ ${fmtQ(ltgt)}`,
@@ -2077,11 +2077,18 @@ function ssPage(){
 }
 const BD=k=>((SS.budget||[]).find(b=>b.k===k)||{}).v||0;
 const c2=(k,lab,a,f,w)=>{const d={k,lab,a,f};if(w)d.w=w;return d;};
+/* 초과 달성 게이지 — 100% 까지는 기본색, 목표를 넘긴 만큼은 초록으로 이어 그리고 목표 지점에 눈금을 둠 */
+function ssOverMeter(pct){
+  if(pct==null) return '';
+  if(pct<=100) return `<div class="meter"><i style="width:${pct}%"></i></div>`;
+  const base=100/pct*100;
+  return `<div class="meter" style="position:relative;overflow:visible"><i style="width:${base}%;border-radius:3px 0 0 3px"></i><i style="position:absolute;left:${base}%;top:0;width:${100-base}%;background:var(--good);border-radius:0 3px 3px 0"></i><span style="position:absolute;left:${base}%;top:-4px;width:2px;height:15px;background:var(--ink);transform:translateX(-1px)"></span><span style="position:absolute;left:${base}%;top:-16px;transform:translateX(-50%);font-size:9.5px;color:var(--ink2);white-space:nowrap">목표 100%</span><span style="position:absolute;right:0;top:9px;font-size:9.5px;font-weight:800;color:var(--good)">실적 ${pct.toFixed(0)}%</span></div>`;
+}
 function kpiTile2(k){
   return `<div class="tile${k.hero?' hero':''}"><div class="lab">${esc(k.lab)}</div>
     <div class="val">${k.val}${k.val2?`<span style="font-size:16px;color:var(--muted)"> ${esc(k.val2)}</span>`:''}</div>
     <div class="sub2">${k.sub||''}</div>${k.sub2?`<div class="sub2">${k.sub2}</div>`:''}
-    ${k.meter!=null?`<div class="meter"><i style="width:${Math.min(k.meter,100)}%"></i></div>`:''}</div>`;
+    ${k.over!=null?`<div style="margin-top:20px;margin-bottom:12px">${ssOverMeter(k.over)}</div>`:k.meter!=null?`<div class="meter"><i style="width:${Math.min(k.meter,100)}%"></i></div>`:''}</div>`;
 }
 function ssSvg(MS,W){
   const H=250,ml=62,mr=52,mt=18,mb=40,bw=(W-ml-mr)/MS.length;
@@ -4616,8 +4623,8 @@ function octMonth(A){
         return kgrid([
           capped!=null?{lab:'종합 달성률',hero:1,val:`${capped.toFixed(1)}%`,
             sub:`오더 <b class="${rate>=100?'up':'dn'}">${rate.toFixed(1)}%</b> · 설문 <b class="${lrate>=100?'up':'dn'}">${lrate.toFixed(1)}%</b> — 초과분은 100% 로 끊어 평균`}:null,
-          {lab:'오더 미션 목표 → 실적',val:`${fmtC(ss.tot_tgt||0)} <span style="color:var(--muted);font-weight:400">→</span> ${fmtC(ss.tot_got||0)}`,
-            sub:`미션 진행 ${rows.length}곳 합계 · 달성률 <b class="${rate>=100?'up':'dn'}">${rate==null?'–':rate.toFixed(1)+'%'}</b>`},
+          {lab:'오더 미션 실적 / 목표',val:`${fmtC(ss.tot_got||0)}<div style="font-size:13px;color:var(--muted);font-weight:500;margin-top:1px">목표 ${fmtC(ss.tot_tgt||0)}</div>`,
+            sub:`달성률 <b class="${rate>=100?'up':'dn'}">${rate==null?'–':rate.toFixed(1)+'%'}</b>${(ss.tot_got||0)>(ss.tot_tgt||0)?` · 목표 초과 <b class="up">+${fmtC(ss.tot_got-ss.tot_tgt)}</b>`:''} · 미션 진행 ${rows.length}곳 합계`},
           {lab:'미션 완료 파트너',val:`${rows.filter(done).length}<span style="font-size:16px;color:var(--muted)"> / ${rows.length}</span>`,
             sub:`중간값 달성률 ${med==null?'–':med.toFixed(1)+'%'} · Kailos 는 90% 이상 성공 기준`},
           {lab:'설문 참여 수',val:`${lead.toLocaleString()}<span style="font-size:16px;color:var(--muted)"> / ${ltgt.toLocaleString()}</span>`,
