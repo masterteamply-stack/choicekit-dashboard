@@ -6123,7 +6123,8 @@ function cnFillSelects(){
   const reg=sr?sr.value:'ALL', ri=reg==='ALL'?-1:CNM.regions.indexOf(reg);
   if(sc){ const amt={};
     CNM.oc.forEach(r=>{ if(!CN_INT&&r[3]!==0) return; const c=CNM.custs[r[1]]; if(ri>=0&&c[1]!==ri) return; amt[r[1]]=(amt[r[1]]||0)+r[4]; });
-    const ids=Object.keys(amt).sort((a,b)=>amt[b]-amt[a]);
+    /* 고객사 목록 정렬 — 한글 이름 먼저, 그다음 영문, 각각 오름차순 */
+    const isKo=n=>/[가-힣]/.test(n), ids=Object.keys(amt).sort((a,b)=>{const na=CNM.custs[a][0],nb=CNM.custs[b][0], ka=isKo(na),kb=isKo(nb); if(ka!==kb) return ka?-1:1; return na.localeCompare(nb,'ko',{sensitivity:'base',numeric:true});});
     if(CN_CUST!=='ALL'&&!amt[CN_CUST]) CN_CUST='ALL';
     sc.innerHTML='<option value="ALL">전체 고객사</option>'+ids.map(i=>`<option value="${i}"${String(i)===String(CN_CUST)?' selected':''}>${esc(CNM.custs[i][0])} · ${esc(CNM.custs[i][2])}</option>`).join('');
     if(!sc._w){ sc._w=1; sc.addEventListener('change',e=>{CN_CUST=e.target.value; cnOrderReport();}); } }
