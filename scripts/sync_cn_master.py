@@ -168,7 +168,7 @@ def main():
         'src': 'Order_KV_2020~2026_Master.xlsx (KV 중복 제외 · 법인 셀인오더 제외)', 'cut': args.cut, 'y': YEAR,
         'months': [f'{m:02d}' for m in range(1, 12)], 'regions': REGIONS, 'catalog_m': 4, 'content_m': {'CIS': 11, 'LATAM': 11, 'MENA': 11},
         'typ': ['실제 고객', '내부거래 (법인오더)'],
-        'boms': [boms[b][:7] + [', '.join(sorted(boms[b][7])) or meta.get(b, {}).get('ctr_code', '')] for b in sorted(boms, key=lambda b: bi[b])],   # [7] = 2026 오더의 CTR Code(들), 없으면 제품리스트 코드
+        'boms': [boms[b][:7] + [', '.join(sorted(boms[b][7])) or meta.get(b, {}).get('ctr_code', ''), (meta.get(b, {}).get('common_brand') or '-').strip()] for b in sorted(boms, key=lambda b: bi[b])],   # [7] = 2026 오더의 CTR Code(들), 없으면 제품리스트 코드 · [8] = 제품리스트의 공용(COMMON) 브랜드, 전용이면 '-'
         'vehs': vehs, 'vehyear': vehyear, 'models': models, 'vehmodel': vehmodel,
         'custs': [[n, ri, cty] for (n, ri, cty) in sorted(custs, key=lambda k: custs[k])],
         'oc': [[k, ci, m, t, R(v[0]), v[1]] for (k, ci, m, t), v in sorted(oc.items())],
