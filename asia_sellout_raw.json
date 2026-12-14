@@ -1,23 +1,23 @@
 {
  "_readme": "ASIA Sell-out 원장(영업사원·매장·딜러 단위) 요약. 재생성: python3 scripts/sync_asia_trade.py --src <xlsx>",
  "_basis": "프로그램 단위 원장이라 한 고객사가 두 프로그램에 걸리면 같은 판매가 두 번 잡힘. 고객사 단위 합계(중복 제거)는 asia_sellout.json 을 봐야 함.",
- "src": "2026_Choice_Kit_1204.xlsx",
- "lines": 1621,
- "usd": 1266307.36,
+ "src": "CTR_Trade promotion_Nov_1214_updated.xlsx",
+ "lines": 1652,
+ "usd": 1305907.21,
  "months": {
   "2026-05": 196563.26,
   "2026-06": 240957.66,
   "2026-07": 275707.83,
   "2026-08": 181554.92,
   "2026-09": 201590.67,
-  "2026-10": 169933.02,
-  "2026-11": 0.0
+  "2026-10": 206719.5,
+  "2026-11": 2813.37
  },
  "programs": [
   {
    "k": "Sales Champion Award",
-   "usd": 1000934.29,
-   "n": 550
+   "usd": 1037720.77,
+   "n": 568
   },
   {
    "k": "Order to Earn POSM",
@@ -26,25 +26,25 @@
   },
   {
    "k": "Long-Term Loyalty",
-   "usd": 128098.24,
-   "n": 345
+   "usd": 130911.6,
+   "n": 358
   }
  ],
  "levels": [
   {
    "k": "Sales Rep",
-   "usd": 814589.09,
-   "n": 288
+   "usd": 818519.35,
+   "n": 290
   },
   {
    "k": "Sub-dealer",
-   "usd": 214348.06,
-   "n": 396
+   "usd": 247204.28,
+   "n": 412
   },
   {
    "k": "Dealer",
-   "usd": 143002.15,
-   "n": 277
+   "usd": 145815.52,
+   "n": 290
   },
   {
    "k": "Store",
@@ -82,24 +82,24 @@
   },
   {
    "k": "Nam Bac",
-   "usd": 179758.23,
-   "n": 102,
+   "usd": 183688.49,
+   "n": 104,
    "levels": [
     "Sales Rep"
    ]
   },
   {
    "k": "Chuan Lam",
-   "usd": 140194.43,
-   "n": 132,
+   "usd": 170887.2,
+   "n": 147,
    "levels": [
     "Sub-dealer"
    ]
   },
   {
    "k": "CSH",
-   "usd": 30205.87,
-   "n": 105,
+   "usd": 32369.31,
+   "n": 106,
    "levels": [
     "Sub-dealer"
    ]
@@ -114,8 +114,8 @@
   },
   {
    "k": "Marboro",
-   "usd": 17706.76,
-   "n": 73,
+   "usd": 20520.12,
+   "n": 86,
    "levels": [
     "Dealer"
    ]
@@ -199,7 +199,14 @@
    "p": "Sales Champion Award",
    "level": "Sub-dealer",
    "name": "#2",
-   "usd": 28630.59
+   "usd": 29005.08
+  },
+  {
+   "k": "Chuan Lam",
+   "p": "Sales Champion Award",
+   "level": "Sub-dealer",
+   "name": "#1",
+   "usd": 28282.43
   },
   {
    "k": "Nam Bac",
@@ -237,18 +244,25 @@
    "usd": 21801.8
   },
   {
+   "k": "Chuan Lam",
+   "p": "Sales Champion Award",
+   "level": "Sub-dealer",
+   "name": "#3",
+   "usd": 21331.33
+  },
+  {
+   "k": "Nam Bac",
+   "p": "Sales Champion Award",
+   "level": "Sales Rep",
+   "name": "Lai Chí Lương",
+   "usd": 21001.84
+  },
+  {
    "k": "GP",
    "p": "Sales Champion Award",
    "level": "Sales Rep",
    "name": "ทัศนีย์ ล้อมวงษ์",
    "usd": 20141.22
-  },
-  {
-   "k": "Chuan Lam",
-   "p": "Sales Champion Award",
-   "level": "Sub-dealer",
-   "name": "#3",
-   "usd": 19637.42
   },
   {
    "k": "Mast",
@@ -263,20 +277,6 @@
    "level": "Sales Rep",
    "name": "Phạm Thanh Vy",
    "usd": 19100.18
-  },
-  {
-   "k": "Mast",
-   "p": "Sales Champion Award",
-   "level": "Sales Rep",
-   "name": "Phạm Thế Lượng",
-   "usd": 17827.35
-  },
-  {
-   "k": "Nam Bac",
-   "p": "Sales Champion Award",
-   "level": "Sales Rep",
-   "name": "Lai Chí Lương",
-   "usd": 17739.85
   }
  ]
 }
