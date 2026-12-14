@@ -7838,5 +7838,13 @@
  "달성.": [
   "achieved.",
   "достигнуто."
+ ],
+ "중복 {1}곳 제외": [
+  "{1} overlapping excluded",
+  "без {1} дублей"
+ ],
+ "권역마다 집행된 캠페인 수, 참여 고객사·국가 수, 캠페인 연관 오더(전년 → 당해)임. 고객사는 캠페인 간 중복을 뺀 수 — 중국차 프로모션은 고객 명단이 없어 오더 마스터의 중국차 오더 고객(실제 고객)과 대조해 다른 캠페인과 겹치는 곳을 뺐음.": [
+  "Per region: campaigns run, participating customers and countries, and campaign-related orders (prior year → current). Customers are counted net of overlap across campaigns — the Chinese Vehicle Promotion has no customer list, so its customers were matched against the order master's Chinese-vehicle order customers (real customers) and those also in other campaigns were removed.",
+  "По регионам: проведённые кампании, участвующие клиенты и страны, связанные с кампаниями заказы (прошлый год → текущий). Клиенты считаются без дублей между кампаниями — у акции по китайским автомобилям нет списка клиентов, поэтому её клиентов сверили с клиентами заказов на китайские автомобили из мастер-файла (реальные клиенты) и убрали тех, кто есть и в других кампаниях."
  ]
 }

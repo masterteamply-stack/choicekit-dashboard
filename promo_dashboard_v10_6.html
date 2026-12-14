@@ -905,14 +905,34 @@ function skuConv(c){
   if(c.tgt_sku>0&&c.ord_sku!=null&&c.ord_sku<=c.tgt_sku) return {ord:c.ord_sku,tgt:c.tgt_sku};
   return null;
 }
+/* 중국차 프로모션 캠페인은 고객 명단(custs)이 없고 고객 수(n_cust)만 있어, 그대로 더하면 다른
+   캠페인에도 참여한 고객사(예: CIS Asian vehicle 17곳 전부, LATAM 27곳 전부)가 두 번 세어진다.
+   오더 마스터의 중국차 오더 고객 명단(const CNM · 실제 고객 · 당해)으로 겹치는 고객사를 세어 뺀다.
+   CNM 에는 OCEANIA 권역이 없어(호주·뉴질랜드가 ASIA 안에 있음) 국가로 다시 나눈다. 2026-12-14 확인. */
+const _cnNorm=s=>String(s||'').toLowerCase().replace(/[^a-z0-9가-힣]/g,'');
+let _cnCustCache=null;
+function cnCustByRegion(){
+  if(_cnCustCache) return _cnCustCache;
+  const out={}; if(typeof CNM==='undefined'||!CNM.oc) return (_cnCustCache=out);
+  const OCE=new Set(['오스트레일리아','호주','뉴질랜드','Australia','New Zealand']);
+  const seen=new Set();
+  CNM.oc.forEach(o=>{ if(o[3]!==0||seen.has(o[1])) return; seen.add(o[1]);
+    const c=CNM.custs[o[1]]||[]; let r=CNM.regions[c[1]]||''; if(OCE.has(c[2])) r='OCEANIA';
+    if(!r||r==='RUS') return; (out[r]=out[r]||[]).push(_cnNorm(c[0])); });
+  return (_cnCustCache=out);
+}
+const _cnHas=(list,k)=>list.some(x=>x===k||(k.length>=8&&x.length>=8&&x.slice(0,8)===k.slice(0,8)));
 function ovRegions(C){
   const by={}; C.forEach(c=>{(by[c.region]=by[c.region]||[]).push(c);});
+  const CNC=cnCustByRegion();
   const regs=Object.keys(by).map(r=>{const cs=by[r], rn=cs.filter(c=>c.started);
-    const cu=new Set(), cty=new Set(); let nc=0, custAll=true;
-    cs.forEach(c=>{ if(c.custs&&c.custs.length) c.custs.forEach(k=>cu.add(k)); else {custAll=false; nc+=(c.n_cust||0);} (c.countries||[]).forEach(k=>cty.add(k)); });
+    const cu=new Set(), cty=new Set(); let nc=0, custAll=true, cnN=0;
+    cs.forEach(c=>{ if(c.custs&&c.custs.length) c.custs.forEach(k=>cu.add(k)); else {custAll=false; nc+=(c.n_cust||0); if(/Chinese/.test(c.program||'')) cnN+=(c.n_cust||0);} (c.countries||[]).forEach(k=>cty.add(k)); });
+    /* 명단 있는 고객 중 같은 권역 중국차 오더 고객이기도 한 곳 = 중복 → 중국차 고객 수에서 뺀다 */
+    let dup=0; if(cnN>0&&CNC[r]){ cu.forEach(k=>{ if(_cnHas(CNC[r],_cnNorm(k))) dup++; }); dup=Math.min(dup,cnN); }
     const a25=rn.reduce((t,c)=>t+(c.a25||0),0), a26=rn.reduce((t,c)=>t+(c.a26||0),0);
     const locN=cs.map(c=>{const m=/(\d+)개국/.exec(c.loc||''); return m?+m[1]:((c.loc&&!/개국/.test(c.loc))?1:0);});
-    return {r,cs,rn,ncust:cu.size+nc,custAll,ncty:Math.max(cty.size,...locN),a25,a26,y:a25>0?(a26-a25)/a25*100:null,
+    return {r,cs,rn,ncust:cu.size+nc-dup,dup,custAll,ncty:Math.max(cty.size,...locN),a25,a26,y:a25>0?(a26-a25)/a25*100:null,
             progs:[...new Set(rn.map(c=>c.program))]};}).sort((a,b)=>b.a26-a.a26);
   return regs;
 }
@@ -955,11 +975,11 @@ function ovRegionsHTML(C){
   const run=C.filter(c=>c.started), regs=ovRegions(C);
   const totCust=regs.reduce((t,x)=>t+x.ncust,0), totCty=regs.reduce((t,x)=>t+x.ncty,0);
   let h=`<div class="card"><div class="chead"><div><h3>참여 권역 <span class="sub3" style="font-weight:400;font-size:12px">· ${regs.length}개 권역 · 집행 캠페인 ${run.length}/${C.length}개 · 참여 고객 ${totCust.toLocaleString()}곳 · ${totCty}개국</span></h3>`
-    +`<p class="note" style="margin:4px 0 0">권역마다 집행된 캠페인 수, 참여 고객사·국가 수, 캠페인 연관 오더(전년 → 당해)임. 고객사는 캠페인 간 중복을 뺀 수(고객 명단이 없는 캠페인은 캠페인별 수를 더함).</p></div></div>`
+    +`<p class="note" style="margin:4px 0 0">권역마다 집행된 캠페인 수, 참여 고객사·국가 수, 캠페인 연관 오더(전년 → 당해)임. 고객사는 캠페인 간 중복을 뺀 수 — 중국차 프로모션은 고객 명단이 없어 오더 마스터의 중국차 오더 고객(실제 고객)과 대조해 다른 캠페인과 겹치는 곳을 뺐음.</p></div></div>`
     +`<div class="kpis" style="grid-template-columns:repeat(${Math.min(regs.length,4)},minmax(0,1fr))">`
     +regs.map(x=>`<div class="tile"><div class="lab" style="display:flex;justify-content:space-between;align-items:baseline"><b style="font-size:15px;color:var(--ink)">${esc(x.r)}</b><span>캠페인 <b style="color:var(--ink)">${x.rn.length}</b>/${x.cs.length}</span></div>`
       +`<div class="val" style="font-size:clamp(15px,1.2vw,21px)"><span style="color:var(--muted)">${fmtC(x.a25)}</span> <span style="color:var(--muted);font-weight:400">→</span> ${fmtC(x.a26)}${x.y!=null?` <span class="${cls(x.y)}" style="font-size:.72em">${fmtPC(x.y)}</span>`:''}</div>`
-      +`<div class="sub2">참여 고객 <b style="color:var(--ink)">${x.ncust.toLocaleString()}곳</b>${x.ncty?` · <b style="color:var(--ink)">${x.ncty}개국</b>`:''}</div>`
+      +`<div class="sub2">참여 고객 <b style="color:var(--ink)">${x.ncust.toLocaleString()}곳</b>${x.ncty?` · <b style="color:var(--ink)">${x.ncty}개국</b>`:''}${x.dup?`<span class="sub3"> · 중복 ${x.dup}곳 제외</span>`:''}</div>`
       +(()=>{const f=regFin(x), R=f.R; let h='';
           if(R) h+=`<div class="sub2" style="margin-top:5px;padding-top:5px;border-top:1px dashed var(--ring)">권역 올해 매출 <b style="color:var(--ink)">${fmtC(R.a26)}</b>${f.ry!=null?` <span class="${cls(f.ry)}">${fmtPC(f.ry)}</span>`:''}<span class="sub3"> · 전년 동기 ${fmtC(R.a25)} · 고객 ${R.n26}곳</span></div>`;
           if(f.n) h+=`<div class="sub2">참여 고객사 매출 <b style="color:var(--ink)">${fmtC(f.w)}</b>${f.wy!=null?` <span class="${cls(f.wy)}">${fmtPC(f.wy)}</span>`:''}<span class="sub3"> · 자료 있는 ${f.n}곳${f.wy!=null&&f.pn<f.n?` (증감은 두 해 다 있는 ${f.pn}곳)`:''}${R&&R.a26>0?` · 권역 매출의 ${(f.w/R.a26*100).toFixed(0)}%`:''}</span></div>`;
