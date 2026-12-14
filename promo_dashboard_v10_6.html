@@ -925,12 +925,20 @@ function ovRegionsHTML(C){
     +regs.map(x=>`<div class="tile"><div class="lab" style="display:flex;justify-content:space-between;align-items:baseline"><b style="font-size:15px;color:var(--ink)">${esc(x.r)}</b><span>캠페인 <b style="color:var(--ink)">${x.rn.length}</b>/${x.cs.length}</span></div>`
       +`<div class="val" style="font-size:clamp(15px,1.2vw,21px)"><span style="color:var(--muted)">${fmtC(x.a25)}</span> <span style="color:var(--muted);font-weight:400">→</span> ${fmtC(x.a26)}${x.y!=null?` <span class="${cls(x.y)}" style="font-size:.72em">${fmtPC(x.y)}</span>`:''}</div>`
       +`<div class="sub2">참여 고객 <b style="color:var(--ink)">${x.ncust.toLocaleString()}곳</b>${x.ncty?` · <b style="color:var(--ink)">${x.ncty}개국</b>`:''}</div>`
-      +(()=>{const R=(typeof RSALES!=='undefined')?RSALES.regions[x.r]:null; if(!R) return '';
-          const y=R.a25>0?(R.a26-R.a25)/R.a25*100:null;
-          return `<div class="sub2" style="margin-top:5px;padding-top:5px;border-top:1px dashed var(--ring)">권역 올해 매출 <b style="color:var(--ink)">${fmtC(R.a26)}</b>${y!=null?` <span class="${cls(y)}">${fmtPC(y)}</span>`:''}<span class="sub3"> · 전년 동기 ${fmtC(R.a25)} · 고객 ${R.n26}곳</span></div>`;})()
+      +(()=>{const R=(typeof RSALES!=='undefined')?RSALES.regions[x.r]:null;
+          let h='';
+          if(R){ const y=R.a25>0?(R.a26-R.a25)/R.a25*100:null;
+            h+=`<div class="sub2" style="margin-top:5px;padding-top:5px;border-top:1px dashed var(--ring)">권역 올해 매출 <b style="color:var(--ink)">${fmtC(R.a26)}</b>${y!=null?` <span class="${cls(y)}">${fmtPC(y)}</span>`:''}<span class="sub3"> · 전년 동기 ${fmtC(R.a25)} · 고객 ${R.n26}곳</span></div>`; }
+          /* 초이스킷 참여 고객사 매출(전 품목) — 월간 리포트 타일과 같은 REVW/REVP, 이 권역 캠페인의 참여 고객 코드만 */
+          if(typeof REVW!=='undefined'){
+            const codes=new Set((D.cust_delta||[]).filter(r=>r.code&&r.region===x.r&&x.cs.some(c=>c.program===r.program)).map(r=>String(r.code)));
+            let w=0,n=0,p=0,c2=0,pn=0; codes.forEach(k=>{ if(REVW[k]!=null){w+=REVW[k];n++; if(typeof REVP!=='undefined'&&REVP[k]!=null){p+=REVP[k];c2+=REVW[k];pn++;}} });
+            if(n){ const y=p>0?(c2-p)/p*100:null;
+              h+=`<div class="sub2">참여 고객사 매출 <b style="color:var(--ink)">${fmtC(w)}</b>${y!=null?` <span class="${cls(y)}">${fmtPC(y)}</span>`:''}<span class="sub3"> · 자료 있는 ${n}곳${y!=null&&pn<n?` (증감은 두 해 다 있는 ${pn}곳)`:''}${R&&R.a26>0?` · 권역 매출의 ${(w/R.a26*100).toFixed(0)}%`:''}</span></div>`; } }
+          return h;})()
       +`<div class="sub2" style="font-size:11.5px;line-height:1.5">${x.progs.map(esc).join(' · ')||'<span class="sub3">시작 전</span>'}</div></div>`).join('')
     +`</div>`
-    +((typeof RSALES!=='undefined')?`<p class="hint" style="margin:8px 0 0">권역 올해 매출 = 그 권역 전 고객의 전 품목 오더(캠페인 참여 여부와 무관) · 오더 마스터 ${esc(RSALES.basis)} · ~${esc(RSALES.cut)}. 우크라이나·조지아는 EU, 한국은 KR, 중동+아프리카는 MENA로 묶음. 러시아 제외.</p>`:'')
+    +((typeof RSALES!=='undefined')?`<p class="hint" style="margin:8px 0 0">권역 올해 매출 = 그 권역 전 고객의 전 품목 오더(캠페인 참여 여부와 무관) · 오더 마스터 ${esc(RSALES.basis)} · ~${esc(RSALES.cut)}. 우크라이나·조지아는 EU, 한국은 KR, 중동+아프리카는 MENA로 묶음. 러시아 제외. 참여 고객사 매출 = 초이스킷 캠페인 참여 고객사의 전 품목 매출(1~11월 · 전년은 같은 구간 · 매출 자료가 있는 고객만).</p>`:'')
     +`</div>`;
   return h;
 }
