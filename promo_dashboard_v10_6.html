@@ -246,8 +246,9 @@ th .up{color:#7be3b8}
 @media(max-width:1280px){.kpis.k8.k8one{grid-template-columns:repeat(3,1fr)}}
 .kpis.keq{grid-template-columns:repeat(auto-fit,minmax(0,1fr))}
 .kpis.keq .tile{min-width:0}
-.kpis.cn-ch4{grid-template-columns:repeat(4,minmax(0,1fr))}
-@media(max-width:1000px){.kpis.cn-ch4{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.kpis.cn-ch5{grid-template-columns:repeat(5,minmax(0,1fr))}
+@media(max-width:1200px){.kpis.cn-ch5{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:800px){.kpis.cn-ch5{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:1320px){.kpis.k6{grid-template-columns:repeat(3,1fr)}}
 @media(max-width:820px){.kpis.k6{grid-template-columns:repeat(2,1fr)}}
 .kpis.k4{grid-template-columns:1.4fr repeat(3,1fr)}
@@ -6236,7 +6237,9 @@ function cnStackChart(d,h){
 const CNCAMP={email:{CIS:{to:28,open:55.1,click:28.9,recv:25,opened:17,clicked:9},LATAM:{to:80,open:45.7,click:35.1,recv:74,opened:53,clicked:28},MENA:{to:49,open:64.9,click:39.6,recv:44,opened:37,clicked:19},
   all:{to:157,recv:143,open:53.1,click:36.0,opened:107,clicked:56}},
  landing:{views:15125,from:'11/3',to:'12/10'},
- social:{reach:null,reach_due:'12/14',views:349,views_note:'WhatsApp 채널 중국차 게시물 11건 (MENA 69 · LATAM 280)',views_due:'12/14'},
+ /* 소셜: Meta 광고관리자 2026-11-01~12-14 · WhatsApp 채널 게시물 조회수 12-11 · LinkedIn 은 수치가 나오면 reach/views 에 더하고 linkedin_due 를 false 로 */
+ social:{reach:3626364,ads:12,views:6060284,views_meta:6059935,views_wa:349,wa_posts:11,clicks:11367,ctr:0.19,engage:103605,linkedin_due:true},
+ note_social:'소셜미디어: Meta 광고관리자 (2026-11-01 ~ 12-14), WhatsApp 채널 게시물 조회수 (12-11). 도달은 광고별 수치를 더한 값이라 같은 사람이 여러 번 들어감',
  note:'이메일: 타스온 발송결과 (2026-12-08 다운로드) · CTR 내부 수신자 제외 · 오픈율 = 오픈 ÷ 수신 성공, 클릭률 = 클릭 ÷ 오픈 (전체 발송 합산, 타스온 기준과 동일) · 발송 대상 = 고유 이메일 주소 수'};
 const cnMini=(lab,val,sub)=>`<div style="background:var(--panel,#f6f6f7);border-radius:9px;padding:8px 10px;min-width:0"><div style="font-size:11px;color:var(--ink2)">${lab}</div><div style="font-size:20px;font-weight:800;margin-top:1px;font-variant-numeric:tabular-nums">${val}</div>${sub?`<div style="font-size:11px;color:var(--ink2);margin-top:2px;line-height:1.4">${sub}</div>`:''}</div>`;
 /* 권역 카드 안 "11월 이메일 캠페인" 블록 */
@@ -6251,12 +6254,13 @@ function cnChannelHTML(){
   const E=CNCAMP.email.all, L=CNCAMP.landing, S=CNCAMP.social;
   const card=(lab,val,sub)=>`<div class="tile" style="min-width:0"><div class="lab">${lab}</div><div class="val">${val}</div><div class="sub2" style="line-height:1.45">${sub}</div></div>`;
   return `<div style="margin:22px 0 8px;border-left:6px solid var(--brand);padding:3px 0 3px 12px"><span style="font-size:19px;font-weight:800">캠페인 채널 성과 · 전 권역 합산</span> <span class="sub3" style="font-size:12px">· 소셜미디어는 채널별로 나누지 않고 합쳐서 표시</span></div>`
-   +`<div class="kpis keq cn-ch4" style="margin-bottom:6px">`
+   +`<div class="kpis keq cn-ch5" style="margin-bottom:6px">`
    +card('이메일 · 3개 권역 합계',`${E.to}명`,`발송 대상 (수신 ${E.recv}명)<br>오픈율 ${E.open}% · 클릭률 ${E.click.toFixed(1)}%<br>1회 이상 오픈 ${E.opened}명 · 클릭 ${E.clicked}명`)
    +card('랜딩페이지 · 카탈로그 게시판',`${L.views.toLocaleString()}회`,`조회수 · ${L.from} 게시 이후 ${L.to}까지 누적<br>이메일 외 유입 포함`)
-   +card('소셜미디어 · 도달',S.reach!=null?`${S.reach.toLocaleString()}회`:`<span style="color:var(--muted,#9aa0a6);font-size:18px">${S.reach_due} 반영 예정</span>`,`Facebook·Instagram·LinkedIn 합산<br>(WhatsApp 도달은 채널 인사이트에서 확인)`)
-   +card('소셜미디어 · 노출(조회수)',`${S.views.toLocaleString()}회${S.views_due?` <span style="font-size:12px;font-weight:600;color:var(--muted,#9aa0a6)">${S.views_due} 추가</span>`:''}`,`현재: ${S.views_note}<br>Facebook · Instagram · LinkedIn ${S.views_due||''} 합산`)
-   +`</div><p class="note sub3" style="font-size:11px;margin:0 0 4px">${CNCAMP.note}</p>`;
+   +card('소셜미디어 · 도달',`${S.reach.toLocaleString()}명`,`Facebook · Instagram 광고 ${S.ads}건<br>광고별 도달 합산 (중복 포함)${S.linkedin_due?'<br>LinkedIn 업데이트 예정':''}`)
+   +card('소셜미디어 · 노출(조회수)',`${S.views.toLocaleString()}회`,`Facebook · Instagram ${S.views_meta.toLocaleString()}<br>WhatsApp 채널 ${S.views_wa.toLocaleString()} (게시물 ${S.wa_posts}건)${S.linkedin_due?'<br>LinkedIn 업데이트 예정':''}`)
+   +card('소셜미디어 · 반응',`${S.clicks.toLocaleString()}회`,`광고 클릭 (CTR ${S.ctr}%)<br>게시물 참여 ${S.engage.toLocaleString()}회<br>Facebook · Instagram 기준`)
+   +`</div><p class="note sub3" style="font-size:11px;margin:0 0 2px">${CNCAMP.note_social}</p><p class="note sub3" style="font-size:11px;margin:0 0 4px">${CNCAMP.note}</p>`;
 }
 /* 콘텐츠 배포 전후 권역 추이 — 한 줄에 세 권역 · 4월 카탈로그부터 11월까지 · 전체(①)로 그래프, 표에는 전체·전용 */
 function cnRegionTrend(reg){

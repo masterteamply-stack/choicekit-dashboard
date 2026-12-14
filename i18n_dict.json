@@ -7779,30 +7779,6 @@
   "Social media · impressions (views)",
   "Соцсети · показы (просмотры)"
  ],
- "{1} 반영 예정": [
-  "Update on Dec 14",
-  "Обновление 14.12"
- ],
- "{1} 추가": [
-  "+ Dec 14 update",
-  "+ обновление 14.12"
- ],
- "Facebook·Instagram·LinkedIn 합산": [
-  "Facebook·Instagram·LinkedIn combined",
-  "Facebook·Instagram·LinkedIn суммарно"
- ],
- "(WhatsApp 도달은 채널 인사이트에서 확인)": [
-  "(WhatsApp reach: see channel insights)",
-  "(охват WhatsApp: см. аналитику канала)"
- ],
- "현재: WhatsApp 채널 중국차 게시물 {1}건 (MENA {2} · LATAM {3})": [
-  "Now: {1} Chinese-vehicle posts on WhatsApp channel (MENA {2} · LATAM {3})",
-  "Сейчас: {1} публикаций о китайских авто в канале WhatsApp (MENA {2} · LATAM {3})"
- ],
- "Facebook · Instagram · LinkedIn {1} 합산": [
-  "Facebook · Instagram · LinkedIn combined on {1}",
-  "Facebook · Instagram · LinkedIn суммарно {1}"
- ],
  "이메일: 타스온 발송결과 ({1} 다운로드) · CTR 내부 수신자 제외 · 오픈율 = 오픈 ÷ 수신 성공, 클릭률 = 클릭 ÷ 오픈 (전체 발송 합산, 타스온 기준과 동일) · 발송 대상 = 고유 이메일 주소 수": [
   "Email: TasOn send report (downloaded {1}) · CTR internal recipients excluded · open rate = opens ÷ delivered, click rate = clicks ÷ opens (all sends combined, same as TasOn) · recipients = unique email addresses",
   "Email: отчёт рассылки TasOn (загружен {1}) · без внутренних получателей CTR · открываемость = открытия ÷ доставлено, кликабельность = клики ÷ открытия (все рассылки вместе, как в TasOn) · получатели = уникальные адреса"
@@ -7814,5 +7790,41 @@
  "· 소셜미디어는 채널별로 나누지 않고 합쳐서 표시": [
   "· Social media shown combined, not by channel",
   "· Соцсети показаны суммарно, без разбивки по каналам"
+ ],
+ "Instagram 광고 {1}건": [
+  "Instagram ads: {1}",
+  "Instagram: {1} объявлений"
+ ],
+ "광고별 도달 합산 (중복 포함)": [
+  "Reach summed per ad (duplicates included)",
+  "Сумма охвата по объявлениям (с дублями)"
+ ],
+ "LinkedIn 업데이트 예정": [
+  "LinkedIn to be added",
+  "LinkedIn — позже"
+ ],
+ "WhatsApp 채널 {1} (게시물 {2}건)": [
+  "WhatsApp channel {1} ({2} posts)",
+  "Канал WhatsApp {1} ({2} публикаций)"
+ ],
+ "소셜미디어 · 반응": [
+  "Social media · engagement",
+  "Соцсети · реакции"
+ ],
+ "광고 클릭 (CTR {1})": [
+  "Ad clicks (CTR {1})",
+  "Клики по рекламе (CTR {1})"
+ ],
+ "게시물 참여 {1}회": [
+  "Post engagements {1}",
+  "Вовлечённость {1}"
+ ],
+ "Instagram 기준": [
+  "Instagram basis",
+  "Instagram (по данным)"
+ ],
+ "소셜미디어: Meta 광고관리자 ({1} ~ {2}), WhatsApp 채널 게시물 조회수 ({3}). 도달은 광고별 수치를 더한 값이라 같은 사람이 여러 번 들어감": [
+  "Social media: Meta Ads Manager ({1} ~ {2}), WhatsApp channel post views ({3}). Reach is summed per ad, so the same person can be counted more than once",
+  "Соцсети: Meta Ads Manager ({1} ~ {2}), просмотры публикаций в канале WhatsApp ({3}). Охват суммирован по объявлениям, один человек может учитываться несколько раз"
  ]
 }
