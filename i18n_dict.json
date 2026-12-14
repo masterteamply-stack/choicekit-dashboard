@@ -7814,5 +7814,97 @@
  "· 소셜미디어는 채널별로 나누지 않고 합쳐서 표시": [
   "· Social media shown combined, not by channel",
   "· Соцсети показаны суммарно, без разбивки по каналам"
+ ],
+ "PLUSCAR · O{1}O 설문 (파라과이) — 직원 {2} · End-User {3}": [
+  "PLUSCAR · O{1}O Survey (Paraguay) — Staff {2} · End-User {3}",
+  "PLUSCAR · опрос O{1}O (Парагвай) — сотрудники {2} · End-User {3}"
+ ],
+ "PLUSCAR O{1}O (파라과이)": [
+  "PLUSCAR O{1}O (Paraguay)",
+  "PLUSCAR O{1}O (Парагвай)"
+ ],
+ "End-User 재구매 의향 「매우 높음」": [
+  "End-User repurchase intent “very likely”",
+  "End-User намерение повторной покупки «очень вероятно»"
+ ],
+ "End-User 구매 시 어려움 {1}위": [
+  "End-User top difficulty when buying",
+  "End-User главная трудность при покупке"
+ ],
+ "직원 ‘재고’ 관련 응답": [
+  "Staff answers citing stock",
+  "Ответы сотрудников о наличии"
+ ],
+ "응답자 유형": [
+  "Respondent type",
+  "Тип респондента"
+ ],
+ "오늘 CTR을 고른 이유": [
+  "Why CTR was chosen today",
+  "Почему сегодня выбрали CTR"
+ ],
+ "CTR 가격 인식 (타 브랜드 대비)": [
+  "Perceived CTR price (vs other brands)",
+  "Восприятие цены CTR (vs другие бренды)"
+ ],
+ "다시 CTR을 고르게 할 조건": [
+  "What would make them choose CTR again",
+  "Что побудит снова выбрать CTR"
+ ],
+ "가장 신뢰가 가는 요소": [
+  "Most trust-building factor",
+  "Фактор наибольшего доверия"
+ ],
+ "구매 시 가장 어려운 점 (서술형 주제)": [
+  "Biggest difficulty when buying (open-ended themes)",
+  "Главная трудность при покупке (темы открытых ответов)"
+ ],
+ "개선 요청 (서술형 주제)": [
+  "Improvement requests (open-ended themes)",
+  "Пожелания по улучшению (темы открытых ответов)"
+ ],
+ "고객의 브랜드 선택 기준": [
+  "Customers’ brand selection criteria",
+  "Критерии выбора бренда клиентами"
+ ],
+ "고객이 사지 않고 돌아가는 이유": [
+  "Why customers leave without buying",
+  "Почему клиенты уходят без покупки"
+ ],
+ "신규 브랜드 추천 장벽": [
+  "Barriers to recommending a new brand",
+  "Барьеры для рекомендации нового бренда"
+ ],
+ "고객이 많이 찾는 브랜드": [
+  "Brands customers ask for most",
+  "Бренды, которые чаще всего спрашивают"
+ ],
+ "효과적인 판매 활동": [
+  "Most effective sales activities",
+  "Самые эффективные активности продаж"
+ ],
+ "CTR에 바라는 지원": [
+  "Support wanted from CTR",
+  "Желаемая поддержка от CTR"
+ ],
+ "CTR 추천 시 효과적인 논거": [
+  "Most effective arguments for CTR",
+  "Самые эффективные аргументы за CTR"
+ ],
+ "신규 브랜드 정보 경로": [
+  "Where they learn about new brands",
+  "Где узнают о новых брендах"
+ ],
+ "인사이트": [
+  "Insights",
+  "Выводы"
+ ],
+ "{1} 활용": [
+  "Use in {1}",
+  "Применение в {1}"
+ ],
+ "할 일 · 설문 근거 · 연결 과제": [
+  "Action · survey evidence · linked initiative",
+  "Действие · основание из опроса · связанная задача"
  ]
 }
