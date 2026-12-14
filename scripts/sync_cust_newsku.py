@@ -133,6 +133,29 @@ out['mena_sabp'] = sorted([{
     'a25': round(v['a25'], 2), 'a26': round(v['a26'], 2), 'q25': v['q25'], 'q26': v['q26'],
     'new': v['a26'] > 0 and v['a25'] <= 0, 'm': sorted(v['m']), 'cust': sorted(v['cust']), 'app': app.get(code, '')}
     for code, v in rows.items() if v['a25'] > 0 or v['a26'] > 0], key=lambda r: -(r['a26'] - r['a25']))
+# MENA 고객사 × 제품(SA/BP): 금액·신규 SKU 전환수(당해 오더 있고 전년 없는 품번)
+cty = {}
+for y in (PRV, a.cur):
+    for r in csv.DictReader(open(pathlib.Path(a.csv_dir) / f'master_{y}.csv', encoding='utf-8')):
+        if r['판매처'] in mena_codes: cty.setdefault(r['판매처'], r['국가(명)'])
+cp = collections.defaultdict(lambda: {'a25': 0.0, 'a26': 0.0, 'q25': 0, 'q26': 0, 'n25': 0, 'n26': 0, 'new': 0})
+for (c, code), v in fold(pe).items():
+    if c not in mena_codes or not in_target(code, pe): continue
+    if v['a25'] <= 0 and v['a26'] <= 0: continue
+    prod = 'SA' if code.startswith('GY') else 'BP' if code.startswith('GK') else '-'
+    e = cp[(c, prod)]
+    for k in ('a25', 'a26', 'q25', 'q26'): e[k] += v[k]
+    if v['a25'] > 0: e['n25'] += 1
+    if v['a26'] > 0:
+        e['n26'] += 1
+        if v['a25'] <= 0: e['new'] += 1
+out['mena_cust'] = sorted([{'code': c, 'k': out['custs'][c]['name'], 'country': cty.get(c, ''), 'p': prod,
+                            **{k: (round(v, 2) if isinstance(v, float) else v) for k, v in e.items()}}
+                           for (c, prod), e in cp.items()], key=lambda r: (r['k'], r['p']))
+# 고객 합계 큰 순, 같은 고객 안에서는 BP → SA
+tot = collections.Counter()
+for r in out['mena_cust']: tot[r['k']] += r['a26']
+out['mena_cust'].sort(key=lambda r: (-tot[r['k']], r['k'], 0 if r['p'] == 'BP' else 1))
 json.dump(out, open(a.out, 'w', encoding='utf-8'), ensure_ascii=False, separators=(',', ':'))
 print('custs', len(out['custs']), 'mena rows', len(out['mena_sabp']),
       'mena a25/a26', round(sum(r['a25'] for r in out['mena_sabp'])), round(sum(r['a26'] for r in out['mena_sabp'])))
