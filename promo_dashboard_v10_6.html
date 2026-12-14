@@ -769,6 +769,37 @@ function surveyExtSummary(inRg,tile,leadSum,ltgtSum,sr,pl,plEmp,plTotal){
     const add=m&&near(m.addable);
     if(fix(m)){ if(add) m.addable=K.a26; m.cut_got=K.cut; } }
 })();
+/* ── PLUSCAR 셀아웃 프로모션 투입 비용 보정 (2026-12-14) ──────────────────────────
+   marketing.csv 에는 PLUSCAR(파라과이) Sell-out 프로모션의 실집행이 0 으로 들어와 있다.
+   영업 품의(2026-12)로 확정된 투입 비용 — 경품·포스터·판촉물에 더해 프로모션 기간(8~11월) 오더
+   금액의 2% 를 Credit Note 로 지급하는 오더 인센티브 — 를 마케팅 효율(비용 대비 회수) 분모에 넣는다.
+   USD 로 적고 경영환율(FX)로 KRW 환산해 활동·캠페인·고객 비용에 더한다. 이미 실집행이 기록돼 있으면 건드리지 않는다. */
+const PLUSCAR_COST={cust:'PLUSCAR S.A',code:'200189',region:'LATAM',program:'SELL-OUT Promotion',
+  src:'영업 품의 (2026-12) · PLUSCAR 셀아웃 프로모션 인센티브 Credit Note 발행',
+  items:[{k:'경품 (iPhone 3대 · TV 3대)',usd:3270,how:'현지 구매 후 송금'},
+         {k:'포스터 현지 인쇄비',usd:400,how:'마컴팀 송금 완료'},
+         {k:'판촉물',usd:1500,how:'기존 선적 시 동봉 발송 완료'},
+         {k:'오더 인센티브 2% (Credit Note)',usd:5322.33,how:'9월 오더 1건 $266,116.68 × 2% · 프로모션 종료 후 1건 일괄 발행'}],
+  order:{m:'2026-09',usd:266116.68,rate:0.02,cn:5322.33,n:1}};
+PLUSCAR_COST.total=PLUSCAR_COST.items.reduce((t,x)=>t+x.usd,0);
+(function(){
+  const fx=(typeof D!=='undefined'&&D.fx)||1280, krw=Math.round(PLUSCAR_COST.total*fx), P=PLUSCAR_COST;
+  if(typeof D==='undefined') return;
+  const a=(D.activities||[]).find(x=>x.region===P.region&&x.program===P.program&&String(x.customer||'').toUpperCase().startsWith('PLUSCAR'));
+  if(!a||(a.act||0)>0){ PLUSCAR_COST.applied=false; return; }
+  a.act=krw; a.cost_note=P.src;
+  const c=(D.campaigns||[]).find(x=>x.region===P.region&&x.program===P.program); if(c) c.cost=(c.cost||0)+krw;
+  const u=(D.customers||[]).find(x=>x.k===P.code); if(u) u.cost=(u.cost||0)+krw;
+  PLUSCAR_COST.applied=true; PLUSCAR_COST.krw=krw;
+})();
+/* PLUSCAR 프로모션 결과 (PLUSCAR 결과 리포트 REPORTE PROMO CTR 2026 · 2026-12 수령 + 영업 품의) */
+const PLRPT={period:'2026.8~11월 (소비자 8~10월 · 영업사원 9~11월)',scope:'지정 CTR SKU 한정 (PLUSCAR 요청)',
+  consumer:{period:'8~10월',rule:'QR 설문 참여자 중 최다 구매 고객을 월 1명 선정',prize:'iPhone 2대 · TV 1대',qty:6792,months:[['8월',1937],['9월',2103],['10월',2752]],top:'NEUMATEC S.A. 3.18% · QUEVEDO SCARPELLINI 1.98% · LINO ANDRES MARÍN 1.43%'},
+  sales:{period:'9~11월',rule:'설문 참여 필수 · SKU별 실적 기준 선정',prize:'iPhone 1대 · TV 2대',qty:6954,sku:760,skus:[['9월',216],['10월',259],['11월',285]],top:'DEL PUERTO HUEL 103 SKU · FRANCO GAMARRA 94 · ROTELA TORRES 91'},
+  channels:'매장 POP·포스터 · 품목 검색 웹페이지 · SNS 영상 홍보',
+  monthly:{months:['8월','9월','10월'],y:{2024:[5151,6549,8204],2025:[8509,7749,8910],2026:[6144,9653,13578]},
+    note:'2024·2025년 9~10월은 PLUSCAR 결과 리포트의 "Comparativo interanual 2024 vs 2025" 수치. 2026년은 PLUSCAR 월별 Sell-out(8월 6,144 · 9월 9,653 · 10월 13,578). 단위 pcs.'},
+  topsku:[['CVT-74','GV0509','Bushing',559,940],['CLT-29','CL0120','Stabilizer Link',244,779],['CVT-29','GV0464','Bushing',235,345]]};
 /* ══════════ 0. 유틸 ══════════ */
 const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
 const A=D.activities, SCM=D.scope_meta;
@@ -1870,6 +1901,41 @@ function asiaSoPanel(o){
  return H;
 }
 
+/* PLUSCAR 프로모션 결과 패널 — Sell-out 결과 탭 PLUSCAR 카드 아래 (const PLRPT · PLUSCAR_COST) */
+function plRptPanel(){
+  if(typeof PLRPT==='undefined') return '';
+  const R=PLRPT, q=v=>Math.round(v).toLocaleString(), M=R.monthly, Y=M.y;
+  const pc=(a,b)=>a?`<span class="${cls(b-a)}">${((b-a)/a*100>=0?'+':'')+((b-a)/a*100).toFixed(1)}%</span>`:'<span class="sub3">–</span>';
+  const P=(typeof PLUSCAR_COST!=='undefined')?PLUSCAR_COST:null;
+  let h=`<div class="card"><h3>프로모션 결과 · PLUSCAR 셀아웃 프로모션 <span class="sub3" style="font-weight:400;font-size:12px">· ${esc(R.period)} · ${esc(R.scope)}</span></h3>`
+   +`<p class="note">PLUSCAR 결과 리포트(2026-12 수령)와 영업 품의 기준. 영업사원 인센티브와 판촉물을 투입한 9월부터 판매가 늘어 10월 Sell-out ${q(Y[2026][2])}개는 8월 ${q(Y[2026][0])}개보다 ${pc(Y[2026][0],Y[2026][2])} 늘었음.</p>`;
+  h+=`<div class="kpis k4">`
+   +kpiTile({lab:'10월 Sell-out',val:q(Y[2026][2])+'개',sub:`8월 ${q(Y[2026][0])} → 9월 ${q(Y[2026][1])} → 10월 ${q(Y[2026][2])} · 전년 10월 대비 ${pc(Y[2025][2],Y[2026][2])}`})
+   +kpiTile({lab:'소비자 캠페인 (8~10월)',val:q(R.consumer.qty)+'개',sub:`${R.consumer.months.map(x=>x[0]+' '+q(x[1])).join(' · ')}`})
+   +kpiTile({lab:'영업사원 캠페인 (9~11월)',val:q(R.sales.qty)+'개',sub:`판매 SKU ${q(R.sales.sku)}개 · 월별 SKU ${R.sales.skus.map(x=>x[0]+' '+q(x[1])).join(' · ')}`})
+   +kpiTile({lab:'투입 비용',val:P?'$'+Math.round(P.total).toLocaleString():'–',sub:P?`오더 인센티브 2% $${Math.round(P.order.cn).toLocaleString()} 포함 · 연관 오더 대비 회수는 캠페인 표 참고`:''})
+   +`</div>`;
+  h+=`<div class="grid2" style="margin-top:8px"><div><div class="sub3 cap"><b>월별 Sell-out · 3개년</b> <span style="font-weight:400">· pcs</span></div>`
+   +`<div class="tblwrap"><table class="lts" style="font-size:12px"><thead><tr><th style="text-align:left">월</th><th>2024</th><th>2025</th><th>2026</th><th>YoY (26/25)</th><th>2년 (26/24)</th></tr></thead><tbody>`
+   +M.months.map((m,i)=>`<tr><td style="text-align:left"><b>${esc(m)}</b></td><td class="num sub3">${q(Y[2024][i])}</td><td class="num sub3">${q(Y[2025][i])}</td><td class="num"><b>${q(Y[2026][i])}</b></td><td class="num">${pc(Y[2025][i],Y[2026][i])}</td><td class="num">${pc(Y[2024][i],Y[2026][i])}</td></tr>`).join('')
+   +`<tr style="border-top:2px solid var(--ring)"><td style="text-align:left"><b>8~10월</b></td>`+[2024,2025,2026].map((y,k)=>`<td class="num${k<2?' sub3':''}">${k<2?q(Y[y].reduce((a,b)=>a+b,0)):'<b>'+q(Y[y].reduce((a,b)=>a+b,0))+'</b>'}</td>`).join('')
+   +`<td class="num">${pc(Y[2025].reduce((a,b)=>a+b,0),Y[2026].reduce((a,b)=>a+b,0))}</td><td class="num">${pc(Y[2024].reduce((a,b)=>a+b,0),Y[2026].reduce((a,b)=>a+b,0))}</td></tr></tbody></table></div>`
+   +`<p class="note fn" style="padding-left:0;margin:5px 0 0">${esc(M.note)}</p>`
+   +`<div class="sub3 cap" style="margin-top:10px"><b>10월 판매 상위 SKU</b> <span style="font-weight:400">· pcs</span></div>`
+   +`<div class="tblwrap"><table class="lts" style="font-size:11.5px"><thead><tr><th style="text-align:left">OLD</th><th style="text-align:left">NEW</th><th style="text-align:left">제품</th><th>9월</th><th>10월</th></tr></thead><tbody>`
+   +R.topsku.map(r=>`<tr><td style="text-align:left">${esc(r[0])}</td><td style="text-align:left"><b>${esc(r[1])}</b></td><td style="text-align:left">${esc(r[2])}</td><td class="num sub3">${q(r[3])}</td><td class="num"><b>${q(r[4])}</b></td></tr>`).join('')+`</tbody></table></div></div>`
+   +`<div><div class="sub3 cap"><b>실행 내용</b></div><ul class="note" style="margin:4px 0 0;padding-left:18px;line-height:1.6">`
+   +`<li><b>소비자 (${esc(R.consumer.period)})</b> · ${esc(R.consumer.rule)} · 경품 ${esc(R.consumer.prize)} · 판매 ${q(R.consumer.qty)}개 (상위 고객 ${esc(R.consumer.top)})</li>`
+   +`<li><b>영업사원 (${esc(R.sales.period)})</b> · ${esc(R.sales.rule)} · 경품 ${esc(R.sales.prize)} · 판매 ${q(R.sales.qty)}개 · ${q(R.sales.sku)} SKU (상위 ${esc(R.sales.top)})</li>`
+   +`<li>${esc(R.channels)}</li></ul>`
+   +(P?`<div class="sub3 cap" style="margin-top:10px"><b>프로모션 투입 비용</b> <span style="font-weight:400">· USD · ${esc(P.src)}</span></div>`
+   +`<div class="tblwrap"><table class="lts" style="font-size:11.5px"><thead><tr><th style="text-align:left">항목</th><th>금액</th><th style="text-align:left">처리 방식</th></tr></thead><tbody>`
+   +P.items.map(x=>`<tr><td style="text-align:left">${esc(x.k)}</td><td class="num"><b>${'$'+Math.round(x.usd).toLocaleString()}</b></td><td style="text-align:left;white-space:normal" class="sub3">${esc(x.how)}</td></tr>`).join('')
+   +`<tr style="border-top:2px solid var(--ring)"><td style="text-align:left"><b>합계</b></td><td class="num"><b>${'$'+Math.round(P.total).toLocaleString()}</b></td><td class="sub3" style="text-align:left;white-space:normal">${P.applied?'캠페인 비용(비용 대비 회수)에 반영됨 · '+fmtW(P.krw)+' 환산':'marketing.csv 실집행이 이미 있어 더하지 않음'}</td></tr></tbody></table></div>`
+   +`<p class="note fn" style="padding-left:0;margin:5px 0 0">오더 인센티브 = 프로모션 기간 내 오더 금액의 2%. 기간 내 오더는 ${esc(P.order.m)} 1건 $${P.order.usd.toLocaleString()} 이라 Credit Note ${'$'+P.order.cn.toLocaleString()} 1건 일괄 발행(셀아웃 결과 리포트 수령 후).</p>`:'')
+   +`</div></div></div>`;
+  return h;
+}
 function soMatch(){const f=F();
   return SOC.filter(o=>(f.region==='ALL'||o.region===f.region));}
 function soPage(){
@@ -1894,6 +1960,7 @@ function soPage(){
   if(o.kpi&&o.kpi.length) H+=`<div class="kpis k6">${o.kpi.map(kpiTile).join('')}</div>`;
   if(o.inv) H+=invCard(o.inv);
   H+=selloutBox(o.sellout);
+  if(o.id==='plu') H+=plRptPanel();
   if(o.flow||o.sellin){
     H+=`<div class="grid2">`
       +(o.flow?`<div class="card"><h3>${esc(o.flow.title)}</h3><div>${flowBox(o.flow)}</div></div>`:'')
