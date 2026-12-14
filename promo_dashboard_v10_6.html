@@ -445,21 +445,10 @@ tfoot td.ocol{background:#15605a;color:#fff}
   <!-- ══════════ P1 캠페인 효과 ══════════ -->
   <div class="page" id="p1">
     <!-- 흐름: ① 종합(전 권역을 합쳐 본 숫자) → ② 권역별 분석(권역 하나가 한 섹션). 권역별 내용은 ② 아래에만 둠. -->
-    <div class="p1part"><span class="p1no">1</span><span class="p1ti">종합</span><span class="p1de">전 권역 · 전 캠페인을 합쳐 본 결과</span></div>
+    <div class="p1part"><span class="p1no">1</span><span class="p1ti">상세 분석</span><span class="p1de">어느 권역이 얼마나 참여했고, 어떤 캠페인이 집행됐으며, 어느 캠페인의 효율이 가장 좋았나</span></div>
     <div class="warnbox" id="w1"></div>
-    <div class="kpis k6">
-      <div class="tile hero"><div class="lab">연관 오더 (전년 → 당해)</div>
-        <div class="val" id="k1">–</div><div class="sub2" id="k1s"></div><div class="sub2" id="k1d"></div></div>
-      <div class="tile"><div class="lab">YoY</div><div class="val" id="k2">–</div><div class="sub2" id="k2s"></div></div>
-      <div class="tile"><div class="lab">집행 캠페인</div><div class="val" id="k5">–</div><div class="sub2" id="k5s"></div></div>
-      <div class="tile"><div class="lab">달성률 (연관 오더)</div><div class="val" id="k6">–</div><div class="sub2" id="k6s"></div>
-        <div class="meter"><i id="k6m" style="width:0%"></i></div>
-        <div class="sub2" id="k6d" style="margin-top:6px"></div></div>
-      <div class="tile" id="k7w"><div class="lab">참여 고객사 매출 (전년 → 당해)</div>
-        <div class="val" id="k7">–</div><div class="sub2" id="k7s"></div><div class="sub2" id="k7d"></div></div>
-      <div class="tile" id="k8w"><div class="lab">대상 SKU 오더 전환</div>
-        <div class="val" id="k8">–</div><div class="sub2" id="k8s"></div><div class="sub2" id="k8d"></div></div>
-    </div>
+    <!-- 월간 리포트와 같던 종합 타일 대신 권역 참여 현황 · 집행 캠페인 · 효율 순위 (function p1Overview) -->
+    <div id="p1Over"></div>
 
     <div class="card">
       <div class="chead"><div><h3>권역 비교 · 2026 CK PROMOTION 연관 오더</h3>
@@ -889,6 +878,83 @@ const regRows=()=>{const by={};camps().forEach(c=>{(by[c.region]=by[c.region]||[
       programs:[...new Set(v.filter(x=>x.started).map(x=>x.program))],
       streams:[...new Set(v.flatMap(x=>x.streams||[]))]};}).sort((a,b)=>b.a26-a.a26);};
 
+/* ══════════ 1-b. 상세 분석 개요 — 참여 권역 · 집행 캠페인 · 캠페인별 효율 ══════════
+   캠페인마다 자기 기준으로 달성률을 셈: SteerStar 오더 미션은 SteerStar 관리 파일의 미션 목표·실적(const SS),
+   Sell-out 프로모션(과 NA Lordco)은 Sell-out 목표→실적(soLive), 나머지는 Sell-in 성장 목표(전년 ×1.2, 정정값 우선).
+   순위는 달성률 → 순증 오더 → 비용 대비 회수 세 갈래로 본다. */
+function campBasis(c){
+  const rk=String(c.region||'')+'|'+String(c.program||'');
+  const SOp=new Set(['SELL-OUT Promotion','Sell-Out Promotion','Trade promotion']), SOr=new Set(['NA|Strategic Partner Program']);
+  if(/SteerStar/.test(c.program||'')&&typeof SS!=='undefined'){
+    const key=String(c.customer||'').split(/[ ,]/)[0].toLowerCase();
+    const r=(SS.rows||[]).find(x=>key&&String(x.name||'').toLowerCase().startsWith(key));
+    if(r&&r.tgt) return {kind:'mission',lab:'SteerStar 오더 미션',t:r.tgt,r:r.got,rate:r.rate!=null?r.rate:r.got/r.tgt*100,src:'SteerStar 관리 파일 · 미션 목표 대비 실적'};
+  }
+  if(SOp.has(c.program)||SOr.has(rk)){
+    const o=(typeof soLive==='function')?soLive(c):{t:c.so_t,r:c.so_r};
+    if(o&&o.t>0) return {kind:'sellout',lab:'Sell-out 목표',t:o.t,r:o.r,rate:o.r/o.t*100,src:SOr.has(rk)?'SteerStar 미션 기준 (Lordco)':'Sell-out 목표 대비 실적'};
+  }
+  const g=(typeof sellinGoal==='function')?sellinGoal(c):0, fx=(typeof sellinFix==='function')?sellinFix(c):null;
+  if(g>0) return {kind:'sellin',lab:'Sell-in 성장 목표',t:g,r:c.a26||0,rate:(c.a26||0)/g*100,src:fx?('목표 '+fx.why):'전년 동기 ×1.2'};
+  return {kind:'none',lab:c.noprev?'전년 미집계':'전년 없음 · 신규',t:0,r:c.a26||0,rate:null,src:''};
+}
+function p1Overview(){
+  const box=$('#p1Over'); if(!box) return;
+  const C=camps(), run=C.filter(c=>c.started);
+  if(!C.length){box.innerHTML='<div class="card"><div class="empty">해당 조건의 캠페인이 없음.</div></div>';return;}
+  const rateCls=v=>v==null?'':(v>=100?'up':(v>=50?'':'dn'));
+  const rateTx=v=>v==null?'<span class="sub3">–</span>':`<span class="${rateCls(v)}"><b>${v>999?'>999':v.toFixed(0)}%</b></span>`;
+  /* ── A. 참여 권역 ── */
+  const by={}; C.forEach(c=>{(by[c.region]=by[c.region]||[]).push(c);});
+  const regs=Object.keys(by).map(r=>{const cs=by[r], rn=cs.filter(c=>c.started);
+    const cu=new Set(), cty=new Set(); let nc=0, custAll=true;
+    cs.forEach(c=>{ if(c.custs&&c.custs.length) c.custs.forEach(k=>cu.add(k)); else {custAll=false; nc+=(c.n_cust||0);} (c.countries||[]).forEach(k=>cty.add(k)); });
+    const a25=rn.reduce((t,c)=>t+(c.a25||0),0), a26=rn.reduce((t,c)=>t+(c.a26||0),0);
+    const locN=cs.map(c=>{const m=/(\d+)개국/.exec(c.loc||''); return m?+m[1]:((c.loc&&!/개국/.test(c.loc))?1:0);});
+    return {r,cs,rn,ncust:cu.size+nc,custAll,ncty:Math.max(cty.size,...locN),a25,a26,y:a25>0?(a26-a25)/a25*100:null,
+            progs:[...new Set(rn.map(c=>c.program))]};}).sort((a,b)=>b.a26-a.a26);
+  const totCust=regs.reduce((t,x)=>t+x.ncust,0), totCty=regs.reduce((t,x)=>t+x.ncty,0);
+  let h=`<div class="card"><div class="chead"><div><h3>참여 권역 <span class="sub3" style="font-weight:400;font-size:12px">· ${regs.length}개 권역 · 집행 캠페인 ${run.length}/${C.length}개 · 참여 고객 ${totCust.toLocaleString()}곳 · ${totCty}개국</span></h3>`
+    +`<p class="note" style="margin:4px 0 0">권역마다 집행된 캠페인 수, 참여 고객사·국가 수, 캠페인 연관 오더(전년 → 당해)임. 고객사는 캠페인 간 중복을 뺀 수(고객 명단이 없는 캠페인은 캠페인별 수를 더함).</p></div></div>`
+    +`<div class="kpis" style="grid-template-columns:repeat(${Math.min(regs.length,4)},minmax(0,1fr))">`
+    +regs.map(x=>`<div class="tile"><div class="lab" style="display:flex;justify-content:space-between;align-items:baseline"><b style="font-size:15px;color:var(--ink)">${esc(x.r)}</b><span>캠페인 <b style="color:var(--ink)">${x.rn.length}</b>/${x.cs.length}</span></div>`
+      +`<div class="val" style="font-size:clamp(15px,1.2vw,21px)"><span style="color:var(--muted)">${fmtC(x.a25)}</span> <span style="color:var(--muted);font-weight:400">→</span> ${fmtC(x.a26)}${x.y!=null?` <span class="${cls(x.y)}" style="font-size:.72em">${fmtPC(x.y)}</span>`:''}</div>`
+      +`<div class="sub2">참여 고객 <b style="color:var(--ink)">${x.ncust.toLocaleString()}곳</b>${x.ncty?` · <b style="color:var(--ink)">${x.ncty}개국</b>`:''}</div>`
+      +`<div class="sub2" style="font-size:11.5px;line-height:1.5">${x.progs.map(esc).join(' · ')||'<span class="sub3">시작 전</span>'}</div></div>`).join('')
+    +`</div></div>`;
+  /* ── B. 집행 캠페인 · 효율 ── */
+  const rows=run.map(c=>{const b=campBasis(c); const cu=c.cost>0?c.cost/FX:0;
+    return {c,b,incr:(c.a25>0||c.noprev)?(c.a26||0)-(c.a25||0):null,romi:cu>0?(c.a26||0)/cu:null,cu};})
+    .sort((a,b)=>((b.b.rate==null?-1:b.b.rate)-(a.b.rate==null?-1:a.b.rate)));
+  const best=rows.find(r=>r.b.rate!=null);
+  const cnt=rows.filter(r=>r.b.rate!=null).length, hit=rows.filter(r=>r.b.rate!=null&&r.b.rate>=100).length;
+  h+=`<div class="card"><div class="chead"><div><h3>집행 캠페인 · 캠페인별 효율 <span class="sub3" style="font-weight:400;font-size:12px">· 달성률 높은 순 · 목표 달성 ${hit}/${cnt}개</span></h3>`
+    +`<p class="note" style="margin:4px 0 0">달성률은 캠페인마다 <b>자기 기준</b>임 — SteerStar 오더 미션은 미션 목표 대비 실적, Sell-out 프로모션은 Sell-out 목표 대비 실적, 그 밖은 Sell-in 성장 목표(전년 동기 ×1.2, 정정값 우선) 대비 연관 오더. 순증 = 연관 오더 당해 − 전년, 회수 = 연관 오더 ÷ 실집행 비용.</p></div></div>`
+    +`<div class="tblwrap"><table class="lts" style="font-size:12px"><thead><tr><th>순위</th><th style="text-align:left">권역 · 캠페인</th><th style="text-align:left">기간 · 참여</th><th style="text-align:left">기준</th><th>목표 → 실적</th><th>달성률</th><th>전년 → 당해 (연관 오더)</th><th>순증</th><th>비용 → 회수</th></tr></thead><tbody>`
+    +rows.map((r,i)=>{const c=r.c,b=r.b;
+      return `<tr${r===best?' style="background:color-mix(in srgb,var(--good) 8%,var(--card))"':''}><td class="num">${b.rate!=null?`<b>${i+1}</b>`:'<span class="sub3">–</span>'}${r===best?'<div style="font-size:10px;color:var(--good);font-weight:800">효율 1위</div>':''}</td>`
+        +`<td style="text-align:left;white-space:normal"><span class="sub3">${esc(c.region)}</span> <b>${esc(c.program)}</b>${c.customer?`<div class="sub3" style="font-size:11px">${esc(c.customer)}</div>`:''}</td>`
+        +`<td class="small" style="text-align:left;white-space:normal"><div class="sub3">${esc((c.start||'').slice(5))} ~ ${esc((c.cut||c.obs_end||'').slice(5))} · 진행 ${(c.progress||0).toFixed(0)}%</div>고객 ${(c.n_cust||0).toLocaleString()}곳${c.loc?' · '+esc(c.loc):''}${c.sku_disp?`<div class="sub3" style="font-size:11px">${esc(c.sku_disp)}</div>`:(c.tgt_sku?`<div class="sub3" style="font-size:11px">대상 ${c.tgt_sku.toLocaleString()}종</div>`:'')}</td>`
+        +`<td class="small" style="text-align:left;white-space:normal">${esc(b.lab)}${b.src?`<div class="sub3" style="font-size:10.5px">${esc(b.src)}</div>`:''}</td>`
+        +`<td class="num" style="white-space:nowrap">${b.t>0?`<span class="sub3">${fmtC(b.t)}</span> → <b>${fmtC(b.r)}</b>`:'<span class="sub3">–</span>'}</td>`
+        +`<td class="num" style="min-width:110px">${rateTx(b.rate)}${b.rate!=null?`<div class="meter" style="margin-top:4px"><i style="width:${Math.min(b.rate,100)}%;background:${b.rate>=100?'var(--good)':(b.rate>=50?'var(--brand)':'var(--serious,#c33)')}"></i></div>`:''}</td>`
+        +`<td class="num"><span class="sub3">${c.noprev?'미집계':fmtC(c.a25||0)}</span> → <b>${fmtC(c.a26||0)}</b>${c.yoy!=null?` <span class="${cls(c.yoy)}">${fmtPC(c.yoy)}</span>`:(c.a26>0&&!c.noprev?' <span class="pill na">신규</span>':'')}</td>`
+        +`<td class="num">${r.incr==null?'<span class="sub3">–</span>':`<span class="${cls(r.incr)}"><b>${(r.incr>=0?'+':'-')+fmtC(Math.abs(r.incr))}</b></span>`}</td>`
+        +`<td class="num" style="white-space:nowrap">${r.cu>0?`<span class="sub3">${fmtC(r.cu)}</span> → <b>${r.romi.toFixed(1)}배</b>`:'<span class="sub3">비용 없음</span>'}</td></tr>`;}).join('')
+    +`</tbody></table></div></div>`;
+  /* ── C. 효율 상위 세 갈래 ── */
+  const mkRank=(list,val,lab,sub)=>list.map(r=>({n:`${r.c.region} · ${r.c.program}${r.c.customer?' ('+r.c.customer.split(/[ ,]/)[0]+')':''}`,v:val(r),lab:lab(r),sub:sub(r),t:`${r.c.region} · ${r.c.program}`}));
+  const L1=rows.filter(r=>r.b.rate!=null).slice(0,8);
+  const L2=rows.filter(r=>r.incr!=null).sort((a,b)=>b.incr-a.incr).slice(0,8);
+  const L3=rows.filter(r=>r.romi!=null).sort((a,b)=>b.romi-a.romi).slice(0,8);
+  h+=`<div class="grid3">`
+    +`<div class="card"><h3>달성률 상위</h3><p class="note">각 캠페인의 자기 목표 대비 실적. 100%를 넘으면 목표 달성. 막대는 300%에서 자름(전년 기저가 작은 캠페인은 비율이 크게 나옴).</p>${listBar(mkRank(L1,r=>Math.min(r.b.rate,300),r=>(r.b.rate>999?'>999':r.b.rate.toFixed(0))+'%',r=>fmtC(r.b.r)+' / '+fmtC(r.b.t)),r=>r.v>=100?'var(--good)':'var(--brand)','집계 가능한 캠페인이 없음.')}</div>`
+    +`<div class="card"><h3>순증 오더 상위</h3><p class="note">연관 오더 당해 − 전년(USD). 전년이 없는 캠페인은 제외.</p>${listBar(mkRank(L2,r=>r.incr,r=>(r.incr>=0?'+':'-')+fmtC(Math.abs(r.incr)),r=>r.c.yoy!=null?fmtPC(r.c.yoy):'신규'),r=>r.v>=0?'var(--good)':'var(--brand)','전년이 있는 캠페인이 없음.')}</div>`
+    +`<div class="card"><h3>비용 대비 회수 상위</h3><p class="note">연관 오더 ÷ 실집행 비용(USD). 비용이 기록된 캠페인만.</p>${listBar(mkRank(L3,r=>r.romi,r=>r.romi.toFixed(1)+'배',r=>'비용 '+fmtC(r.cu)),'var(--s1)','실집행 비용이 기록된 캠페인이 없음.')}</div>`
+    +`</div>`;
+  box.innerHTML=h;
+}
+
 /* ══════════ 2. KPI ══════════ */
 /* 끝달 전 품목 오더의 합계. 한 고객사가 두 캠페인에 겹쳐 들어가므로 고객 코드
    합집합으로 셈 — 캠페인별 값을 그냥 더하면 CIS 처럼 중복으로 부풀음. */
@@ -900,6 +966,7 @@ const octU=cs=>{const u=new Set();
   return {usd:s,qty:q,n:u.size,ytd:y,ytdq:yq};};
 
 function kpis(){
+  if(!$('#k1')) return;   /* 종합 타일은 p1Overview 로 대체됨 — 월간 리포트 등 다른 자리에 있을 때만 */
   const T=agg(camps());
   const costUsd=T.cost/FX, mult=costUsd>0?T.incr/costUsd:null;
   $('#k1').innerHTML=`${fmtC(T.a25)} <span style="color:var(--muted);font-weight:400">→</span> ${fmtC(T.a26)}`;
@@ -2203,7 +2270,7 @@ function p1Mode(){
   cnOrderReport();
 }
 function draw(){
-  p1Mode(); kpis(); campGrow(); tblMerged(); chartDid(); menaSummary(); sabpTable(); costRomi(); soPage(); ssPage(); asiaBox(); cisBox(); sepReport(); surveyPage();
+  p1Mode(); p1Overview(); kpis(); campGrow(); tblMerged(); chartDid(); menaSummary(); sabpTable(); costRomi(); soPage(); ssPage(); asiaBox(); cisBox(); sepReport(); surveyPage();
 }
 
 /* ══════════ ASIA 참여 고객사 오더 (단일 소스: asia_choicekit.json) ══════════ */
