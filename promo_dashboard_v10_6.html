@@ -1025,14 +1025,24 @@ function ovCampMetricsHTML(C){
   /* 지표별 상위 5 — 막대 길이는 지표값, 오른쪽에 실제 모수(분자 / 분모) */
   const top5=k=>rows.filter(x=>x.a[k]!=null).sort((p,q)=>q.a[k]-p.a[k]).slice(0,5)
     .map(x=>({n:x.short.replace(/ /,' · '),v:Math.min(x.a[k],300),lab:(x.a[k]>999?'>999':x.a[k].toFixed(0))+'%',sub:x.sub[k].replace(/ · .*$/,''),t:`${x.n} · ${SER[k][0]} ${x.a[k].toFixed(1)}% · ${x.sub[k]}`}));
+  /* 카드별 인사이트 한 줄 — 지표값 분포에서 바로 뽑음 */
+  const insight=k=>{const all=rows.filter(x=>x.a[k]!=null).sort((p,q)=>q.a[k]-p.a[k]); if(!all.length) return '';
+    const n=all.length, top=all[0], low=all[n-1], nm=x=>x.short.replace(/ /,' · '), pct=v=>v>999?'>999%':v.toFixed(0)+'%';
+    if(k===0){const hi=all.filter(x=>x.a[k]>=80).length, cn=all.filter(x=>/Chinese/.test(x.c.program)), cmin=cn.length?Math.min(...cn.map(x=>x.a[k])):null, cmax=cn.length?Math.max(...cn.map(x=>x.a[k])):null;
+      return `대상 품번이 정해진 ${n}개 중 <b>${hi}개</b>가 80% 이상 전환 — 1위 <b>${esc(nm(top))} ${pct(top.a[k])}</b>${cn.length?`. 중국차 ${cn.length}개 권역은 448종 중 <b>${pct(cmin)}~${pct(cmax)}</b>에 그침`:''}.`;}
+    if(k===1){const hit=all.filter(x=>x.a[k]>=100).length;
+      return `전년 ×1.2 목표를 넘긴 캠페인 <b>${hit}/${n}개</b> — 1위 <b>${esc(nm(top))} ${pct(top.a[k])}</b>, 최하위 <b>${esc(nm(low))} ${pct(low.a[k])}</b>.`;}
+    const hit=all.filter(x=>x.a[k]>=100).length;
+    return `자기 미션을 달성한 캠페인 <b>${hit}/${n}개</b> — 1위 <b>${esc(nm(top))} ${pct(top.a[k])}</b>${n>1?`, 미달 중 가장 가까운 곳 <b>${esc(nm(all.find(x=>x.a[k]<100)||low))} ${pct((all.find(x=>x.a[k]<100)||low).a[k])}</b>`:''}.`;};
   const cards=`<div class="grid3" style="margin:6px 0 0">`+SER.map((s,k)=>{const L=top5(k), n=rows.filter(x=>x.a[k]!=null).length;
     return `<div class="card" style="margin:0"><h3 style="font-size:14px"><i class="sw" style="background:${s[1]};display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:6px"></i>${esc(s[0])} 상위 5 <span class="sub3" style="font-weight:400;font-size:11.5px">· ${n}개 캠페인 중</span></h3>`
-      +`<p class="note" style="margin:2px 0 6px">${esc(s[2])} · ${esc(s[3])}. 오른쪽 숫자가 실제 모수(분자 / 분모).</p>`
+      +`<p class="note" style="margin:2px 0 4px">${esc(s[2])} · ${esc(s[3])}. 오른쪽 숫자가 실제 모수(분자 / 분모).</p>`
+      +`<div style="font-size:14.5px;line-height:1.45;color:var(--ink);margin:0 0 10px;padding:8px 10px;border-left:4px solid ${s[1]};background:color-mix(in srgb,${s[1]} 7%,var(--card));border-radius:0 6px 6px 0">${insight(k)}</div>`
       +(L.length?L.map(r=>{const w=Math.max(2,Math.min(100,r.v/3)), col=r.v>=100?s[1]:'color-mix(in srgb,'+s[1]+' 55%,var(--card))';
-          return `<div class="lrow" style="grid-template-columns:minmax(0,1.15fr) minmax(70px,1fr) auto;gap:8px" title="${esc(r.t)}">`
+          return `<div class="lrow" style="grid-template-columns:150px minmax(0,1fr) 108px;gap:8px" title="${esc(r.t)}">`
            +`<span class="small" style="white-space:nowrap;overflow:hidden;text-overflow:ellipsis">${esc(r.n)}</span>`
            +`<div class="dbar" style="overflow:visible"><div class="f" style="left:0;width:${w}%;background:${col}"></div><span class="l" style="${w>58?'right:calc('+(100-w)+'% + 5px);color:#fff':'left:calc('+w+'% + 5px)'}">${r.lab}</span></div>`
-           +`<span class="small num muted" style="white-space:nowrap;font-size:11px">${esc(r.sub)}</span></div>`;}).join(''):'<div class="empty">해당 캠페인이 없음.</div>')+`</div>`;}).join('')+`</div>`;
+           +`<span class="small num muted" style="white-space:nowrap;font-size:11px;text-align:right">${esc(r.sub)}</span></div>`;}).join(''):'<div class="empty">해당 캠페인이 없음.</div>')+`</div>`;}).join('')+`</div>`;
   const cell=(v,s)=>v==null?'<td class="num sub3">–</td>':`<td class="num" style="white-space:nowrap"><b class="${v>=100?'up':(v>=50?'':'dn')}">${v>999?'>999':v.toFixed(0)}%</b>${s?`<div class="sub3" style="font-size:10.5px">${esc(s)}</div>`:''}</td>`;
   const tbl=`<div class="tblwrap" style="margin-top:8px"><table class="lts" style="font-size:11.5px"><thead><tr><th style="text-align:left">권역 · 캠페인</th><th>대상 SKU 오더 전환율</th><th>연관 오더 전환율</th><th>미션 달성률</th></tr></thead><tbody>`
     +rows.map(x=>`<tr><td style="text-align:left;white-space:normal"><span class="sub3">${esc(x.c.region)}</span> <b>${esc(x.c.program)}</b>${x.c.customer?` <span class="sub3">${esc(x.c.customer.split(/[ ,]/)[0])}</span>`:''}</td>${cell(x.a[0],x.sub[0])}${cell(x.a[1],x.sub[1])}${cell(x.a[2],x.sub[2])}</tr>`).join('')
