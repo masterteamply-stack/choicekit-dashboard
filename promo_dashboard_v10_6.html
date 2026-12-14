@@ -904,8 +904,7 @@ function skuConv(c){
   if(c.tgt_sku>0&&c.ord_sku!=null&&c.ord_sku<=c.tgt_sku) return {ord:c.ord_sku,tgt:c.tgt_sku};
   return null;
 }
-function ovRegionsHTML(C){
-  const run=C.filter(c=>c.started);
+function ovRegions(C){
   const by={}; C.forEach(c=>{(by[c.region]=by[c.region]||[]).push(c);});
   const regs=Object.keys(by).map(r=>{const cs=by[r], rn=cs.filter(c=>c.started);
     const cu=new Set(), cty=new Set(); let nc=0, custAll=true;
@@ -914,6 +913,10 @@ function ovRegionsHTML(C){
     const locN=cs.map(c=>{const m=/(\d+)개국/.exec(c.loc||''); return m?+m[1]:((c.loc&&!/개국/.test(c.loc))?1:0);});
     return {r,cs,rn,ncust:cu.size+nc,custAll,ncty:Math.max(cty.size,...locN),a25,a26,y:a25>0?(a26-a25)/a25*100:null,
             progs:[...new Set(rn.map(c=>c.program))]};}).sort((a,b)=>b.a26-a.a26);
+  return regs;
+}
+function ovRegionsHTML(C){
+  const run=C.filter(c=>c.started), regs=ovRegions(C);
   const totCust=regs.reduce((t,x)=>t+x.ncust,0), totCty=regs.reduce((t,x)=>t+x.ncty,0);
   let h=`<div class="card"><div class="chead"><div><h3>참여 권역 <span class="sub3" style="font-weight:400;font-size:12px">· ${regs.length}개 권역 · 집행 캠페인 ${run.length}/${C.length}개 · 참여 고객 ${totCust.toLocaleString()}곳 · ${totCty}개국</span></h3>`
     +`<p class="note" style="margin:4px 0 0">권역마다 집행된 캠페인 수, 참여 고객사·국가 수, 캠페인 연관 오더(전년 → 당해)임. 고객사는 캠페인 간 중복을 뺀 수(고객 명단이 없는 캠페인은 캠페인별 수를 더함).</p></div></div>`
@@ -4748,8 +4751,11 @@ function octMonth(A){
            목록에서 빠져 있었음 — 고객 수에는 넣음(오더 금액은 SteerStar 미션 쪽에서 따로 봄). */
         CK_EXTRA_CUST.forEach(x=>{if(!(x.name in rg))rg[x.name]=x.region;});
         const n={};Object.values(rg).forEach(r=>{n[r]=(n[r]||0)+1;});
-        return {sub:`대상 고객 ${Object.keys(rg).length.toLocaleString()}곳`,
-                sub2:Object.entries(n).sort((x,y)=>y[1]-x[1]).map(([r,v])=>`${esc(r==='OCEANIA'?'OC':r)} <b>${v}</b>곳`).join(' · ')};})()}].filter(Boolean),'k8 k8one')
+        /* 참여 권역 섹션과 같은 합계(권역 수 · 참여 고객 · 국가) */
+        const _rg=(typeof ovRegions==='function')?ovRegions(D.campaigns||[]):[];
+        const _tc2=_rg.reduce((t,x)=>t+x.ncust,0), _ty2=_rg.reduce((t,x)=>t+x.ncty,0);
+        return {sub:`<b>${_rg.length}개 권역</b> · 참여 고객 <b>${_tc2.toLocaleString()}곳</b> · <b>${_ty2}개국</b>`,
+                sub2:Object.entries(n).sort((x,y)=>y[1]-x[1]).map(([r,v])=>`${esc(r==='OCEANIA'?'OC':r)} <b>${v}</b>곳`).join(' · ')+` <span class="sub3">· 대상 고객 ${Object.keys(rg).length.toLocaleString()}곳(명단 기준)</span>`};})()}].filter(Boolean),'k8 k8one')
    +`<div style="margin:12px 0 0"></div>`
    +ovMonthlyHTML()
    +campTable()
