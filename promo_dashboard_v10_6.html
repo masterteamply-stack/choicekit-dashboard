@@ -2379,7 +2379,7 @@ function ssPage(){
   const missBars=ord.map(r=>`<div class="brow">
       <span class="nm" title="${esc(r.name)}">${esc(r.country)} <span class="sub3">${esc(r.name.split(/[ ,]/)[0])}</span></span>
       ${bar(r,r.got,r.tgt,'var(--o4)')}
-      <span class="small num"><b class="${ssDone(r)?'up':'dn'}">${r.rate.toFixed(0)}%</b>${ssDone(r)&&r.rate<100?` <span class="sub3" style="font-size:10px">완료(${ssDoneAt(r)}% 기준)</span>`:''}
+      <span class="small num"><b class="${ssDone(r)?'up':'dn'}">${r.rate.toFixed(0)}%</b>
         <span class="sub3">${fmtC(r.got)} / ${fmtC(r.tgt)}</span></span></div>`).join('');
 
   const T1={title:'파트너별 오더 미션',csv:'steerstar_order_mission.csv',
