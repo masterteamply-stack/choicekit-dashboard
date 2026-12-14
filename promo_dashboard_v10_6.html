@@ -942,8 +942,11 @@ function kpis(){
   const _a=_t2.reduce((a,c)=>a+(c.s25||0),0), _b2=_t2.reduce((a,c)=>a+(c.s26||0),0);
   const _k8=$('#k8w');
   if(_k8){ _k8.style.display=_t2.length?'':'none';
-    if(_t2.length){ $('#k8').innerHTML=`${_a} <span style="color:var(--muted);font-weight:400">→</span> ${_b2}<span style="font-size:15px;color:var(--muted);font-weight:400">종</span>`;
-      $('#k8s').innerHTML=`<span class="${cls(_b2-_a)}">${_a?((_b2-_a)/_a*100>=0?'+':'')+((_b2-_a)/_a*100).toFixed(0)+'%':'–'}</span> · 대상 ${_ts.toLocaleString()}종 중 ${(_b2/_ts*100).toFixed(1)}%`;
+    if(_t2.length){ const _y8=_a?(_b2-_a)/_a*100:null, _Y=(typeof CUR_Y!=='undefined')?CUR_Y:new Date().getFullYear();
+      /* 참여 고객사 매출 타일과 같은 한 줄 꼴 — 전년 → 당해 + 증감률 */
+      $('#k8').innerHTML=`<span style="font-size:clamp(13px,1vw,18px);letter-spacing:-.2px"><span style="white-space:nowrap"><span style="color:var(--muted);font-weight:400;font-size:.72em">${_Y-1}년</span> <span style="color:var(--muted)">${_a}</span> <span style="color:var(--muted);font-weight:400">→</span> <span style="color:var(--muted);font-weight:400;font-size:.72em">${_Y}년</span> ${_b2} <span style="color:var(--muted);font-weight:400;font-size:.72em">종</span></span>`
+        +(_y8!=null?`<span style="display:inline-block;margin-left:.25em;font-size:.72em;vertical-align:.1em" class="${cls(_y8)}">${(_y8>=0?'+':'')+_y8.toFixed(0)}%</span>`:'')+`</span>`;
+      $('#k8s').innerHTML=`<span style="font-size:14px;color:var(--ink2)">대상 <b style="color:var(--ink)">${_ts.toLocaleString()}종</b> 중 전환율 <b style="color:var(--ink)">${(_b2/_ts*100).toFixed(1)}%</b> 달성.</span>`;
       $('#k8d').textContent=''; } }
   const wait=T.n-T.run;
   $('#w1').style.display=wait?'block':'none';
