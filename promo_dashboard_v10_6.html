@@ -1726,8 +1726,11 @@ document.addEventListener('click',e=>{const b=e.target.closest('button[data-so]'
   soSel=b.dataset.so; soPage();});
 /* Sell-out 연계 화면에는 프로그램 차원이 없다(재고표·셀아웃 원장에 프로그램 태그가 없음).
    고를 수는 있는데 아무것도 안 바뀌는 필터는 감추고, 고객이 속한 프로그램은 머리말에 적음. */
-function soFilterUI(pg){const on=(pg==='p5'||pg==='p6'||pg==='p9');   /* p9 설문: 프로그램 차원 없음 — 권역만 적용 */
-  $('#fProgWrap').style.display=on?'none':'';
+function soFilterUI(pg){const rep=(pg==='p7');   /* p7 월간 리포트: 권역·프로그램 필터 없이 전체 기준으로 고정 */
+  const on=(pg==='p5'||pg==='p6'||pg==='p9');   /* p9 설문: 프로그램 차원 없음 — 권역만 적용 */
+  $('#fRegion').parentElement.style.display=rep?'none':'';
+  $('#fProgWrap').style.display=(on||rep)?'none':'';
+  if(rep&&($('#fRegion').value!=='ALL'||$('#fProgram').value!=='ALL')){$('#fRegion').value='ALL';syncProg();$('#fProgram').value='ALL';draw();return;}
   if(on&&$('#fProgram').value!=='ALL'){$('#fProgram').value='ALL';draw();}
   }
 
