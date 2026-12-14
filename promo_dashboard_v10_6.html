@@ -898,13 +898,17 @@ function campBasis(c){
   if(g>0) return {kind:'sellin',lab:'Sell-in 성장 목표',t:g,r:c.a26||0,rate:(c.a26||0)/g*100,src:fx?('목표 '+fx.why):'전년 동기 ×1.2'};
   return {kind:'none',lab:c.noprev?'전년 미집계':'전년 없음 · 신규',t:0,r:c.a26||0,rate:null,src:''};
 }
-function p1Overview(){
-  const box=$('#p1Over'); if(!box) return;
-  const C=camps(), run=C.filter(c=>c.started);
-  if(!C.length){box.innerHTML='<div class="card"><div class="empty">해당 조건의 캠페인이 없음.</div></div>';return;}
-  const rateCls=v=>v==null?'':(v>=100?'up':(v>=50?'':'dn'));
-  const rateTx=v=>v==null?'<span class="sub3">–</span>':`<span class="${rateCls(v)}"><b>${v>999?'>999':v.toFixed(0)}%</b></span>`;
-  /* ── A. 참여 권역 ── */
+/* 대상 SKU 오더 전환율 — 캠페인 표(campTable)와 같은 규칙: MarketFit 은 MF 집계, sku_disp 의 'n / N종' 을 우선, 그다음 ord_sku/tgt_sku */
+function skuConv(c){
+  const rk=String(c.region||'')+'|'+String(c.program||'');
+  if(rk==='LATAM|CTR MarketFit Campaign'&&typeof MF!=='undefined'&&MF.tot&&MF.tot.n) return {ord:MF.tot.hit,tgt:MF.tot.n};
+  const m=/(\d[\d,]*)\s*\/\s*(\d[\d,]*)종/.exec(c.sku_disp||'');
+  if(m) return {ord:+m[1].replace(/,/g,''),tgt:+m[2].replace(/,/g,'')};
+  if(c.tgt_sku>0&&c.ord_sku!=null&&c.ord_sku<=c.tgt_sku) return {ord:c.ord_sku,tgt:c.tgt_sku};
+  return null;
+}
+function ovRegionsHTML(C){
+  const run=C.filter(c=>c.started);
   const by={}; C.forEach(c=>{(by[c.region]=by[c.region]||[]).push(c);});
   const regs=Object.keys(by).map(r=>{const cs=by[r], rn=cs.filter(c=>c.started);
     const cu=new Set(), cty=new Set(); let nc=0, custAll=true;
@@ -922,10 +926,41 @@ function p1Overview(){
       +`<div class="sub2">참여 고객 <b style="color:var(--ink)">${x.ncust.toLocaleString()}곳</b>${x.ncty?` · <b style="color:var(--ink)">${x.ncty}개국</b>`:''}</div>`
       +`<div class="sub2" style="font-size:11.5px;line-height:1.5">${x.progs.map(esc).join(' · ')||'<span class="sub3">시작 전</span>'}</div></div>`).join('')
     +`</div></div>`;
-  /* ── B. 집행 캠페인 · 효율 ── */
-  const rows=run.map(c=>{const b=campBasis(c); const cu=c.cost>0?c.cost/FX:0;
-    return {c,b,incr:(c.a25>0||c.noprev)?(c.a26||0)-(c.a25||0):null,romi:cu>0?(c.a26||0)/cu:null,cu};})
+  return h;
+}
+function ovRows(C){
+  return C.filter(c=>c.started).map(c=>{const b=campBasis(c); const cu=c.cost>0?c.cost/FX:0; const sk=skuConv(c);
+    return {c,b,incr:(c.a25>0||c.noprev)?(c.a26||0)-(c.a25||0):null,romi:cu>0?(c.a26||0)/cu:null,cu,sk,conv:sk&&sk.tgt>0?sk.ord/sk.tgt*100:null};})
     .sort((a,b)=>((b.b.rate==null?-1:b.b.rate)-(a.b.rate==null?-1:a.b.rate)));
+}
+/* 순위 카드 네 장 — 달성률 · 순증 오더 · 비용 대비 회수 · 대상 SKU 전환율 */
+function ovRankCards(rows){
+  const mkRank=(list,val,lab,sub)=>list.map(r=>({n:`${r.c.region} · ${r.c.program}${r.c.customer?' ('+r.c.customer.split(/[ ,]/)[0]+')':''}`,v:val(r),lab:lab(r),sub:sub(r),t:`${r.c.region} · ${r.c.program}`}));
+  const L1=rows.filter(r=>r.b.rate!=null).slice(0,8);
+  const L2=rows.filter(r=>r.incr!=null).sort((a,b)=>b.incr-a.incr).slice(0,8);
+  const L3=rows.filter(r=>r.romi!=null).sort((a,b)=>b.romi-a.romi).slice(0,8);
+  const L4=rows.filter(r=>r.conv!=null).sort((a,b)=>b.conv-a.conv).slice(0,8);
+  return {
+    rate:`<div class="card"><h3>달성률 상위</h3><p class="note">각 캠페인의 자기 목표 대비 실적. 100%를 넘으면 목표 달성. 막대는 300%에서 자름(전년 기저가 작은 캠페인은 비율이 크게 나옴).</p>${listBar(mkRank(L1,r=>Math.min(r.b.rate,300),r=>(r.b.rate>999?'>999':r.b.rate.toFixed(0))+'%',r=>fmtC(r.b.r)+' / '+fmtC(r.b.t)),r=>r.v>=100?'var(--good)':'var(--brand)','집계 가능한 캠페인이 없음.')}</div>`,
+    incr:`<div class="card"><h3>순증 오더 상위</h3><p class="note">연관 오더 당해 − 전년(USD). 전년이 없는 캠페인은 제외.</p>${listBar(mkRank(L2,r=>r.incr,r=>(r.incr>=0?'+':'-')+fmtC(Math.abs(r.incr)),r=>r.c.yoy!=null?fmtPC(r.c.yoy):'신규'),r=>r.v>=0?'var(--good)':'var(--brand)','전년이 있는 캠페인이 없음.')}</div>`,
+    romi:`<div class="card"><h3>비용 대비 회수 상위</h3><p class="note">연관 오더 ÷ 실집행 비용(USD). 비용이 기록된 캠페인만.</p>${listBar(mkRank(L3,r=>r.romi,r=>r.romi.toFixed(1)+'배',r=>'비용 '+fmtC(r.cu)),'var(--s1)','실집행 비용이 기록된 캠페인이 없음.')}</div>`,
+    conv:`<div class="card"><h3>대상 SKU 전환율 상위</h3><p class="note">캠페인 대상 품번 중 오더가 발생한 품번의 비율. 대상 품번이 정해진 캠페인만.</p>${listBar(mkRank(L4,r=>r.conv,r=>r.conv.toFixed(0)+'%',r=>`${r.sk.ord.toLocaleString()} / ${r.sk.tgt.toLocaleString()}종`),r=>r.v>=70?'var(--good)':(r.v>=30?'var(--brand)':'var(--s1)'),'대상 품번이 정해진 캠페인이 없음.')}</div>`};
+}
+/* 월간 리포트 상단용 — 참여 권역 + 순위 카드 2×2 (SKU 전환율 · 순증 → 달성률 · 회수) · 필터 없이 전 캠페인 */
+function ovMonthlyHTML(){
+  const C=(D.campaigns||[]); if(!C.length) return '';
+  const k=ovRankCards(ovRows(C));
+  return ovRegionsHTML(C)+`<div class="grid2">${k.conv}${k.incr}</div><div class="grid2">${k.rate}${k.romi}</div>`;
+}
+function p1Overview(){
+  const box=$('#p1Over'); if(!box) return;
+  const C=camps(), run=C.filter(c=>c.started);
+  if(!C.length){box.innerHTML='<div class="card"><div class="empty">해당 조건의 캠페인이 없음.</div></div>';return;}
+  const rateCls=v=>v==null?'':(v>=100?'up':(v>=50?'':'dn'));
+  const rateTx=v=>v==null?'<span class="sub3">–</span>':`<span class="${rateCls(v)}"><b>${v>999?'>999':v.toFixed(0)}%</b></span>`;
+  let h=ovRegionsHTML(C);
+  /* ── B. 집행 캠페인 · 효율 ── */
+  const rows=ovRows(C);
   const best=rows.find(r=>r.b.rate!=null);
   const cnt=rows.filter(r=>r.b.rate!=null).length, hit=rows.filter(r=>r.b.rate!=null&&r.b.rate>=100).length;
   h+=`<div class="card"><div class="chead"><div><h3>집행 캠페인 · 캠페인별 효율 <span class="sub3" style="font-weight:400;font-size:12px">· 달성률 높은 순 · 목표 달성 ${hit}/${cnt}개</span></h3>`
@@ -942,16 +977,9 @@ function p1Overview(){
         +`<td class="num">${r.incr==null?'<span class="sub3">–</span>':`<span class="${cls(r.incr)}"><b>${(r.incr>=0?'+':'-')+fmtC(Math.abs(r.incr))}</b></span>`}</td>`
         +`<td class="num" style="white-space:nowrap">${r.cu>0?`<span class="sub3">${fmtC(r.cu)}</span> → <b>${r.romi.toFixed(1)}배</b>`:'<span class="sub3">비용 없음</span>'}</td></tr>`;}).join('')
     +`</tbody></table></div></div>`;
-  /* ── C. 효율 상위 세 갈래 ── */
-  const mkRank=(list,val,lab,sub)=>list.map(r=>({n:`${r.c.region} · ${r.c.program}${r.c.customer?' ('+r.c.customer.split(/[ ,]/)[0]+')':''}`,v:val(r),lab:lab(r),sub:sub(r),t:`${r.c.region} · ${r.c.program}`}));
-  const L1=rows.filter(r=>r.b.rate!=null).slice(0,8);
-  const L2=rows.filter(r=>r.incr!=null).sort((a,b)=>b.incr-a.incr).slice(0,8);
-  const L3=rows.filter(r=>r.romi!=null).sort((a,b)=>b.romi-a.romi).slice(0,8);
-  h+=`<div class="grid3">`
-    +`<div class="card"><h3>달성률 상위</h3><p class="note">각 캠페인의 자기 목표 대비 실적. 100%를 넘으면 목표 달성. 막대는 300%에서 자름(전년 기저가 작은 캠페인은 비율이 크게 나옴).</p>${listBar(mkRank(L1,r=>Math.min(r.b.rate,300),r=>(r.b.rate>999?'>999':r.b.rate.toFixed(0))+'%',r=>fmtC(r.b.r)+' / '+fmtC(r.b.t)),r=>r.v>=100?'var(--good)':'var(--brand)','집계 가능한 캠페인이 없음.')}</div>`
-    +`<div class="card"><h3>순증 오더 상위</h3><p class="note">연관 오더 당해 − 전년(USD). 전년이 없는 캠페인은 제외.</p>${listBar(mkRank(L2,r=>r.incr,r=>(r.incr>=0?'+':'-')+fmtC(Math.abs(r.incr)),r=>r.c.yoy!=null?fmtPC(r.c.yoy):'신규'),r=>r.v>=0?'var(--good)':'var(--brand)','전년이 있는 캠페인이 없음.')}</div>`
-    +`<div class="card"><h3>비용 대비 회수 상위</h3><p class="note">연관 오더 ÷ 실집행 비용(USD). 비용이 기록된 캠페인만.</p>${listBar(mkRank(L3,r=>r.romi,r=>r.romi.toFixed(1)+'배',r=>'비용 '+fmtC(r.cu)),'var(--s1)','실집행 비용이 기록된 캠페인이 없음.')}</div>`
-    +`</div>`;
+  /* ── C. 효율 상위 ── */
+  const k=ovRankCards(rows);
+  h+=`<div class="grid2">${k.rate}${k.incr}</div><div class="grid2">${k.romi}${k.conv}</div>`;
   box.innerHTML=h;
 }
 
@@ -4726,6 +4754,7 @@ function octMonth(A){
         return {sub:`대상 고객 ${Object.keys(rg).length.toLocaleString()}곳`,
                 sub2:Object.entries(n).sort((x,y)=>y[1]-x[1]).map(([r,v])=>`${esc(r==='OCEANIA'?'OC':r)} <b>${v}</b>곳`).join(' · ')};})()}].filter(Boolean),'k8 k8one')
    +`<div style="margin:12px 0 0"></div>`
+   +ovMonthlyHTML()
    +campTable()
    +`</div>`;
 
