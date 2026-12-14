@@ -1014,6 +1014,7 @@ function ovCampMetricsHTML(C){
       const own=(b.kind==='mission'||b.kind==='sellout'||(b.kind==='sellin'&&fx))?b:null;
       return {c,n:`${c.region} · ${c.program}${c.customer?' ('+c.customer.split(/[ ,]/)[0]+')':''}`,
         a:[conv,ordc,own?own.rate:null],
+        raw:[sk&&sk.tgt>0?[sk.ord,sk.tgt]:null,g0>0?[c.a26||0,g0]:null,own?[own.r,own.t]:null],
         sub:[sk?`${sk.ord.toLocaleString()} / ${sk.tgt.toLocaleString()}종`:'',g0>0?`${fmtC(c.a26||0)} / ${fmtC(g0)}`:'',own?`${fmtC(own.r)} / ${fmtC(own.t)} · ${fx&&own.kind==='sellin'?'캠페인 자체 목표':own.lab}`:''],
         short:`${c.region==='OCEANIA'?'OC':c.region} ${(c.program||'').replace('Chinese Vehicle Promotion','중국차').replace('SteerStar 오더 미션','SteerStar').replace('SELL-OUT Promotion','Sell-out').replace('Strategic Partner Program','SPP').replace('Portfolio Expansion Program','Portfolio').replace('CTR MarketFit Campaign','MarketFit').replace('Mexico Awakening Campaign','Mexico').replace('Asian vehicle','아시아차').replace('European vehicle','유럽차')}${c.customer?' '+c.customer.split(/[ ,]/)[0]:''}`};})
     .filter(x=>x.a.some(v=>v!=null))
@@ -1043,13 +1044,27 @@ function ovCampMetricsHTML(C){
            +`<span class="small" style="white-space:nowrap;overflow:hidden;text-overflow:ellipsis">${esc(r.n)}</span>`
            +`<div class="dbar" style="overflow:visible"><div class="f" style="left:0;width:${w}%;background:${col}"></div><span class="l" style="${w>58?'right:calc('+(100-w)+'% + 5px);color:#fff':'left:calc('+w+'% + 5px)'}">${r.lab}</span></div>`
            +`<span class="small num muted" style="white-space:nowrap;font-size:11px;text-align:right">${esc(r.sub)}</span></div>`;}).join(''):'<div class="empty">해당 캠페인이 없음.</div>')+`</div>`;}).join('')+`</div>`;
-  const cell=(v,s)=>v==null?'<td class="num sub3">–</td>':`<td class="num" style="white-space:nowrap"><b class="${v>=100?'up':(v>=50?'':'dn')}">${v>999?'>999':v.toFixed(0)}%</b>${s?`<div class="sub3" style="font-size:10.5px">${esc(s)}</div>`:''}</td>`;
-  const tbl=`<div class="tblwrap" style="margin-top:8px"><table class="lts" style="font-size:11.5px"><thead><tr><th style="text-align:left">권역 · 캠페인</th><th>대상 SKU 오더 전환율</th><th>연관 오더 전환율</th><th>미션 달성률</th></tr></thead><tbody>`
-    +rows.map(x=>`<tr><td style="text-align:left;white-space:normal"><span class="sub3">${esc(x.c.region)}</span> <b>${esc(x.c.program)}</b>${x.c.customer?` <span class="sub3">${esc(x.c.customer.split(/[ ,]/)[0])}</span>`:''}</td>${cell(x.a[0],x.sub[0])}${cell(x.a[1],x.sub[1])}${cell(x.a[2],x.sub[2])}</tr>`).join('')
+  /* 전체 캠페인 — 프로그램(캠페인)별로 권역을 묶고, 묶음 머리줄에 합산 지표(분자·분모를 더해 다시 나눔)와 권역 비교 한 줄 */
+  const pct=v=>v>999?'>999%':v.toFixed(0)+'%';
+  const groups={}; rows.forEach(x=>{(groups[x.c.program]=groups[x.c.program]||[]).push(x);});
+  const GO=Object.keys(groups).sort((p,q)=>groups[q].length-groups[p].length||p.localeCompare(q));
+  const agg=(L,k)=>{const R=L.filter(x=>x.raw[k]); if(!R.length) return null; const a=R.reduce((t,x)=>t+x.raw[k][0],0), b=R.reduce((t,x)=>t+x.raw[k][1],0); return b>0?{v:a/b*100,a,b,n:R.length}:null;};
+  const fmtRaw=(k,a,b)=>k===0?`${Math.round(a).toLocaleString()} / ${Math.round(b).toLocaleString()}종`:`${fmtC(a)} / ${fmtC(b)}`;
+  const gInsight=L=>{ if(L.length<2) return ''; const parts=[];
+    [1,0,2].forEach(k=>{const R=L.filter(x=>x.a[k]!=null); if(R.length<2) return; R.sort((p,q)=>q.a[k]-p.a[k]);
+      const hi=R[0], lo=R[R.length-1]; parts.push(`${SER[k][0]} ${R.length}개 권역 중 <b>${esc(hi.c.region)} ${pct(hi.a[k])}</b> 최고 · <b>${esc(lo.c.region)} ${pct(lo.a[k])}</b> 최저${k===1?` (목표 달성 ${R.filter(x=>x.a[k]>=100).length}/${R.length}곳)`:''}`);});
+    return parts.join(' · ')+'.'; };
+  const cell=(v,s)=>v==null?'<td class="num sub3">–</td>':`<td class="num" style="white-space:nowrap"><b class="${v>=100?'up':(v>=50?'':'dn')}">${pct(v)}</b>${s?`<div class="sub3" style="font-size:10.5px">${esc(s)}</div>`:''}</td>`;
+  const tbl=`<div class="tblwrap" style="margin-top:8px"><table class="lts" style="font-size:11.5px"><thead><tr><th style="text-align:left">캠페인 · 권역</th><th>대상 SKU 오더 전환율</th><th>연관 오더 전환율</th><th>미션 달성률</th></tr></thead><tbody>`
+    +GO.map(p=>{const L=groups[p].slice().sort((x,y)=>RO.indexOf(x.c.region)-RO.indexOf(y.c.region)); const A=[0,1,2].map(k=>agg(L,k)); const ins=gInsight(L);
+      return `<tr style="background:var(--panel)"><td style="text-align:left;white-space:normal"><b style="font-size:12.5px">${esc(p)}</b> <span class="sub3">· ${L.length>1?L.length+'개 권역 합산':esc(L[0].c.region)+(L[0].c.customer?' · '+esc(L[0].c.customer.split(/[ ,]/)[0]):'')}</span>${ins?`<div class="sub3" style="font-size:11px;margin-top:2px;white-space:normal;line-height:1.45">${ins}</div>`:''}</td>`
+        +A.map((g,k)=>g?`<td class="num" style="white-space:nowrap;vertical-align:top"><b class="${g.v>=100?'up':(g.v>=50?'':'dn')}" style="font-size:12.5px">${pct(g.v)}</b><div class="sub3" style="font-size:10.5px">${esc(fmtRaw(k,g.a,g.b))}${L.length>1?` · ${g.n}개 권역`:''}</div></td>`:'<td class="num sub3" style="vertical-align:top">–</td>').join('')+`</tr>`
+        +(L.length>1?L.map(x=>`<tr><td style="text-align:left;white-space:normal;padding-left:22px"><span class="sub3">└</span> <b>${esc(x.c.region)}</b>${x.c.customer?` <span class="sub3">${esc(x.c.customer.split(/[ ,]/)[0])}</span>`:''}</td>${cell(x.a[0],x.sub[0])}${cell(x.a[1],x.sub[1])}${cell(x.a[2],x.sub[2])}</tr>`).join('')
+          :'');}).join('')
     +`</tbody></table></div>`;
   return `<div class="card"><div class="chead"><div><h3>캠페인별 세 지표 <span class="sub3" style="font-weight:400;font-size:12px">· 대상 SKU 오더 전환율 · 연관 오더 전환율 · 미션 달성률</span></h3>`
     +`<p class="note" style="margin:4px 0 0"><b>대상 SKU 오더 전환율</b> = 캠페인 대상 품번 중 오더가 난 품번 비율(대상 품번이 정해진 캠페인만). <b>연관 오더 전환율</b> = 캠페인 연관 오더 당해 ÷ Sell-in 성장 목표(전년 동기 ×1.2). <b>미션 달성률</b> = 캠페인이 따로 약속한 목표 대비 실적(SteerStar 오더 미션 · Sell-out 목표 · NA Lordco · 캠페인 자체 목표). 해당 기준이 없는 칸은 –. 막대는 300%에서 자름.</p></div></div>`
-    +cards+`<div class="sub3 cap" style="margin-top:12px"><b>전체 캠페인</b> <span style="font-weight:400">· 권역 순 · 각 칸 아래가 실제 모수</span></div>`+tbl+`</div>`;
+    +cards+`<div class="sub3 cap" style="margin-top:12px"><b>전체 캠페인 · 캠페인별 권역 묶음</b> <span style="font-weight:400">· 묶음 머리줄은 권역 합산(분자·분모를 더해 다시 나눔) · 각 칸 아래가 실제 모수</span></div>`+tbl+`</div>`;
 }
 function ovRegionsHTML(C){
   const run=C.filter(c=>c.started), regs=ovRegions(C);
