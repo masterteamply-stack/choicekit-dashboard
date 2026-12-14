@@ -197,8 +197,8 @@ th .up{color:#7be3b8}
 .sk3 .bwrap{height:11px;background:var(--track);border-radius:3px;overflow:hidden}
 .sk3 .bfill{height:100%;border-radius:3px}
 .sk3 .sv{text-align:right;font-variant-numeric:tabular-nums;color:var(--ink)}
-.brow{display:grid;grid-template-columns:max-content 1fr 150px;gap:10px;align-items:center;margin:7px 0;font-size:14px}
-.brow .nm{font-weight:600;color:var(--ink);white-space:nowrap}
+.brow{display:grid;grid-template-columns:180px 1fr 180px;gap:10px;align-items:center;margin:7px 0;font-size:14px}
+.brow .nm{font-weight:600;color:var(--ink);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .brow .bwrap{height:13px;background:var(--track);border-radius:3px;overflow:hidden}
 .brow .bfill{height:100%;border-radius:3px}
 @media(max-width:560px){.brow{grid-template-columns:80px 1fr;}.brow .small{grid-column:1/-1;text-align:right}}
@@ -2379,7 +2379,7 @@ function ssPage(){
   const missBars=ord.map(r=>`<div class="brow">
       <span class="nm" title="${esc(r.name)}">${esc(r.country)} <span class="sub3">${esc(r.name.split(/[ ,]/)[0])}</span></span>
       ${bar(r,r.got,r.tgt,'var(--o4)')}
-      <span class="small num"><b class="${ssDone(r)?'up':'dn'}">${r.rate.toFixed(0)}%</b>
+      <span class="small num" style="display:grid;grid-template-columns:52px 1fr;gap:8px;text-align:right;white-space:nowrap"><b class="${ssDone(r)?'up':'dn'}">${r.rate.toFixed(0)}%</b>
         <span class="sub3">${fmtC(r.got)} / ${fmtC(r.tgt)}</span></span></div>`).join('');
 
   const T1={title:'파트너별 오더 미션',csv:'steerstar_order_mission.csv',
