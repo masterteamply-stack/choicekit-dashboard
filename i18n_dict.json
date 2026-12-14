@@ -7826,5 +7826,9 @@
  "소셜미디어: Meta 광고관리자 ({1} ~ {2}), WhatsApp 채널 게시물 조회수 ({3}). 도달은 광고별 수치를 더한 값이라 같은 사람이 여러 번 들어감": [
   "Social media: Meta Ads Manager ({1} ~ {2}), WhatsApp channel post views ({3}). Reach is summed per ad, so the same person can be counted more than once",
   "Соцсети: Meta Ads Manager ({1} ~ {2}), просмотры публикаций в канале WhatsApp ({3}). Охват суммирован по объявлениям, один человек может учитываться несколько раз"
+ ],
+ ", {1}개사": [
+  ", {1} companies",
+  ", {1} компаний"
  ]
 }

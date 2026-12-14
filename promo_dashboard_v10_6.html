@@ -6235,7 +6235,7 @@ function cnStackChart(d,h){
 }
 /* 11월 중국차 캠페인 채널 성과 — 숫자는 여기 한 곳에서만 고침(타스온 발송결과 2026-12-08 다운로드 · 랜딩페이지 조회 12/10 누적 · 소셜 12/14 갱신 예정) */
 const CNCAMP={email:{CIS:{to:28,open:55.1,click:28.9,recv:25,opened:17,clicked:9},LATAM:{to:80,open:45.7,click:35.1,recv:74,opened:53,clicked:28},MENA:{to:49,open:64.9,click:39.6,recv:44,opened:37,clicked:19},
-  all:{to:157,recv:143,open:53.1,click:36.0,opened:107,clicked:56}},
+  all:{to:157,cos:88,recv:143,open:53.1,click:36.0,opened:107,clicked:56}},
  landing:{views:15125,from:'11/3',to:'12/10'},
  /* 소셜: Meta 광고관리자 2026-11-01~12-14 · WhatsApp 채널 게시물 조회수 12-11 · LinkedIn 은 수치가 나오면 reach/views 에 더하고 linkedin_due 를 false 로 */
  social:{reach:3626364,ads:12,views:6060284,views_meta:6059935,views_wa:349,wa_posts:11,clicks:11367,ctr:0.19,engage:103605,linkedin_due:true},
@@ -6255,7 +6255,7 @@ function cnChannelHTML(){
   const card=(lab,val,sub)=>`<div class="tile" style="min-width:0"><div class="lab">${lab}</div><div class="val">${val}</div><div class="sub2" style="line-height:1.45">${sub}</div></div>`;
   return `<div style="margin:22px 0 8px;border-left:6px solid var(--brand);padding:3px 0 3px 12px"><span style="font-size:19px;font-weight:800">캠페인 채널 성과 · 전 권역 합산</span> <span class="sub3" style="font-size:12px">· 소셜미디어는 채널별로 나누지 않고 합쳐서 표시</span></div>`
    +`<div class="kpis keq cn-ch5" style="margin-bottom:6px">`
-   +card('이메일 · 3개 권역 합계',`${E.to}명`,`발송 대상 (수신 ${E.recv}명)<br>오픈율 ${E.open}% · 클릭률 ${E.click.toFixed(1)}%<br>1회 이상 오픈 ${E.opened}명 · 클릭 ${E.clicked}명`)
+   +card('이메일 · 3개 권역 합계',`${E.to}명<span style="font-size:15px;color:var(--muted);font-weight:600">, ${E.cos}개사</span>`,`발송 대상 (수신 ${E.recv}명)<br>오픈율 ${E.open}% · 클릭률 ${E.click.toFixed(1)}%<br>1회 이상 오픈 ${E.opened}명 · 클릭 ${E.clicked}명`)
    +card('랜딩페이지 · 카탈로그 게시판',`${L.views.toLocaleString()}회`,`조회수 · ${L.from} 게시 이후 ${L.to}까지 누적<br>이메일 외 유입 포함`)
    +card('소셜미디어 · 도달',`${S.reach.toLocaleString()}명`,`Facebook · Instagram 광고 ${S.ads}건<br>광고별 도달 합산 (중복 포함)${S.linkedin_due?'<br>LinkedIn 업데이트 예정':''}`)
    +card('소셜미디어 · 노출(조회수)',`${S.views.toLocaleString()}회`,`Facebook · Instagram ${S.views_meta.toLocaleString()}<br>WhatsApp 채널 ${S.views_wa.toLocaleString()} (게시물 ${S.wa_posts}건)${S.linkedin_due?'<br>LinkedIn 업데이트 예정':''}`)
