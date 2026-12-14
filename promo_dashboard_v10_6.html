@@ -480,6 +480,8 @@ tfoot td.ocol{background:#15605a;color:#fff}
 
     <div class="p1part"><span class="p1no">2</span><span class="p1ti">프로모션 대상 품번</span><span class="p1de">MENA Portfolio Expansion Program · Shock Absorber + Brake Pad 오더 품번 전체</span></div>
     <div id="sabpBox"></div>
+    <!-- 프로그램 필터 = Chinese Vehicle Promotion 이면 위 내용을 숨기고 중국차 오더 리포트(p8 의 필터·본문)를 여기로 옮겨 보임 -->
+    <div id="cnHost"></div>
   </div>
 <!-- ══════════ P3 비용 · 회수 ══════════ -->
   <div class="page" id="p3">
@@ -2183,8 +2185,27 @@ function ssSvg(MS,W){
 /* ══════════ 10. 배선 ══════════ */
 function fill(id,vals,label){$('#'+id).innerHTML=`<option value="ALL">${label}</option>`
   +[...new Set(vals)].filter(Boolean).sort().map(v=>`<option>${esc(v)}</option>`).join('');}
+/* 캠페인 효과 탭 모드 — 프로그램이 Chinese Vehicle Promotion 이면 p1 의 다른 내용을 숨기고
+   중국차 오더 리포트(필터 바 + #cnBody)를 #cnHost 로 옮겨 통째로 보임. 상단 권역 필터는 리포트의 권역 필터에 맞춰 줌. */
+function cnMount(target){
+  const host=$('#cnHost'), p8=$('#p8'); if(!host||!p8) return;
+  const from=target===host?p8:host, to=target;
+  while(from.firstChild) to.appendChild(from.firstChild);
+}
+function p1Mode(){
+  const host=$('#cnHost'), p1=$('#p1'); if(!host||!p1) return;
+  const f=F(), cn=f.program==='Chinese Vehicle Promotion';
+  [...p1.children].forEach(el=>{ if(el!==host) el.style.display=cn?'none':''; });
+  if(!cn){ cnMount($('#p8')); return; }
+  cnMount(host);
+  const sr=$('#cnRegion');
+  if(sr){ if(typeof cnFillSelects==='function') cnFillSelects();
+    const v=[...sr.options].some(o=>o.value===f.region)?f.region:'ALL';
+    if(sr.value!==v){ sr.value=v; CN_CUST='ALL'; } }
+  cnOrderReport();
+}
 function draw(){
-  kpis(); campGrow(); tblMerged(); chartDid(); menaSummary(); sabpTable(); costRomi(); soPage(); ssPage(); asiaBox(); cisBox(); sepReport(); surveyPage();
+  p1Mode(); kpis(); campGrow(); tblMerged(); chartDid(); menaSummary(); sabpTable(); costRomi(); soPage(); ssPage(); asiaBox(); cisBox(); sepReport(); surveyPage();
 }
 
 /* ══════════ ASIA 참여 고객사 오더 (단일 소스: asia_choicekit.json) ══════════ */
@@ -6400,7 +6421,7 @@ function activateTab(b,sec){if(!b)return;
   $$('#nav button').forEach(x=>x.classList.toggle('on',x===b));
   $$('.page').forEach(p=>p.classList.toggle('on',p.id===b.dataset.pg));
   soFilterUI(b.dataset.pg);
-  if(b.dataset.pg==='p1'){campGrow();chartDid();} if(b.dataset.pg==='p5')soPage(); if(b.dataset.pg==='p6')ssPage(); if(b.dataset.pg==='p7')sepReport(); if(b.dataset.pg==='p8')cnOrderReport(); if(b.dataset.pg==='p9')surveyPage();
+  if(b.dataset.pg==='p1'){p1Mode();campGrow();chartDid();} if(b.dataset.pg==='p5')soPage(); if(b.dataset.pg==='p6')ssPage(); if(b.dataset.pg==='p7')sepReport(); if(b.dataset.pg==='p8'){cnMount($('#p8'));cnOrderReport();} if(b.dataset.pg==='p9')surveyPage();
   var _hh='#'+b.dataset.pg+(sec?(':'+sec):'');
   try{history.replaceState(null,'',_hh);}catch(e){location.hash=_hh.slice(1);}}
 $('#nav').addEventListener('click',e=>{
