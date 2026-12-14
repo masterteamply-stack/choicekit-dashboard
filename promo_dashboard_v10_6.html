@@ -1019,29 +1019,27 @@ function ovCampMetricsHTML(C){
     .filter(x=>x.a.some(v=>v!=null))
     .sort((p,q)=>(RO.indexOf(p.c.region)-RO.indexOf(q.c.region))||String(p.c.program).localeCompare(String(q.c.program)));
   if(!rows.length) return '';
-  const SER=[['대상 SKU 오더 전환율','var(--s1)'],['연관 오더 전환율','var(--brand)'],['미션 달성률','var(--good)']];
-  const CAP=300, W=Math.max(720,rows.length*84), H=282, ml=44, mr=8, mt=18, mb=66, gw=(W-ml-mr)/rows.length, bw=Math.min(16,(gw-12)/3);
-  const Y=v=>mt+(1-Math.max(0,Math.min(CAP,v))/CAP)*(H-mt-mb), y0=Y(0);
-  let g='';
-  [0,50,100,150,200,250,300].forEach(v=>{const y=Y(v); g+=`<line class="${v===100?'ax':'gl'}" x1="${ml}" x2="${W-mr}" y1="${y}" y2="${y}"${v===100?' style="stroke:var(--ink2);stroke-width:1.2;stroke-dasharray:4 3"':''}/><text class="tick" x="${ml-6}" y="${y+3.5}" text-anchor="end">${v}%</text>`;});
-  rows.forEach((x,i)=>{const cx=ml+gw*i+gw/2, x0=cx-(bw*3+4)/2;
-    x.a.forEach((v,k)=>{const bx=x0+k*(bw+2);
-      if(v==null){ g+=`<text class="tick" x="${bx+bw/2}" y="${y0-3}" text-anchor="middle" style="fill:var(--muted);font-size:9px">–</text>`; return; }
-      const y=Y(v), hh=Math.max(y0-y,1.5), clip=v>CAP;
-      g+=`<rect x="${bx}" y="${y}" width="${bw}" height="${hh}" rx="2" fill="${SER[k][1]}" opacity="0.9"><title>${esc(x.n)} · ${SER[k][0]} ${v>999?'>999':v.toFixed(1)}%${x.sub[k]?' · '+esc(x.sub[k]):''}</title></rect>`
-        +`<text class="tick" x="${bx+bw/2}" y="${y-3}" text-anchor="middle" style="font-weight:700;font-size:9.5px;fill:var(--ink)">${clip?'>'+CAP:Math.round(v)}%</text>`;});
-    const L=x.short.split(' ');   /* 권역 / 프로그램 / 고객 세 줄 */
-    g+=`<text class="tick" x="${cx}" y="${H-mb+13}" text-anchor="middle" style="font-weight:800;fill:var(--ink);font-size:10.5px">${esc(L[0])}</text>`
-      +`<text class="tick" x="${cx}" y="${H-mb+26}" text-anchor="middle" style="fill:var(--ink);font-size:10px">${esc(L[1]||'')}</text>`
-      +(L[2]?`<text class="tick" x="${cx}" y="${H-mb+38}" text-anchor="middle" style="fill:var(--ink2);font-size:9.5px">${esc(L.slice(2).join(' '))}</text>`:'');});
+  const SER=[['대상 SKU 오더 전환율','var(--s1)','오더가 난 대상 품번 / 대상 품번','대상 품번이 정해진 캠페인만'],
+             ['연관 오더 전환율','var(--brand)','연관 오더 당해 / 전년 동기 ×1.2','전년 동기가 있는 캠페인만'],
+             ['미션 달성률','var(--good)','실적 / 캠페인이 따로 약속한 목표','자기 미션이 있는 캠페인만']];
+  /* 지표별 상위 5 — 막대 길이는 지표값, 오른쪽에 실제 모수(분자 / 분모) */
+  const top5=k=>rows.filter(x=>x.a[k]!=null).sort((p,q)=>q.a[k]-p.a[k]).slice(0,5)
+    .map(x=>({n:x.short.replace(/ /,' · '),v:Math.min(x.a[k],300),lab:(x.a[k]>999?'>999':x.a[k].toFixed(0))+'%',sub:x.sub[k].replace(/ · .*$/,''),t:`${x.n} · ${SER[k][0]} ${x.a[k].toFixed(1)}% · ${x.sub[k]}`}));
+  const cards=`<div class="grid3" style="margin:6px 0 0">`+SER.map((s,k)=>{const L=top5(k), n=rows.filter(x=>x.a[k]!=null).length;
+    return `<div class="card" style="margin:0"><h3 style="font-size:14px"><i class="sw" style="background:${s[1]};display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:6px"></i>${esc(s[0])} 상위 5 <span class="sub3" style="font-weight:400;font-size:11.5px">· ${n}개 캠페인 중</span></h3>`
+      +`<p class="note" style="margin:2px 0 6px">${esc(s[2])} · ${esc(s[3])}. 오른쪽 숫자가 실제 모수(분자 / 분모).</p>`
+      +(L.length?L.map(r=>{const w=Math.max(2,Math.min(100,r.v/3)), col=r.v>=100?s[1]:'color-mix(in srgb,'+s[1]+' 55%,var(--card))';
+          return `<div class="lrow" style="grid-template-columns:minmax(0,1.15fr) minmax(70px,1fr) auto;gap:8px" title="${esc(r.t)}">`
+           +`<span class="small" style="white-space:nowrap;overflow:hidden;text-overflow:ellipsis">${esc(r.n)}</span>`
+           +`<div class="dbar" style="overflow:visible"><div class="f" style="left:0;width:${w}%;background:${col}"></div><span class="l" style="${w>58?'right:calc('+(100-w)+'% + 5px);color:#fff':'left:calc('+w+'% + 5px)'}">${r.lab}</span></div>`
+           +`<span class="small num muted" style="white-space:nowrap;font-size:11px">${esc(r.sub)}</span></div>`;}).join(''):'<div class="empty">해당 캠페인이 없음.</div>')+`</div>`;}).join('')+`</div>`;
   const cell=(v,s)=>v==null?'<td class="num sub3">–</td>':`<td class="num" style="white-space:nowrap"><b class="${v>=100?'up':(v>=50?'':'dn')}">${v>999?'>999':v.toFixed(0)}%</b>${s?`<div class="sub3" style="font-size:10.5px">${esc(s)}</div>`:''}</td>`;
   const tbl=`<div class="tblwrap" style="margin-top:8px"><table class="lts" style="font-size:11.5px"><thead><tr><th style="text-align:left">권역 · 캠페인</th><th>대상 SKU 오더 전환율</th><th>연관 오더 전환율</th><th>미션 달성률</th></tr></thead><tbody>`
     +rows.map(x=>`<tr><td style="text-align:left;white-space:normal"><span class="sub3">${esc(x.c.region)}</span> <b>${esc(x.c.program)}</b>${x.c.customer?` <span class="sub3">${esc(x.c.customer.split(/[ ,]/)[0])}</span>`:''}</td>${cell(x.a[0],x.sub[0])}${cell(x.a[1],x.sub[1])}${cell(x.a[2],x.sub[2])}</tr>`).join('')
     +`</tbody></table></div>`;
   return `<div class="card"><div class="chead"><div><h3>캠페인별 세 지표 <span class="sub3" style="font-weight:400;font-size:12px">· 대상 SKU 오더 전환율 · 연관 오더 전환율 · 미션 달성률</span></h3>`
-    +`<p class="note" style="margin:4px 0 0"><b>대상 SKU 오더 전환율</b> = 캠페인 대상 품번 중 오더가 난 품번 비율(대상 품번이 정해진 캠페인만). <b>연관 오더 전환율</b> = 캠페인 연관 오더 당해 ÷ Sell-in 성장 목표(전년 동기 ×1.2). <b>미션 달성률</b> = 캠페인이 따로 약속한 목표 대비 실적(SteerStar 오더 미션 · Sell-out 목표 · NA Lordco · 캠페인 자체 목표). 해당 기준이 없는 칸은 –. 막대는 300%에서 자름, 점선 = 100%.</p></div></div>`
-    +`<div class="legend" style="margin:4px 0 2px">${SER.map(s=>`<span><i class="sw" style="background:${s[1]}"></i>${s[0]}</span>`).join('')}</div>`
-    +`<div style="overflow-x:auto"><svg viewBox="0 0 ${W} ${H}" style="width:100%;min-width:${Math.min(W,1100)}px;height:auto;display:block">${g}</svg></div>`+tbl+`</div>`;
+    +`<p class="note" style="margin:4px 0 0"><b>대상 SKU 오더 전환율</b> = 캠페인 대상 품번 중 오더가 난 품번 비율(대상 품번이 정해진 캠페인만). <b>연관 오더 전환율</b> = 캠페인 연관 오더 당해 ÷ Sell-in 성장 목표(전년 동기 ×1.2). <b>미션 달성률</b> = 캠페인이 따로 약속한 목표 대비 실적(SteerStar 오더 미션 · Sell-out 목표 · NA Lordco · 캠페인 자체 목표). 해당 기준이 없는 칸은 –. 막대는 300%에서 자름.</p></div></div>`
+    +cards+`<div class="sub3 cap" style="margin-top:12px"><b>전체 캠페인</b> <span style="font-weight:400">· 권역 순 · 각 칸 아래가 실제 모수</span></div>`+tbl+`</div>`;
 }
 function ovRegionsHTML(C){
   const run=C.filter(c=>c.started), regs=ovRegions(C);

@@ -7866,5 +7866,25 @@
  "권역 · 캠페인": [
   "Region · Campaign",
   "Регион · Кампания"
+ ],
+ "대상 SKU 오더 전환율 상위 5": [
+  "Target-SKU order conversion · top 5",
+  "Конверсия целевых SKU · топ-5"
+ ],
+ "연관 오더 전환율 상위 5": [
+  "Related-order conversion · top 5",
+  "Конверсия связанных заказов · топ-5"
+ ],
+ "미션 달성률 상위 5": [
+  "Mission achievement · top 5",
+  "Выполнение миссии · топ-5"
+ ],
+ "{1}개 캠페인 중": [
+  "of {1} campaigns",
+  "из {1} кампаний"
+ ],
+ "권역 순 · 각 칸 아래가 실제 모수": [
+  "by region · actual numerator / denominator under each cell",
+  "по регионам · под каждой ячейкой фактические числитель / знаменатель"
  ]
 }
