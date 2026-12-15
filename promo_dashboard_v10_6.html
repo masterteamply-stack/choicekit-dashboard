@@ -445,10 +445,25 @@ tfoot td.ocol{background:#15605a;color:#fff}
   <!-- ══════════ P1 캠페인 효과 ══════════ -->
   <div class="page" id="p1">
     <!-- 흐름: ① 종합(전 권역을 합쳐 본 숫자) → ② 권역별 분석(권역 하나가 한 섹션). 권역별 내용은 ② 아래에만 둠. -->
-    <div class="p1part"><span class="p1no">1</span><span class="p1ti">상세 분석</span><span class="p1de">어느 권역이 얼마나 참여했고, 어떤 캠페인이 집행됐으며, 어느 캠페인의 효율이 가장 좋았나</span></div>
+    <div class="p1part notPf"><span class="p1no">1</span><span class="p1ti">상세 분석</span><span class="p1de">어느 권역이 얼마나 참여했고, 어떤 캠페인이 집행됐으며, 어느 캠페인의 효율이 가장 좋았나</span></div>
     <div class="warnbox" id="w1"></div>
     <!-- 월간 리포트와 같던 종합 타일 대신 권역 참여 현황 · 집행 캠페인 · 효율 순위 (function p1Overview) -->
-    <div id="p1Over"></div>
+    <div id="p1Over" class="notPf"></div>
+    <!-- 프로그램 = Portfolio Expansion Program 일 때는 2026-12-14 01:38 (commit 4a567c0) 구성으로 보임: 1 종합 타일 → 권역 비교 → 캠페인 효과 한눈에 → 종합 결과 · MENA → 2 프로모션 대상 품번 -->
+    <div class="p1part pfOnly"><span class="p1no">1</span><span class="p1ti">종합</span><span class="p1de">전 권역 · 전 캠페인을 합쳐 본 결과</span></div>
+    <div class="kpis k6 pfOnly">
+      <div class="tile hero"><div class="lab">연관 오더 (전년 → 당해)</div>
+        <div class="val" id="k1">–</div><div class="sub2" id="k1s"></div><div class="sub2" id="k1d"></div></div>
+      <div class="tile"><div class="lab">YoY</div><div class="val" id="k2">–</div><div class="sub2" id="k2s"></div></div>
+      <div class="tile"><div class="lab">집행 캠페인</div><div class="val" id="k5">–</div><div class="sub2" id="k5s"></div></div>
+      <div class="tile"><div class="lab">달성률 (연관 오더)</div><div class="val" id="k6">–</div><div class="sub2" id="k6s"></div>
+        <div class="meter"><i id="k6m" style="width:0%"></i></div>
+        <div class="sub2" id="k6d" style="margin-top:6px"></div></div>
+      <div class="tile" id="k7w"><div class="lab">참여 고객사 매출 (전년 → 당해)</div>
+        <div class="val" id="k7">–</div><div class="sub2" id="k7s"></div><div class="sub2" id="k7d"></div></div>
+      <div class="tile" id="k8w"><div class="lab">대상 SKU 오더 전환</div>
+        <div class="val" id="k8">–</div><div class="sub2" id="k8s"></div><div class="sub2" id="k8d"></div></div>
+    </div>
 
     <div class="card">
       <div class="chead"><div><h3>권역 비교 · 2026 CK PROMOTION 연관 오더</h3>
@@ -462,6 +477,9 @@ tfoot td.ocol{background:#15605a;color:#fff}
         <button class="btn" id="btnCsvM">CSV</button></div>
       <div class="scroll" id="tMerged"></div>
     </div>
+
+    <div class="p1sub pfOnly">종합 결과 · MENA Portfolio Expansion Program</div>
+    <div id="sumBox" class="pfOnly"></div>
 
     <div class="p1part"><span class="p1no">2</span><span class="p1ti">프로모션 대상 품번</span><span class="p1de">MENA Portfolio Expansion Program · Shock Absorber + Brake Pad 오더 품번 전체</span></div>
     <div id="sabpBox"></div>
@@ -2747,7 +2765,11 @@ function p1Mode(){
   const host=$('#cnHost'), p1=$('#p1'); if(!host||!p1) return;
   const f=F(), cn=f.program==='Chinese Vehicle Promotion';
   [...p1.children].forEach(el=>{ el.style.display=(el===host)===cn?'':'none'; });
-  if(!cn) return;
+  /* Portfolio Expansion Program 만 골랐을 때는 12-14 01:38 구성(종합 타일 + 종합 결과 · MENA)으로, 그 밖에는 상세 분석으로 */
+  if(!cn){ const pf=f.program==='Portfolio Expansion Program';
+    p1.querySelectorAll(':scope > .pfOnly').forEach(el=>{el.style.display=pf?'':'none';});
+    p1.querySelectorAll(':scope > .notPf').forEach(el=>{el.style.display=pf?'none':'';});
+    return; }
   const sr=$('#cnRegion');
   if(sr){ if(typeof cnFillSelects==='function') cnFillSelects();
     const v=[...sr.options].some(o=>o.value===f.region)?f.region:'ALL';
@@ -2755,7 +2777,7 @@ function p1Mode(){
   cnOrderReport();
 }
 function draw(){
-  p1Mode(); p1Overview(); kpis(); campGrow(); tblMerged(); chartDid(); sabpTable(); costRomi(); mkLedBox(); promatBox(); soPage(); ssPage(); asiaBox(); cisBox(); sepReport(); surveyPage();
+  p1Mode(); p1Overview(); kpis(); campGrow(); tblMerged(); chartDid(); menaSummary(); sabpTable(); costRomi(); mkLedBox(); promatBox(); soPage(); ssPage(); asiaBox(); cisBox(); sepReport(); surveyPage();
 }
 
 /* ══════════ ASIA 참여 고객사 오더 (단일 소스: asia_choicekit.json) ══════════ */
