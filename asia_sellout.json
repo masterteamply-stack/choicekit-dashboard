@@ -1,7 +1,7 @@
 {
  "_readme": "ASIA Sell-out 원자료(고객사별 월별). 값 수정 후 `python3 scripts/sync_asia_sellout.py` 한 번이면 promo_dashboard_v10_6.html 의 const AO 가 갱신됨.",
- "source_file": "2026_Choice_Kit_1204.xlsx",
- "asof": "2026-10",
+ "source_file": "CTR_Trade promotion_Nov_1214_updated.xlsx",
+ "asof": "2026-11",
  "months": [
   "2026-05",
   "2026-06",
@@ -58,10 +58,10 @@
     30758,
     28551,
     32280,
-    26672,
+    30611,
     0
    ],
-   "usd": 180131,
+   "usd": 184070,
    "last": "2026-10",
    "tgt": 246153.85,
    "si_tgt": 312021.0,
@@ -69,6 +69,33 @@
    "period": "2026.05.01~10.31",
    "code": "200464",
    "status": "Order to Earn POSM · Sales Champion Award · 자료 2026-10까지"
+  },
+  {
+   "k": "Chuan Lam",
+   "country": "필리핀",
+   "cur": "PHP",
+   "fx": 57.0,
+   "programs": [
+    "CTR Display & Visibility",
+    "Sales Champion Award"
+   ],
+   "m": [
+    0,
+    43105,
+    36898,
+    17237,
+    42954,
+    30693,
+    0
+   ],
+   "usd": 170887,
+   "last": "2026-10",
+   "tgt": 87719.3,
+   "si_tgt": 332551.65,
+   "si_act": 299620.9,
+   "period": "2026.06.01~10.31",
+   "code": "200241",
+   "status": "CTR Display & Visibility · Sales Champion Award · 자료 2026-10까지"
   },
   {
    "k": "GTA",
@@ -100,33 +127,6 @@
     "200770"
    ],
    "status": "Order to Earn POSM · Sales Champion Award · 자료 2026-10까지"
-  },
-  {
-   "k": "Chuan Lam",
-   "country": "필리핀",
-   "cur": "PHP",
-   "fx": 57.0,
-   "programs": [
-    "CTR Display & Visibility",
-    "Sales Champion Award"
-   ],
-   "m": [
-    0,
-    43105,
-    36898,
-    17237,
-    42954,
-    0,
-    0
-   ],
-   "usd": 140194,
-   "last": "2026-09",
-   "tgt": 87719.3,
-   "si_tgt": 332551.65,
-   "si_act": 299620.9,
-   "period": "2026.06.01~10.31",
-   "code": "200241",
-   "status": "CTR Display & Visibility · Sales Champion Award · 자료 2026-09까지"
   },
   {
    "k": "GP",
@@ -170,10 +170,10 @@
     8892,
     6017,
     4518,
-    3929,
+    6175,
     0
    ],
-   "usd": 31361,
+   "usd": 33607,
    "last": "2026-10",
    "tgt": 15797.79,
    "si_tgt": 35591.0,
@@ -223,16 +223,16 @@
     3982,
     2499,
     3919,
-    0
+    2914
    ],
-   "usd": 18357,
-   "last": "2026-10",
+   "usd": 21271,
+   "last": "2026-11",
    "tgt": 12307.69,
    "si_tgt": 107807.52,
    "si_act": 50698.56,
    "period": "2026.06.01~11.30",
    "code": "200264",
-   "status": "Long-Term Loyalty · 자료 2026-10까지"
+   "status": "Long-Term Loyalty · 자료 2026-11까지"
   },
   {
    "k": "Young Auto",

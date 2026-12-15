@@ -7779,30 +7779,6 @@
   "Social media · impressions (views)",
   "Соцсети · показы (просмотры)"
  ],
- "{1} 반영 예정": [
-  "Update on Dec 14",
-  "Обновление 14.12"
- ],
- "{1} 추가": [
-  "+ Dec 14 update",
-  "+ обновление 14.12"
- ],
- "Facebook·Instagram·LinkedIn 합산": [
-  "Facebook·Instagram·LinkedIn combined",
-  "Facebook·Instagram·LinkedIn суммарно"
- ],
- "(WhatsApp 도달은 채널 인사이트에서 확인)": [
-  "(WhatsApp reach: see channel insights)",
-  "(охват WhatsApp: см. аналитику канала)"
- ],
- "현재: WhatsApp 채널 중국차 게시물 {1}건 (MENA {2} · LATAM {3})": [
-  "Now: {1} Chinese-vehicle posts on WhatsApp channel (MENA {2} · LATAM {3})",
-  "Сейчас: {1} публикаций о китайских авто в канале WhatsApp (MENA {2} · LATAM {3})"
- ],
- "Facebook · Instagram · LinkedIn {1} 합산": [
-  "Facebook · Instagram · LinkedIn combined on {1}",
-  "Facebook · Instagram · LinkedIn суммарно {1}"
- ],
  "이메일: 타스온 발송결과 ({1} 다운로드) · CTR 내부 수신자 제외 · 오픈율 = 오픈 ÷ 수신 성공, 클릭률 = 클릭 ÷ 오픈 (전체 발송 합산, 타스온 기준과 동일) · 발송 대상 = 고유 이메일 주소 수": [
   "Email: TasOn send report (downloaded {1}) · CTR internal recipients excluded · open rate = opens ÷ delivered, click rate = clicks ÷ opens (all sends combined, same as TasOn) · recipients = unique email addresses",
   "Email: отчёт рассылки TasOn (загружен {1}) · без внутренних получателей CTR · открываемость = открытия ÷ доставлено, кликабельность = клики ÷ открытия (все рассылки вместе, как в TasOn) · получатели = уникальные адреса"
@@ -7814,6 +7790,102 @@
  "· 소셜미디어는 채널별로 나누지 않고 합쳐서 표시": [
   "· Social media shown combined, not by channel",
   "· Соцсети показаны суммарно, без разбивки по каналам"
+ ],
+ "Instagram 광고 {1}건": [
+  "Instagram ads: {1}",
+  "Instagram: {1} объявлений"
+ ],
+ "광고별 도달 합산 (중복 포함)": [
+  "Reach summed per ad (duplicates included)",
+  "Сумма охвата по объявлениям (с дублями)"
+ ],
+ "LinkedIn 업데이트 예정": [
+  "LinkedIn to be added",
+  "LinkedIn — позже"
+ ],
+ "WhatsApp 채널 {1} (게시물 {2}건)": [
+  "WhatsApp channel {1} ({2} posts)",
+  "Канал WhatsApp {1} ({2} публикаций)"
+ ],
+ "소셜미디어 · 반응": [
+  "Social media · engagement",
+  "Соцсети · реакции"
+ ],
+ "광고 클릭 (CTR {1})": [
+  "Ad clicks (CTR {1})",
+  "Клики по рекламе (CTR {1})"
+ ],
+ "게시물 참여 {1}회": [
+  "Post engagements {1}",
+  "Вовлечённость {1}"
+ ],
+ "Instagram 기준": [
+  "Instagram basis",
+  "Instagram (по данным)"
+ ],
+ "소셜미디어: Meta 광고관리자 ({1} ~ {2}), WhatsApp 채널 게시물 조회수 ({3}). 도달은 광고별 수치를 더한 값이라 같은 사람이 여러 번 들어감": [
+  "Social media: Meta Ads Manager ({1} ~ {2}), WhatsApp channel post views ({3}). Reach is summed per ad, so the same person can be counted more than once",
+  "Соцсети: Meta Ads Manager ({1} ~ {2}), просмотры публикаций в канале WhatsApp ({3}). Охват суммирован по объявлениям, один человек может учитываться несколько раз"
+ ],
+ ", {1}개사": [
+  ", {1} companies",
+  ", {1} компаний"
+ ],
+ "중 전환율": [
+  "— conversion",
+  "— конверсия"
+ ],
+ "달성.": [
+  "achieved.",
+  "достигнуто."
+ ],
+ "중복 {1}곳 제외": [
+  "{1} overlapping excluded",
+  "без {1} дублей"
+ ],
+ "권역마다 집행된 캠페인 수, 참여 고객사·국가 수, 캠페인 연관 오더(전년 → 당해)임. 고객사는 캠페인 간 중복을 뺀 수 — 중국차 프로모션은 고객 명단이 없어 오더 마스터의 중국차 오더 고객(실제 고객)과 대조해 다른 캠페인과 겹치는 곳을 뺐음.": [
+  "Per region: campaigns run, participating customers and countries, and campaign-related orders (prior year → current). Customers are counted net of overlap across campaigns — the Chinese Vehicle Promotion has no customer list, so its customers were matched against the order master's Chinese-vehicle order customers (real customers) and those also in other campaigns were removed.",
+  "По регионам: проведённые кампании, участвующие клиенты и страны, связанные с кампаниями заказы (прошлый год → текущий). Клиенты считаются без дублей между кампаниями — у акции по китайским автомобилям нет списка клиентов, поэтому её клиентов сверили с клиентами заказов на китайские автомобили из мастер-файла (реальные клиенты) и убрали тех, кто есть и в других кампаниях."
+ ],
+ "캠페인별 세 지표": [
+  "Three metrics by campaign",
+  "Три показателя по кампаниям"
+ ],
+ "대상 SKU 오더 전환율": [
+  "Target-SKU order conversion",
+  "Конверсия целевых SKU в заказы"
+ ],
+ "연관 오더 전환율": [
+  "Related-order conversion",
+  "Конверсия связанных заказов"
+ ],
+ "미션 달성률": [
+  "Mission achievement",
+  "Выполнение миссии"
+ ],
+ "권역 · 캠페인": [
+  "Region · Campaign",
+  "Регион · Кампания"
+ ],
+ "대상 SKU 오더 전환율 상위 5": [
+  "Target-SKU order conversion · top 5",
+  "Конверсия целевых SKU · топ-5"
+ ],
+ "연관 오더 전환율 상위 5": [
+  "Related-order conversion · top 5",
+  "Конверсия связанных заказов · топ-5"
+ ],
+ "미션 달성률 상위 5": [
+  "Mission achievement · top 5",
+  "Выполнение миссии · топ-5"
+ ],
+ "{1}개 캠페인 중": [
+  "of {1} campaigns",
+  "из {1} кампаний"
+ ],
+ "권역 순 · 각 칸 아래가 실제 모수": [
+  "by region · actual numerator / denominator under each cell",
+  "по регионам · под каждой ячейкой фактические числитель / знаменатель"
  ],
  "PLUSCAR · O{1}O 설문 (파라과이) — 직원 {2} · End-User {3}": [
   "PLUSCAR · O{1}O Survey (Paraguay) — Staff {2} · End-User {3}",
