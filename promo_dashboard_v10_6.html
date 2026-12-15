@@ -471,13 +471,16 @@ tfoot td.ocol{background:#15605a;color:#fff}
 <!-- ══════════ P3 비용 · 회수 ══════════ -->
   <div class="page" id="p3">
     <div class="warnbox" id="w3"></div>
-    <div class="grid2">
+    <div class="card"><h3>권역별 회수 배수</h3>
+      <p class="note">투자 비용 = 캠페인 실집행 + 캠페인 밖 권역 활동(전시회·SteerStar·홍보물·Customer Voice 등, 마케팅 비용 원장 배분분). 권역·고객사로 나눌 수 없는 공통 비용은 뺌.
+        캠페인 오더 = 권역 캠페인들의 연관 오더(대상 SKU · 캠페인 기간, 오더 마스터 B 기준 정가 USD) 합. <b>회수 배수 = 캠페인 오더 ÷ 투자 비용</b>, 순증 배수 = (당해 − 전년) ÷ 투자 비용. 마진율을 가정하지 않은 매출 기준임.
+        권역 매출은 같은 권역 전체 오더(1/1 ~ 기준일, B 기준)로, 캠페인 오더가 권역 매출에서 차지하는 비중과 매출 대비 마케팅 비용률을 같이 봄.</p>
+      <div class="scroll" id="romiBox"></div></div>
+    <div style="margin-top:14px">
       <div class="card"><h3>프로그램별 비용 (실집행 / 예상)</h3>
         <p class="note">진한 막대가 실집행, 연한 막대가 예상임. 건수는 활동 원장의 행 수로, 같은 활동이라도 국가·고객사가 다르면 따로 셈. 국가를 지정하지 않은 활동은 권역 공통으로 셈.<br>ASIA Sell-out 은 리워드 지급 기준표를 그대로 씀 — <b>예산과 실제 지급 리워드</b>이고, 건수는 참여 고객사 수임.</p>
         <div id="costBars"></div></div>
-      <div class="card"><h3>권역별 회수 배수</h3>
-        <p class="note">회수 배수 = <b>순증 오더 ÷ 실집행 비용</b> (둘 다 USD). 마진율을 가정하지 않은 <b>매출 기준</b> 배수임 — 1.0배면 쓴 돈만큼 오더가 늘었다는 뜻임. 순증 오더는 대조군 증감으로 보정한 값이며, 실집행 비용이 $10K 미만인 권역은 배수가 크게 흔들리므로 방향만 봐야 함.</p>
-        <div class="scroll" id="romiBox"></div></div>
+      
     </div>
     <div class="card" style="margin-top:14px"><h3>마케팅 집행 비용 배분</h3>
       <div id="mkLedBox"></div></div>
@@ -911,7 +914,7 @@ const PROMAT={src:'마컴 홍보물 예산 집행 내역 (2026-12-15 수령) · 
     const prog=c?c.program:'홍보물 지원 (캠페인 외)';
     D.activities.push({i:i++,region:it.rg,country:it.ct||it.rg,program:prog,cat:prog,product:'',scope:'',activity:'Promo Material',
       title:'홍보물 지원',customer:it.cust,code:it.code,name_resolved:true,status:'RELEASED',stage:'완료',sell:'',owner:it.owner,cur:'KRW',
-      start:it.d.length>7?it.d:it.d+'-01',end:it.d.length>7?it.d:it.d+'-01',sm:it.d.slice(0,7),exp:it.krw,act:it.krw,started:true,ended:true,so_t:0,so_r:0,promat:true});
+      start:it.d.length>7?it.d:it.d+'-01',end:it.d.length>7?it.d:it.d+'-01',sm:it.d.slice(0,7),exp:it.krw,act:it.krw,started:true,ended:true,so_t:0,so_r:0,promat:true,nocamp:!c});
     if(c){ c.cost=(c.cost||0)+it.krw; c.exp=(c.exp||0)+it.krw; c.promat=(c.promat||0)+it.krw; }
     const u=(D.customers||[]).find(x=>x.k===it.code); if(u){ u.cost=(u.cost||0)+it.krw; u.exp=(u.exp||0)+it.krw; }
     it.added=true;});
@@ -936,7 +939,7 @@ const MKCOST={"src":"마케팅 비용 원장 (실제 집행 + 임시 저장 전�
       const planned=base.some(a=>a.region===rg&&a.program===prog&&(a.exp||0)>0&&(!c||!c.customer||up(a.customer)===up(c.customer)));
       D.activities.push({i:i++,region:rg,country:rg,program:prog,cat:prog,product:'',scope:'',activity:'Ledger',title:o.t,customer:cust||'',code:code||'',
         name_resolved:true,status:o.s==='임시'?'PENDING':'RELEASED',stage:'완료',sell:'',owner:'',cur:'KRW',start:o.d,end:o.d,sm:o.d.slice(0,7),
-        exp:planned?0:k,act:k,started:true,ended:true,so_t:0,so_r:0,ledger:true});
+        exp:planned?0:k,act:k,started:true,ended:true,so_t:0,so_r:0,ledger:true,nocamp:!c});
       if(c){ c.cost=(c.cost||0)+k; c.exp=Math.max(c.exp||0,c.cost); c.ledger=(c.ledger||0)+k; }
       if(code){ const u=(D.customers||[]).find(x=>x.k===code); if(u) u.cost=(u.cost||0)+k; }
       o.res.push({rg,prog,cust,k,camp:c?c.program+(c.customer?' · '+c.customer:''):null});});});
@@ -1831,23 +1834,41 @@ function costRomi(){
       <div style="position:absolute;left:0;top:0;bottom:0;width:${r.exp/mx*100}%;background:var(--o2)"></div>
       <div style="position:absolute;left:0;top:0;bottom:0;width:${r.act/mx*100}%;background:var(--s1);border-radius:3px"></div></div></div>`).join('')
    ||'<div class="empty">해당 활동이 없음.</div>';
-  const rr=regRows().slice().sort((a,b)=>(b.cost/FX)-(a.cost/FX));
-  const TT=agg(camps()), tcu=TT.cost/FX;
-  $('#romiBox').innerHTML='<table><thead><tr><th class="nos">권역</th><th class="nos">실집행 (USD)</th><th class="nos">예상 (USD)</th>'
-   +'<th class="nos">순증 오더</th><th class="nos">회수 배수</th><th class="nos">셀아웃 목표 → 실적</th></tr></thead><tbody>'
-   /* 실집행 비용이 $10K 미만이면 배수가 몇 백 배로 튐 — 숫자는 남기되 신뢰도를 표시함. */
-   +(rr.map(r=>{const cu=r.cost/FX, mu=cu>0?r.incr/cu:null;
-      return `<tr><td class="b0">${r.k}</td>
-        <td class="num">${r.cost?fmtC(cu):'<span class="sub3">미기록</span>'}</td>
-        <td class="num sub3">${r.exp?fmtC(r.exp/FX):'–'}</td>
-        <td class="num"><span class="${cls(r.incr)}">${r.run?fmtC(r.incr):'–'}</span></td>
-        <td class="num">${mu==null?'<span class="sub3">산정 불가</span>'
-          :`<span class="${mu>=1?'up':'dn'}">${mu.toFixed(2)}배</span>${cu<10000?'<div class="sub3">비용 기저 작음</div>':''}`}</td>
-        <td class="num">${r.so_t?`${fmtC(r.so_t)} → ${fmtC(r.so_r)} <span class="sub3">(${(r.so_r/r.so_t*100).toFixed(0)}%)</span>`:'<span class="sub3">–</span>'}</td></tr>`;}).join('')
-     ||'<tr><td colspan="6" class="empty">해당 권역이 없음.</td></tr>')
-   +`</tbody><tfoot><tr><td>합계</td><td class="num">${fmtC(tcu)}</td><td class="num">${fmtC(TT.exp/FX)}</td>
-      <td class="num">${fmtC(TT.incr)}</td><td class="num">${tcu>0?(TT.incr/tcu).toFixed(2)+'배':'–'}</td>
-      <td class="num">${TT.so_t?`${fmtC(TT.so_t)} → ${fmtC(TT.so_r)}`:'–'}</td></tr></tfoot></table>`;
+  /* 권역별 회수 배수 — 투자 비용(캠페인 실집행 + 캠페인 밖 권역 활동) · 캠페인 오더 · 권역 매출 */
+  const fR=F(), RGOR=['CIS','LATAM','MENA','ASIA','KR','NA','EU','OCEANIA'];
+  const byR={}, nwR=k=>byR[k]=byR[k]||{k,cc:0,ext:0,a25:0,a26:0,n:0};
+  camps().forEach(c=>{const o=nwR(c.region); o.cc+=c.cost||0; if(c.started){o.a25+=c.a25||0;o.a26+=c.a26||0;o.n++;}});
+  if(fR.program==='ALL') A.filter(a=>a.nocamp&&(fR.region==='ALL'||rgA(a)===fR.region)).forEach(a=>{nwR(rgA(a)).ext+=a.act||0;});
+  const RSR=(typeof RSALES!=='undefined'&&RSALES.regions)||{};
+  const RR=Object.values(byR).map(r=>{const cost=(r.cc+r.ext)/FX, s=RSR[r.k]||null;
+    return Object.assign(r,{cost,s,mult:cost>0?r.a26/cost:null,net:cost>0?(r.a26-r.a25)/cost:null,
+      share:s&&s.a26>0?r.a26/s.a26*100:null,rate:s&&s.a26>0?cost/s.a26*100:null,
+      cy:r.a25>0?(r.a26-r.a25)/r.a25*100:null,sy:s&&s.a25>0?(s.a26-s.a25)/s.a25*100:null});})
+    .sort((a,b)=>b.cost-a.cost||RGOR.indexOf(a.k)-RGOR.indexOf(b.k));
+  const RT=RR.reduce((t,r)=>{t.cc+=r.cc;t.ext+=r.ext;t.cost+=r.cost;t.a25+=r.a25;t.a26+=r.a26;if(r.s){t.s25+=r.s.a25;t.s26+=r.s.a26;}return t;},{cc:0,ext:0,cost:0,a25:0,a26:0,s25:0,s26:0});
+  const yoR=v=>v==null?'<span class="sub3">–</span>':`<span class="${cls(v)}">${fmtPC(v)}</span>`;
+  const mxR=v=>v==null?'<span class="sub3">산정 불가</span>':`<b class="${v>=1?'up':'dn'}">${v.toFixed(1)}배</b>`;
+  const nxR=v=>v==null?'':`<div class="sub3">순증 ${v>=0?'':'-'}${Math.abs(v).toFixed(1)}배</div>`;
+  const rowR=(lab,r,s25,s26,tot)=>{const cy=r.a25>0?(r.a26-r.a25)/r.a25*100:null, sy=s25>0?(s26-s25)/s25*100:null;
+    const cost=r.cost, mult=cost>0?r.a26/cost:null, net=cost>0?(r.a26-r.a25)/cost:null;
+    return `<tr><td${tot?'':' class="b0"'} style="text-align:left">${lab}</td>`
+      +`<td class="num"><b>${cost>0?fmtC(cost):'<span class="sub3">–</span>'}</b><div class="sub3">캠페인 ${fmtC(r.cc/FX)} · 권역 활동 ${fmtC(r.ext/FX)}</div></td>`
+      +`<td class="num"><b>${fmtC(r.a26)}</b><div class="sub3">전년 ${fmtC(r.a25)} · ${cy==null?'–':fmtPC(cy)}</div></td>`
+      +`<td class="num">${mxR(mult)}${nxR(net)}</td>`
+      +`<td class="num">${s26?`<b>${fmtC(s26)}</b><div class="sub3">전년 ${fmtC(s25)} · ${sy==null?'–':fmtPC(sy)}</div>`:'<span class="sub3">–</span>'}</td>`
+      +`<td class="num">${s26?(r.a26/s26*100).toFixed(1)+'%':'–'}</td>`
+      +`<td class="num">${s26&&cost>0?(cost/s26*100).toFixed(2)+'%':'–'}</td>`
+      +`<td class="num">${cy!=null&&sy!=null?`<b class="${cy-sy>=0?'up':'dn'}">${cy-sy>=0?'+':''}${(cy-sy).toFixed(1)}%p</b>`:'<span class="sub3">–</span>'}</td></tr>`;};
+  $('#romiBox').innerHTML='<table style="font-size:13px"><thead><tr><th class="nos" style="text-align:left">권역</th><th class="nos">투자 비용 (USD)</th><th class="nos">캠페인 오더 (당해)</th>'
+   +'<th class="nos">회수 배수<div class="sub3" style="font-weight:400">오더 ÷ 비용</div></th><th class="nos">권역 매출 (당해)</th><th class="nos">캠페인 오더 비중<div class="sub3" style="font-weight:400">÷ 권역 매출</div></th>'
+   +'<th class="nos">마케팅 비용률<div class="sub3" style="font-weight:400">비용 ÷ 권역 매출</div></th><th class="nos">캠페인 성장 − 권역 성장</th></tr></thead><tbody>'
+   +(RR.map(r=>rowR(esc(r.k),r,r.s?r.s.a25:0,r.s?r.s.a26:0)).join('')||'<tr><td colspan="8" class="empty">해당 권역이 없음.</td></tr>')
+   +'</tbody><tfoot>'+rowR('합계',RT,RT.s25,RT.s26,true)+'</tfoot></table>'
+   +`<p class="note fn" style="margin-top:6px">※ 권역 매출은 ${esc((RSALES&&RSALES.basis)||'')} (기준일 ${esc((RSALES&&RSALES.cut)||'')}). 캠페인 오더는 캠페인별 기간·대상 SKU 기준이라 권역 매출과 구간이 완전히 같지는 않음. 캠페인 성장 − 권역 성장이 +면 캠페인 대상 오더가 권역 전체보다 더 늘었다는 뜻.</p>`;
+  const tcR=RT.cost, tmR=tcR>0?RT.a26/tcR:null;
+  $('#w3').innerHTML=tcR>0?`투자 비용 <b>${fmtC(tcR)}</b> (캠페인 ${fmtC(RT.cc/FX)} · 권역 활동 ${fmtC(RT.ext/FX)}) · 캠페인 오더 ${fmtC(RT.a26)} → 회수 배수 <b>${tmR.toFixed(1)}배</b>`
+      +(RT.s26?` · 권역 매출 ${fmtC(RT.s26)} 대비 캠페인 오더 ${(RT.a26/RT.s26*100).toFixed(1)}% · 마케팅 비용률 ${(tcR/RT.s26*100).toFixed(2)}%`:'')+`. 환율은 ${D.fx_note||'고정'}임.`
+    :`선택한 조건에 <b>실집행 비용 기록이 없음</b> — 회수 배수를 계산할 수 없음.`;
 }
 
 /* ══════════ 3+9. 권역별 · 캠페인 효과 (통합) ══════════ */
