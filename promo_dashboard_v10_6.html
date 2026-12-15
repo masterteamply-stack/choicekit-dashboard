@@ -478,7 +478,7 @@ tfoot td.ocol{background:#15605a;color:#fff}
       <div class="scroll" id="romiBox"></div></div>
     <div style="margin-top:14px">
       <div class="card"><h3>프로그램별 비용 (실집행 / 예상)</h3>
-        <p class="note">진한 막대가 실집행, 연한 막대가 예상임. 건수는 활동 원장의 행 수로, 같은 활동이라도 국가·고객사가 다르면 따로 셈. 국가를 지정하지 않은 활동은 권역 공통으로 셈.<br>ASIA Sell-out 은 리워드 지급 기준표를 그대로 씀 — <b>예산과 실제 지급 리워드</b>이고, 건수는 참여 고객사 수임.</p>
+        <p class="note">진한 막대가 실집행, 연한 막대가 예상임. 건수는 활동 원장의 행 수로, 같은 활동이라도 국가·고객사가 다르면 따로 셈. 국가를 지정하지 않은 활동은 권역 공통으로 셈.<br>ASIA 는 Sales Champion Award · Long-Term Loyalty · Order to Earn POSM · Display & Visibility 를 고객사가 섞어서 집행해 <b>ASIA Choice Kit 프로모션 한 캠페인</b>으로 묶음 — 고객사별로 프로모 지급·SteerStar 리워드로 나간 실집행 합계임.</p>
         <div id="costBars"></div></div>
       
     </div>
@@ -1827,22 +1827,18 @@ function promatBox(){
 function costRomi(){
   /* 국가는 활동 행의 country 를 모음. 그 값이 권역명과 같으면(CIS·LATAM) 특정 국가가 아니라
      권역 공통 활동이라는 뜻이라 따로 셈. */
-  const g={};actsF().forEach(a=>{const rg=rgA(a), k=rg+''+a.program;
-    const o=g[k]=g[k]||{exp:0,act:0,n:0,reg:rg,prog:a.program,ct:{},wide:0};
+  /* ASIA 는 Sales Champion Award · Long-Term Loyalty · Order to Earn POSM · Display & Visibility 를 고객사가 섞어서 집행해
+     프로그램별 비용을 나눌 수 없음(2026-12-15 사용자). 고객사별로 프로모 지급·SteerStar 리워드로 나간 금액(marketing.csv 실집행)을
+     'ASIA Choice Kit 프로모션' 한 캠페인으로 묶어 봄. 원장 배분분(SteerStar·Customer Voice 등)은 따로 둠. */
+  const ASIA_CK='ASIA Choice Kit 프로모션';
+  const g={};actsF().forEach(a=>{const rg=rgA(a), ck=rg==='ASIA'&&!a.ledger&&!a.promat, prog=ck?ASIA_CK:a.program, k=rg+''+prog;
+    const o=g[k]=g[k]||{exp:0,act:0,n:0,reg:rg,prog,ct:{},wide:0,cu:ck?{}:null};
     o.exp+=a.exp;o.act+=a.act;o.n++;
+    if(o.cu&&a.customer) o.cu[a.customer]=(o.cu[a.customer]||0)+(a.act||0);
     const c=String(a.country||'').trim();
     if(!c||c.toUpperCase()===rg) o.wide++; else o.ct[c]=(o.ct[c]||0)+1;});
-  /* ASIA Sell-out 은 리워드 지급 기준표(asia_sellout_programs.json)가 더 정확함.
-     marketing.csv 는 프로그램 이름이 '/' 로 붙어 있고 실집행이 예산과 같게 들어와,
-     실제 지급액($5,026)이 드러나지 않음. 그 행들을 프로그램 단위로 갈아끼움. */
-  if(typeof AP!=='undefined'&&(AP.groups||[]).length&&(F().region==='ALL'||F().region==='ASIA')){
-    Object.keys(g).forEach(k=>{ if(g[k].reg==='ASIA') delete g[k]; });
-    AP.groups.forEach(p=>{
-      const ct={}; AP.rows.filter(r=>r.p===p.p).forEach(r=>{ct[r.c]=(ct[r.c]||0)+1;});
-      g['ASIA|'+p.p]={exp:p.bud*FX, act:p.rew*FX, n:p.n, reg:'ASIA', prog:p.p, ct, wide:0, rew:true};});
-  }
-  const rows=Object.values(g).sort((a,b)=>b.exp-a.exp).slice(0,14);
-  const mx=Math.max(...rows.map(r=>r.exp),1);
+  const rows=Object.values(g).sort((a,b)=>Math.max(b.exp,b.act)-Math.max(a.exp,a.act)).slice(0,20);
+  const mx=Math.max(...rows.map(r=>Math.max(r.exp,r.act)),1);
   const ctLine=r=>{
     const cs=Object.entries(r.ct).sort((a,b)=>b[1]-a[1]||a[0].localeCompare(b[0])).map(x=>x[0]);
     const wide=r.wide?`<span class="sub3">권역 공통 ${r.wide}건</span>`:'';
@@ -1852,10 +1848,10 @@ function costRomi(){
     <div style="display:flex;justify-content:space-between;gap:10px;font-size:13px;margin-bottom:3px">
       <span><span class="pill rg" style="margin-right:6px">${esc(r.reg)}</span><b>${esc(r.prog)}</b></span>
       <span class="sub3" style="white-space:nowrap">${r.rew?`고객사 ${r.n}곳 · 지급 ${r.act?fmtC(r.act/FX):'없음'} / 예산 ${fmtC(r.exp/FX)}`:`활동 ${r.n}건 · ${r.act?fmtC(r.act/FX):'미기록'} / ${fmtC(r.exp/FX)}`}</span></div>
-    <div style="font-size:12.5px;color:var(--ink2);margin:0 0 5px 2px;line-height:1.45">${ctLine(r)}</div>
+    <div style="font-size:12.5px;color:var(--ink2);margin:0 0 5px 2px;line-height:1.45">${ctLine(r)}</div>${r.cu?`<div style="font-size:12.5px;color:var(--ink2);margin:0 0 5px 2px;line-height:1.5">고객사 ${Object.keys(r.cu).length}곳에 각각 지급 (프로모 지급·SteerStar 리워드) · Sales Champion Award · Long-Term Loyalty · Order to Earn POSM · Display & Visibility 통합<br><span class="sub3">${Object.entries(r.cu).sort((x,y)=>y[1]-x[1]).map(([k,v])=>esc(k.length>26?k.slice(0,26)+'…':k)+' '+fmtC(v/FX)).join(' · ')}</span></div>`:''}
     <div style="height:13px;background:var(--track);border-radius:3px;position:relative;overflow:hidden">
       <div style="position:absolute;left:0;top:0;bottom:0;width:${r.exp/mx*100}%;background:var(--o2)"></div>
-      <div style="position:absolute;left:0;top:0;bottom:0;width:${r.act/mx*100}%;background:var(--s1);border-radius:3px"></div></div></div>`).join('')
+      <div style="position:absolute;left:0;top:0;bottom:0;width:${Math.min(r.act/mx*100,100)}%;background:var(--s1);border-radius:3px"></div></div></div>`).join('')
    ||'<div class="empty">해당 활동이 없음.</div>';
   /* 권역별 회수 배수 — 투자 비용(캠페인 실집행 + 캠페인 밖 권역 활동) · 캠페인 오더 · 권역 매출 */
   const fR=F(), RGOR=['CIS','LATAM','MENA','ASIA','KR','NA','EU','OCEANIA'];
