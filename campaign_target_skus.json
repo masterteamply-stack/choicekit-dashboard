@@ -176,17 +176,12 @@
       "GV0574L",
       "GV0574R",
       "GV0595",
-      "GV1048L",
-      "GV1048R",
       "GV1080",
       "GV1087",
       "GV1088",
       "GV1090",
-      "GV1091",
-      "GV1094",
       "GV1098",
       "GV1128",
-      "GV1146",
       "PL0086",
       "PL0241",
       "PL0242",
@@ -214,7 +209,8 @@
       "KYRGYZSTAN",
       "TURKMENISTAN",
       "TAJIKISTAN"
-    ]
+    ],
+    "target_skus_src": "Asian Vehicle 대상 SKUs.xlsx (2026-12-15 · CTR NO. 133종)"
   },
   "Mexico Awakening Campaign": {
     "match_by": "customer",

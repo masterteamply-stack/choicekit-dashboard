@@ -24,7 +24,7 @@
   "NA": 139145,
   "ASIA": 41512
  },
- "tgt_sku": 6656,
+ "tgt_sku": 6654,
  "conv_sku": 361,
  "conv_rate": 5.4,
  "before": 2063183.48,
@@ -32,13 +32,13 @@
  "delta": -324929.18,
  "yoy": -15.7,
  "orders": 3626,
- "drop_amt": 656896,
- "drop_ords": 1948,
+ "drop_amt": 656073,
+ "drop_ords": 1943,
  "cls": {
   "증가": 137,
   "감소": 111,
   "신규": 130,
-  "미전환": 6286,
+  "미전환": 6284,
   "유지": 8,
   "이탈": 9
  },
@@ -402,7 +402,7 @@
    },
    {
     "sku": "GV1091",
-    "promo": "Asian vehicle",
+    "promo": "CTR MarketFit Campaign",
     "before": 172.0,
     "after": 0,
     "inc": -172.0,
@@ -680,12 +680,12 @@
   {
    "p": "Asian vehicle",
    "start": "2026-03-02",
-   "n": 133,
-   "conv": 130,
+   "n": 128,
+   "conv": 128,
    "new": 0,
-   "before": 1946013.56,
-   "after": 1554853.57,
-   "inc": -391159.99,
+   "before": 1945727.96,
+   "after": 1554819.07,
+   "inc": -390908.89,
    "yoy": -20.1,
    "region": [
     "CIS"
@@ -694,13 +694,13 @@
   {
    "p": "CTR MarketFit Campaign",
    "start": "2026-02-11",
-   "n": 16,
-   "conv": 10,
+   "n": 19,
+   "conv": 12,
    "new": 4,
-   "before": 22050.04,
-   "after": 49548.55,
-   "inc": 27498.51,
-   "yoy": 124.7,
+   "before": 22335.64,
+   "after": 49583.05,
+   "inc": 27247.41,
+   "yoy": 122.0,
    "region": [
     "LATAM"
    ]
@@ -8115,7 +8115,7 @@
   },
   {
    "sku": "GV1048L",
-   "promo": "Asian vehicle",
+   "promo": "CTR MarketFit Campaign",
    "model": "TOYOTA AURIS 2006-2012",
    "part": "BUSH",
    "region": "LATAM",
@@ -8129,7 +8129,7 @@
   },
   {
    "sku": "GV1048R",
-   "promo": "Asian vehicle",
+   "promo": "CTR MarketFit Campaign",
    "model": "TOYOTA PRIUS V 2015-2018",
    "part": "BUSH",
    "region": "LATAM",
@@ -8339,7 +8339,7 @@
   },
   {
    "sku": "GV1091",
-   "promo": "Asian vehicle",
+   "promo": "CTR MarketFit Campaign",
    "model": "",
    "part": "",
    "region": "",
@@ -8603,7 +8603,7 @@
   "cover_pct": 45.6,
   "note": "캠페인 태그가 붙은 오더에 실제로 등장한 품번(합집합). 대상 SKU 지정 캠페인은 전환된 품번, 전 품목 캠페인은 오더가 난 품번 전부."
  },
- "tgt_all": 7104,
+ "tgt_all": 7102,
  "conv_all": 474,
  "before_all": 3114682.25,
  "after_all": 2782267.91,
