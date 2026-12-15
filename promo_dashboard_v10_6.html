@@ -1713,8 +1713,7 @@ function menaSummary(){
     +`<p class="hint" style="margin:8px 0 0">신규 SKU 전환수 = 당해 캠페인 기간에 오더가 있고 전년 같은 기간에는 없던 품번 수(고객 행은 고객별, 합계·제품별은 품번 중복 제거). 오더 마스터 B 기준(법인 셀인·내부거래 제외) · 정가 USD.</p></div>`;
   /* 월별 오더 */
   const mm=(M.months||[]).filter(x=>x.a25||x.a26).concat(thru>M.last_month?[{m:thru,a25:0,a26:0,none:1}]:[]), nx=Math.max(...mm.map(x=>Math.max(x.a25,x.a26)),1);
-  h+=`<div><div class="sub3" style="margin:2px 0 4px"><b>월별 오더</b> · 2025 vs 2026</div>
-      <div class="legend"><span><i class="sw" style="background:var(--s1)"></i>2025</span><span><i class="sw" style="background:var(--brand)"></i>2026</span></div>
+  h+=`<div><div class="sub3" style="margin:2px 0 4px;display:flex;align-items:center;justify-content:space-between;gap:10px"><span><b>월별 오더</b> · 2025 vs 2026</span><span class="legend" style="margin:0;padding:0;font-size:12px;line-height:1"><span><i class="sw" style="background:var(--s1)"></i>2025</span><span><i class="sw" style="background:var(--brand)"></i>2026</span></span></div>
       <div class="tblwrap"><table class="lts" style="font-size:11.5px"><thead><tr><th>월</th><th>2025</th><th>2026</th><th>추이</th></tr></thead><tbody>`
     +mm.map(x=>`<tr><td style="text-align:left">${x.m}월${x.none?' <span class="sub3" style="font-size:10px">오더 없음</span>':''}</td>
         <td class="num sub3">${x.a25?ex(x.a25):'·'}</td><td class="num"><b>${x.a26?ex(x.a26):'·'}</b></td>
