@@ -6823,6 +6823,9 @@ function cnFmt(v){ if(!v) return '·'; v=Math.round(v);
   if(v>=1e6) return '$'+(v/1e6).toFixed(2)+'M';
   if(v>=1000) return '$'+(v/1000).toFixed(1)+'K';
   return '$'+v.toLocaleString(); }
+/* CTR 전체 오더 월별 (중국차 리포트 막대 위 추이선용) — 오더 마스터 2026 · 1~11월(11월은 ~11-26) · KV 중복 제외 · 법인 셀인오더 제외 · 정가 USD.
+   A = 실제 고객 + 내부거래(법인오더), B = 실제 고객만 · 권역은 sync_cn_master.py region_of 와 같은 규칙 (ALL 은 RUS 포함, CNM 전체 권역과 같은 범위). 2026-12-16 */
+const CTOT={"src":"Order_KV_2026_Master.xlsx","cut":"2026-11-26","A":{"ALL":[19248312,9662129,7950963,12777377,13460349,16491798,21071109,10783899,9954798,15141760,24445370],"CIS":[4865345,816636,921545,1100525,1445363,1509442,6862602,219526,704332,552499,1264347],"LATAM":[1229287,1515873,1493598,1077269,1719582,1390911,1212968,1162226,1196979,1260034,1236200],"MENA":[1265248,1339414,1009069,575280,861913,713459,1103295,1749528,1251188,1061515,1942561],"ASIA":[1954718,420894,751162,367494,619044,927468,276346,278000,1258708,918962,313294],"EU":[399736,583198,773851,2406631,1646885,2606229,2361118,2665385,549312,3165180,2695203],"NA":[300410,101223,371037,256904,334533,400221,403736,901302,565680,421930,1990624],"RUS":[9233568,4884891,2630701,6993274,6833030,8944069,8851044,3807931,4428599,7761640,15003141]},"B":{"ALL":[9814930,4438896,4850164,3978440,5571177,5714633,10293981,4736736,5354358,4278065,5248546],"CIS":[4865345,816636,921545,1100525,1445363,1509442,6862602,219526,704332,552499,1264347],"LATAM":[1229287,1515873,1493598,1077269,1719582,1390911,1212968,1162226,1196979,1260034,1236200],"MENA":[1265248,1339414,1009069,575280,861913,713459,1103295,1749528,1251188,1061515,1942561],"ASIA":[1954718,420894,750988,367494,619044,927468,276346,278000,1258708,918962,313294],"EU":[224082,275909,355679,646674,647139,823825,562046,805647,549312,106739,131399],"NA":[276249,70170,319284,211198,278136,349528,276723,521808,393838,378316,360745],"RUS":[0,0,0,0,0,0,0,0,0,0,0]}};
 let CN_INT=1, CN_CUST='ALL';                       /* 내부거래 포함(1)/미포함(0) · 기본 포함 · 고객사 */
 const CN_BASIS=()=>CN_INT?'A. 공장 기준 · 내부거래 포함':'B. 공장 기준 · 실제 고객만';
 const CN_RNAME={CIS:'CIS',LATAM:'LATAM (중남미)',MENA:'MENA (중동·아프리카)',ASIA:'ASIA (아시아·태평양)',EU:'EU (유럽)',NA:'NA (북미)',RUS:'RUS (러시아)'};
@@ -6864,19 +6867,31 @@ function cnMonthly(rows){
   const nNew=z(); Object.values(first).forEach(m=>nNew[m]++);
   return {M,a1,a2,a3,cOld,cNew,oOld,oNew,nNew,t1:tot(a1),t2:tot(a2),t3:tot(a3),n1:uni(s1),n2:uni(s2),n3:uni(s3)};
 }
+/* 전체 오더 추이선(보조선 · 연한 파란 점선) — 막대 영역 위에 겹침. 단위가 달라 실제 값 대신 '전체 오더 최고 달 = 막대 최고 높이의 90%'로 줄여 그림(모양·기울기만 비교).
+   점 위에 마우스를 올리면 실제 금액. 고객사를 고르면(전체 오더 자료가 고객사 단위로 없음) 그리지 않음. */
+function cnTotSeries(reg,M){ if(typeof CTOT==='undefined'||CN_CUST!=='ALL') return null; const S=(CTOT[CN_INT?'A':'B']||{})[reg]; if(!S) return null; return M.map(m=>S[+m-1]||0); }
+function cnTotOverlay(tot,mxBar,M){
+  const n=M.length, mt=Math.max(1,...tot), k=0.9*mxBar/mt, xc=i=>(i+0.5)/n*100, y=v=>100-v*k/mxBar*100;
+  return `<svg viewBox="0 0 100 100" preserveAspectRatio="none" style="position:absolute;left:0;right:0;top:0;bottom:0;width:100%;height:100%;pointer-events:none;overflow:visible">`
+   +`<polyline fill="none" points="${tot.map((v,i)=>`${xc(i)},${y(v)}`).join(' ')}" stroke="#93b4ec" stroke-width="1.6" stroke-dasharray="5 3" opacity="0.9" vector-effect="non-scaling-stroke" stroke-linejoin="round"/></svg>`
+   +tot.map((v,i)=>`<div title="CTR 전체 오더 ${+M[i]}월 ${cnFmt(v)}" style="position:absolute;left:calc(${xc(i)}% - 3px);top:calc(${y(v)}% - 3px);width:6px;height:6px;border-radius:50%;background:#93b4ec;border:1px solid #fff;pointer-events:auto"></div>`).join('');
+}
 /* 막대그래프 — 달마다 공용(회색)·전용(CTR 빨강) 두 조각을 쌓음 · 높이 = ① 커버 전체 */
-function cnStackChart(d,h){
+function cnStackChart(d,h,tot){
   const H=h||170, mx=Math.max(1,...d.M.map(m=>d.a1[m]));
   const seg=(v,col,lab)=>v>0?`<div title="${lab} ${cnFmt(v)}" style="height:${(v/mx*100).toFixed(2)}%;background:${col}"></div>`:'';
-  return `<div style="display:flex;gap:6px;align-items:stretch;margin:10px 0 2px">`
-   +d.M.map(m=>{const com=d.a1[m]-d.a2[m]; return `<div style="flex:1;min-width:0;text-align:center"><div style="font-size:10px;font-weight:700;color:var(--ink2);margin-bottom:2px">${d.a1[m]?cnFmt(d.a1[m]):''}</div>`
+  return `<div style="position:relative"><div style="display:flex;gap:6px;align-items:stretch;margin:10px 0 2px">`
+   +d.M.map(m=>{const com=d.a1[m]-d.a2[m]; return `<div style="flex:1;min-width:0;text-align:center"><div style="font-size:10px;font-weight:700;color:var(--ink2);height:14px;line-height:14px;margin-bottom:2px">${d.a1[m]?cnFmt(d.a1[m]):''}</div>`
      +`<div style="height:${H}px;display:flex;flex-direction:column-reverse;justify-content:flex-start;align-items:stretch;width:64%;margin:0 auto;border-bottom:1px solid var(--ring)">`
      +seg(com,'#c4c8cf','공용')+seg(d.a2[m],'var(--brand)','중국 전용')
      +`</div><div style="font-size:11px;margin-top:3px;color:${+m>=11?'var(--brand)':'var(--ink2)'};font-weight:${+m>=11?800:400}">${+m}월</div>`
-     +`<div style="font-size:10px;color:var(--brand);font-weight:700">${d.a2[m]?cnFmt(d.a2[m]):''}</div></div>`;}).join('')
-   +`</div><div class="sub3" style="font-size:11px;display:flex;gap:14px;flex-wrap:wrap;margin-top:6px">`
+     +`<div style="font-size:10px;color:var(--brand);font-weight:700">${d.a2[m]?cnFmt(d.a2[m]):''}</div>`
+     +`</div>`;}).join('')
+   +`</div>`+(tot?`<div style="position:absolute;left:0;right:0;top:${10+16}px;height:${H}px;pointer-events:none">${cnTotOverlay(tot,mx,d.M)}</div>`:'')+`</div>`
+   +`<div class="sub3" style="font-size:11px;display:flex;gap:14px;flex-wrap:wrap;margin-top:6px">`
    +[['#c4c8cf','공용 품번'],['var(--brand)','중국 전용 품번']].map(([c,l])=>`<span><i style="display:inline-block;width:10px;height:10px;background:${c};border-radius:2px;vertical-align:-1px;margin-right:4px"></i>${l}</span>`).join('')
-   +`<span>· 막대 높이 = ① 커버 전체 · 막대 아래 빨간 숫자 = ② 중국 전용</span></div>`;
+   +`<span>· 막대 높이 = ① 커버 전체 · 막대 아래 빨간 숫자 = ② 중국 전용</span>`
+   +(tot?`<span><i style="display:inline-block;width:14px;border-top:2px dashed #93b4ec;vertical-align:3px;margin-right:4px"></i>보조선 = CTR 전체 오더 추이 (같은 권역 · 전 품목 · 높이는 최고 달을 막대 최고의 90%에 맞춰 줄임, 점에 마우스를 올리면 실제 금액)</span>`:'')+`</div>`;
 }
 /* 11월 중국차 캠페인 채널 성과 — 숫자는 여기 한 곳에서만 고침(타스온 발송결과 2026-12-08 다운로드 · 랜딩페이지 조회 12/10 누적 · 소셜 12/14 갱신 예정) */
 const CNCAMP={email:{CIS:{to:28,open:55.1,click:28.9,recv:25,opened:17,clicked:9},LATAM:{to:80,open:45.7,click:35.1,recv:74,opened:53,clicked:28},MENA:{to:49,open:64.9,click:39.6,recv:44,opened:37,clicked:19},
@@ -6933,6 +6948,7 @@ function cnRegionTrend(reg){
   if(pA1>0&&iPre0>=0) svg+=`<line x1="${xc(iPre0)-100/n*0.45}" y1="${yv(pA1)}" x2="${xc(i11)+100/n*0.1}" y2="${yv(pA1)}" stroke="#475569" stroke-width="1.2" stroke-dasharray="4 3" vector-effect="non-scaling-stroke"/>`;
   if(showOnly) svg+=`<polyline fill="none" points="${M.map((m,i)=>`${xc(i)},${y2(d.a2[m])}`).join(' ')}" stroke="var(--brand)" stroke-width="2" vector-effect="non-scaling-stroke" stroke-linejoin="round"/>`;
   svg+=`</svg>`;
+  const totS=cnTotSeries(reg,M), totOv=totS?cnTotOverlay(totS,mx,M):'';
   const dots=showOnly?M.map((m,i)=>`<div style="position:absolute;left:calc(${xc(i)}% - 3px);top:calc(${y2(d.a2[m])}% - 3px);width:6px;height:6px;border-radius:50%;background:var(--brand);border:1.5px solid #fff"></div>`).join(''):'';
   const avgLab=pA1>0&&iPre0>=0?`<div style="position:absolute;left:calc(${xc(iPre0)-100/n*0.45}% + 2px);top:calc(${yv(pA1)}% - 13px);font-size:9px;color:#475569;white-space:nowrap">배포 전 월평균 ${cnFmt(pA1)}</div>`:'';
   const upBadge=upPct!=null?`<div style="position:absolute;left:calc(${xc(i11)}% - 30px);width:60px;top:calc(${yv(d.a1[M[i11]])}% - 30px);text-align:center;font-size:11px;font-weight:800;color:${upPct>=0?'#0d9488':'#dc2626'};line-height:1.1">${upPct>=0?'▲':'▼'} ${upPct>=0?'+':''}${upPct}%<div style="font-size:8.5px;font-weight:600;color:var(--ink2)">${cnFmt(d.a1[M[i11]])}</div></div>`:'';
@@ -6941,9 +6957,9 @@ function cnRegionTrend(reg){
    +M.map((m,i)=>{const com=d.a1[m]-d.a2[m], hide=i===i11&&upPct!=null; return `<div style="flex:1;min-width:0;text-align:center;height:100%;display:flex;flex-direction:column;justify-content:flex-end"><div style="font-size:9px;color:var(--ink2);white-space:nowrap">${d.a1[m]&&!hide?cnFmt(d.a1[m]):''}</div>`
      +`<div style="width:68%;margin:0 auto;height:${Math.max(2,d.a1[m]/mx*100).toFixed(1)}%;display:flex;flex-direction:column-reverse">`
      +(com>0?`<div style="flex:${com};background:${gC(m)}"></div>`:'')+(d.a2[m]>0?`<div style="flex:${d.a2[m]};background:${rC(m)}"></div>`:'')+`</div></div>`;}).join('')+`</div>`
-   +svg+dots+upBadge+onlyBadge+`</div>`
+   +svg+dots+totOv+upBadge+onlyBadge+`</div>`
    +`<div style="display:flex;gap:4px">`+M.map(m=>`<div style="flex:1;text-align:center;font-size:10px;line-height:1.2;font-weight:${+m>=ct?800:400};color:${+m>=ct?'var(--brand)':'var(--ink2)'}">${+m}월${+m===cat?'<br><span class="sub3" style="font-size:9px;white-space:nowrap">카탈로그</span>':+m===ct?'<br><span class="sub3" style="font-size:9px;white-space:nowrap">콘텐츠</span>':''}</div>`).join('')+`</div>`
-   +`<div class="sub3" style="font-size:10px;margin-top:4px"><i style="display:inline-block;width:9px;height:9px;background:#c4c8cf;vertical-align:-1px"></i> 공용 <i style="display:inline-block;width:9px;height:9px;background:var(--brand);vertical-align:-1px;margin-left:6px"></i> 중국 전용 <i style="display:inline-block;width:9px;height:9px;background:repeating-linear-gradient(135deg,#c4c8cf 0 2px,#eceef1 2px 4px);vertical-align:-1px;margin-left:6px"></i> 4월 = 카탈로그 배포 달(이전 오더)${showOnly?' · 빨간 선 = 전용 품번 월별 오더(오른쪽 눈금)':''} · 점선 = 배포 전 ${cat+1}~${ct-1}월 월평균 ${cnFmt(pA1)}</div>`;
+   +`<div class="sub3" style="font-size:10px;margin-top:4px"><i style="display:inline-block;width:9px;height:9px;background:#c4c8cf;vertical-align:-1px"></i> 공용 <i style="display:inline-block;width:9px;height:9px;background:var(--brand);vertical-align:-1px;margin-left:6px"></i> 중국 전용 <i style="display:inline-block;width:9px;height:9px;background:repeating-linear-gradient(135deg,#c4c8cf 0 2px,#eceef1 2px 4px);vertical-align:-1px;margin-left:6px"></i> 4월 = 카탈로그 배포 달(이전 오더)${showOnly?' · 빨간 선 = 전용 품번 월별 오더(오른쪽 눈금)':''}${totS?' · 연한 파란 점선 = 이 권역 CTR 전체 오더 추이(보조선 · 높이는 최고 달 = 막대 최고의 90%로 줄임, 점에 마우스를 올리면 실제 금액)':''} · 점선 = 배포 전 ${cat+1}~${ct-1}월 월평균 ${cnFmt(pA1)}</div>`;
   h+=`<div style="margin-top:auto">`+cnEmailBlock(reg)+`</div></div>`;
   return h;
 }
@@ -6967,7 +6983,7 @@ function cnOrderReport(){
    +`<tr style="background:color-mix(in srgb,#1d4ed8 6%,transparent)"><td style="text-align:left;font-weight:700;color:#1d4ed8;white-space:nowrap;padding-left:22px">↳ 신규 SKU 수 <span class="sub3" style="font-weight:400">(첫 오더 달)</span></td>`+M.map(m=>`<td class="num ${d.nNew[m]?'':'sub3'}" style="font-weight:700;color:#1d4ed8">${d.nNew[m]||'·'}</td>`).join('')+`<td class="num" style="background:var(--panel)"><b>${d.n3}개</b></td><td class="num sub3">–</td></tr>`
    +`</tbody></table></div>`
    +`<p class="note" style="margin:4px 0 0">신규 SKU 수는 품번마다 처음 오더가 난 달에 한 번만 셈. 전체 권역에서는 가장 먼저 오더한 권역의 달에 잡히므로, 권역별로 본 월별 숫자나 권역 합계와는 다를 수 있음(같은 품번이 CIS 6월·LATAM 8월에 처음 팔렸으면 전체에서는 6월 1개, LATAM 에서는 8월 1개).</p>`
-   +cnStackChart(d)+`</div>`;
+   +cnStackChart(d,0,cnTotSeries(reg,M))+`</div>`;
   /* 2 · 콘텐츠 배포 이후 권역 추이 */
   const trio=['CIS','LATAM','MENA'].filter(g=>reg==='ALL'||reg===g);
   if(trio.length){
