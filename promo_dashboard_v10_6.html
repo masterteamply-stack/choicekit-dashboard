@@ -1255,22 +1255,48 @@ function ovCampMetricsHTML(C){
     +`<p class="note" style="margin:4px 0 0"><b>대상 SKU 오더 전환율</b> = 캠페인 대상 품번 중 오더가 난 품번 비율(대상 품번이 정해진 캠페인만). <b>연관 오더 전환율</b> = 캠페인 연관 오더 당해 ÷ Sell-in 성장 목표(전년 동기 ×1.2). <b>미션 달성률</b> = 캠페인이 따로 약속한 목표 대비 실적(SteerStar 오더 미션 · Sell-out 목표 · NA Lordco · 캠페인 자체 목표). 해당 기준이 없는 칸은 –. 막대는 300%에서 자름.</p></div></div>`
     +cards+`<div class="sub3 cap" style="margin-top:12px"><b>전체 캠페인 · 캠페인별 권역 묶음</b> <span style="font-weight:400">· 묶음 머리줄은 권역 합산(분자·분모를 더해 다시 나눔) · 각 칸 아래가 실제 모수</span></div>`+tbl+`</div>`;
 }
+/* 캠페인 하나의 대표 성과 — 오더 금액이 아니라 캠페인이 노린 성과 하나 (2026-12-16 사용자 요청)
+   · SteerStar 오더 미션 → 미션 달성률 · Sell-out 목표가 있는 캠페인(ASIA Sell-out, NA Lordco) → Sell-out 목표 달성률
+   · 대상 품번이 정해진 캠페인(CIS 아시아차·유럽차, MENA Portfolio, LATAM MarketFit, 중국차) → 대상 품번 중 오더 전환 품번 수 + 전년 대비 오더 품번 증가
+   · 그 밖 → 오더 품번 수(전년 → 당해). 모든 캠페인에 연관 오더 전년 대비 증감률을 함께 표시. */
+function campKPI(c){
+  const b=campBasis(c), sk=skuConv(c), sh=campShort(c);
+  const skuTrend=(c.s25>0||c.s26>0)&&!(c.region==='LATAM'&&c.program==='CTR MarketFit Campaign')&&!/Chinese/.test(c.program||'')?`오더 품번 전년 ${c.s25.toLocaleString()} → 당해 <b style="color:var(--ink)">${c.s26.toLocaleString()}종</b>${c.s26-c.s25?` <b class="${cls(c.s26-c.s25)}">(${c.s26>c.s25?'+':''}${(c.s26-c.s25).toLocaleString()}종)</b>`:' (변동 없음)'}`:'';
+  if(b.kind==='mission') return {name:sh,big:`${b.rate.toFixed(0)}%`,bigLab:'미션 달성률',sub:`${fmtC(b.r)} / 목표 ${fmtC(b.t)}`,ord:3,t:b.src};
+  if(b.kind==='sellout') return {name:sh,big:`${b.rate.toFixed(0)}%`,bigLab:'Sell-out 목표 달성률',sub:`${fmtC(b.r)} / 목표 ${fmtC(b.t)}`+(skuTrend?'<br>'+skuTrend:''),ord:2,t:b.src};
+  /* Sell-out 이 타깃인데 금액 목표가 없는 LATAM Sell-out: PLUSCAR 프로모션 기간(8~10월) Sell-out 수량 전년 대비가 대표 성과 */
+  if(/SELL-OUT/i.test(c.program||'')&&c.region==='LATAM'&&typeof PLRPT!=='undefined'&&PLRPT.monthly){
+    const y=PLRPT.monthly.y, s26=y[2026].reduce((t,v)=>t+v,0), s25=y[2025].reduce((t,v)=>t+v,0), g=(s26-s25)/s25*100;
+    return {name:sh,big:`<span class="${cls(g)}">${fmtPC(g)}</span>`,bigLab:'Sell-out 수량 전년 대비',sub:`PLUSCAR 8~10월 Sell-out ${s25.toLocaleString()} → <b style="color:var(--ink)">${s26.toLocaleString()} pcs</b> · 금액 목표 없음<br>Super Repuestos Sell-out 자료 없음`,ord:2,t:'PLUSCAR 월별 Sell-out (PLRPT)'};
+  }
+  if(sk&&sk.tgt>0) return {name:sh,big:`${sk.ord.toLocaleString()}<span style="font-size:.62em;font-weight:600;color:var(--muted)"> / ${sk.tgt.toLocaleString()}종</span>`,bigLab:`대상 SKU 오더 전환 ${(sk.ord/sk.tgt*100).toFixed(0)}%`,sub:skuTrend,ord:4,t:'대상 품번 중 캠페인 기간에 오더가 난 품번'};
+  const n=c.s26||c.ord_sku||0;
+  if(n) return {name:sh,big:`${n.toLocaleString()}종`,bigLab:'오더 품번',sub:c.s26?skuTrend:'',ord:1,t:'캠페인 기간 오더 품번 수'};
+  return {name:sh,big:c.yoy!=null&&c.a25>0?fmtPC(c.yoy):'신규',bigLab:'연관 오더 전년 대비',sub:'',ord:0,t:''};
+}
+function campShort(c){
+  const p=(c.program||'').replace('Chinese Vehicle Promotion','중국차 프로모션').replace('SELL-OUT Promotion','Sell-out 프로모션').replace('Strategic Partner Program','Strategic Partner').replace('Asian vehicle','Asian Vehicle (아시아차)').replace('European vehicle','European Vehicle (유럽차)');
+  return p+(c.customer?' · '+c.customer.split(/[ ,]/)[0]:'');
+}
 function ovRegionsHTML(C){
   const run=C.filter(c=>c.started), regs=ovRegions(C);
   const totCust=regs.reduce((t,x)=>t+x.ncust,0), totCty=regs.reduce((t,x)=>t+x.ncty,0);
   let h=`<div class="card"><div class="chead"><div><h3>참여 권역 <span class="sub3" style="font-weight:400;font-size:12px">· ${regs.length}개 권역 · 집행 캠페인 ${run.length}/${C.length}개 · 참여 고객 ${totCust.toLocaleString()}곳 · ${totCty}개국</span></h3>`
-    +`<p class="note" style="margin:4px 0 0">권역마다 집행된 캠페인 수, 참여 고객사·국가 수, 캠페인 연관 오더(전년 → 당해)임. 고객사는 캠페인 간 중복을 뺀 수 — 중국차 프로모션은 고객 명단이 없어 오더 마스터의 중국차 오더 고객(실제 고객)과 대조해 다른 캠페인과 겹치는 곳을 뺐음.</p></div></div>`
+    +`<p class="note" style="margin:4px 0 0">권역마다 집행된 캠페인과 <b>캠페인별 대표 성과</b> — 대상 품번이 정해진 캠페인은 오더로 전환된 품번 수, SteerStar는 미션 달성률, Sell-out 목표가 있는 캠페인은 Sell-out 달성률 — 와 연관 오더 전년 대비 증감률임. 고객사는 캠페인 간 중복을 뺀 수 — 중국차 프로모션은 고객 명단이 없어 오더 마스터의 중국차 오더 고객(실제 고객)과 대조해 다른 캠페인과 겹치는 곳을 뺐음.</p></div></div>`
     +`<div class="kpis" style="grid-template-columns:repeat(${Math.min(regs.length,4)},minmax(0,1fr))">`
-    +regs.map(x=>`<div class="tile"><div class="lab" style="display:flex;justify-content:space-between;align-items:baseline"><b style="font-size:15px;color:var(--ink)">${esc(x.r)}</b><span>캠페인 <b style="color:var(--ink)">${x.rn.length}</b>/${x.cs.length}</span></div>`
-      +`<div class="val" style="font-size:clamp(15px,1.2vw,21px)"><span style="color:var(--muted)">${fmtC(x.a25)}</span> <span style="color:var(--muted);font-weight:400">→</span> ${fmtC(x.a26)}${x.y!=null?` <span class="${cls(x.y)}" style="font-size:.72em">${fmtPC(x.y)}</span>`:''}</div>`
-      +`<div class="sub2">참여 고객 <b style="color:var(--ink)">${x.ncust.toLocaleString()}곳</b>${x.ncty?` · <b style="color:var(--ink)">${x.ncty}개국</b>`:''}${x.dup?`<span class="sub3"> · 중복 ${x.dup}곳 제외</span>`:''}</div>`
-      +(()=>{const f=regFin(x), R=f.R; let h='';
-          if(R) h+=`<div class="sub2" style="margin-top:5px;padding-top:5px;border-top:1px dashed var(--ring)">권역 올해 매출 <b style="color:var(--ink)">${fmtC(R.a26)}</b>${f.ry!=null?` <span class="${cls(f.ry)}">${fmtPC(f.ry)}</span>`:''}<span class="sub3"> · 전년 동기 ${fmtC(R.a25)} · 고객 ${R.n26}곳</span></div>`;
-          if(f.n) h+=`<div class="sub2">참여 고객사 매출 <b style="color:var(--ink)">${fmtC(f.w)}</b>${f.wy!=null?` <span class="${cls(f.wy)}">${fmtPC(f.wy)}</span>`:''}<span class="sub3"> · 자료 있는 ${f.n}곳${f.wy!=null&&f.pn<f.n?` (증감은 두 해 다 있는 ${f.pn}곳)`:''}${R&&R.a26>0?` · 권역 매출의 ${(f.w/R.a26*100).toFixed(0)}%`:''}</span></div>`;
-          return h;})()
-      +`<div class="sub2" style="font-size:11.5px;line-height:1.5">${x.progs.map(esc).join(' · ')||'<span class="sub3">시작 전</span>'}</div></div>`).join('')
+    +regs.map(x=>`<div class="tile" style="display:flex;flex-direction:column"><div class="lab" style="display:flex;justify-content:space-between;align-items:baseline"><b style="font-size:15px;color:var(--ink)">${esc(x.r)}</b><span>캠페인 <b style="color:var(--ink)">${x.rn.length}</b>/${x.cs.length}</span></div>`
+      +`<div class="sub2" style="margin:2px 0 4px">참여 고객 <b style="color:var(--ink)">${x.ncust.toLocaleString()}곳</b>${x.ncty?` · <b style="color:var(--ink)">${x.ncty}개국</b>`:''}${x.dup?`<span class="sub3"> · 중복 ${x.dup}곳 제외</span>`:''}</div>`
+      +x.rn.slice().sort((p,q)=>campKPI(q).ord-campKPI(p).ord).map(c=>{const k=campKPI(c);
+        return `<div style="padding:7px 0 6px;border-top:1px solid var(--ring)" title="${esc(k.t)}">`
+          +`<div class="sub3" style="font-size:11.5px;font-weight:700;color:var(--ink2)">${esc(k.name)}</div>`
+          +`<div style="display:flex;align-items:baseline;gap:8px;flex-wrap:wrap;margin-top:1px"><span style="font-size:clamp(16px,1.25vw,21px);font-weight:800;color:var(--ink);letter-spacing:-.01em">${k.big}</span><span class="sub3" style="font-size:11px">${k.bigLab}</span></div>`
+          +(k.sub?`<div class="sub3" style="font-size:11px;line-height:1.45">${k.sub}</div>`:'')
+          +`<div class="sub3" style="font-size:11px;margin-top:1px">전년 대비 ${c.yoy!=null&&c.a25>0?`<b class="${cls(c.yoy)}">${fmtPC(c.yoy)}</b>`:'<b>신규</b>'}<span> · 연관 오더</span></div></div>`;}).join('')
+      +(()=>{const f=regFin(x), R=f.R;
+          return R?`<div class="sub3" style="margin-top:auto;padding-top:6px;border-top:1px dashed var(--ring);font-size:10.5px">권역 올해 매출 ${fmtC(R.a26)}${f.ry!=null?` <span class="${cls(f.ry)}">${fmtPC(f.ry)}</span>`:''} · 전년 동기 ${fmtC(R.a25)}</div>`:'';})()
+      +`</div>`).join('')
     +`</div>`
-    +((typeof RSALES!=='undefined')?`<p class="hint" style="margin:8px 0 0">권역 올해 매출 = 그 권역 전 고객의 전 품목 오더(캠페인 참여 여부와 무관) · 오더 마스터 ${esc(RSALES.basis)} · ~${esc(RSALES.cut)}. 우크라이나·조지아는 EU, 한국은 KR, 중동+아프리카는 MENA로 묶음. 러시아 제외. 참여 고객사 매출 = 초이스킷 캠페인 참여 고객사의 전 품목 매출(1~11월 · 전년은 같은 구간 · 매출 자료가 있는 고객만).</p>`:'')
+    +((typeof RSALES!=='undefined')?`<p class="hint" style="margin:8px 0 0">권역 올해 매출 = 그 권역 전 고객의 전 품목 오더(캠페인 참여 여부와 무관) · 오더 마스터 ${esc(RSALES.basis)} · ~${esc(RSALES.cut)}. 우크라이나·조지아는 EU, 한국은 KR, 중동+아프리카는 MENA로 묶음. 러시아 제외. 오더 품번 = 캠페인 기간 오더가 난 품번 수(전년은 같은 구간).</p>`:'')
     +`</div>`+ovCampMetricsHTML(C);   /* 권역별 세 지표 증감률(ovCorrHTML)은 2026-12-14 캠페인별 세 지표로 교체 */
   return h;
 }
