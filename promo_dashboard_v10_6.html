@@ -1278,6 +1278,8 @@ function campKPI(c){
 }
 /* 권역 타일 안 순서 (사용자 2026-12-16): 그 권역의 주 프로모션 → SteerStar 오더 미션 → 중국차 프로모션 */
 function campRank(c){ const p=c.program||''; return /Chinese/.test(p)?2:(/SteerStar/.test(p)?1:0); }
+/* 캠페인 참여 국가 수 — countries 목록, 없으면 loc 의 'N개국', 그것도 없으면 loc 이 있을 때 1 */
+function campCty(c){ const n=(c.countries||[]).length; if(n) return n; const m=/(\d+)개국/.exec(c.loc||''); return m?+m[1]:(c.loc?1:0); }
 function campShort(c){
   const p=(c.program||'').replace('Chinese Vehicle Promotion','중국차 프로모션').replace('SELL-OUT Promotion','Sell-out 프로모션').replace('Strategic Partner Program','Strategic Partner').replace('Asian vehicle','Asian Vehicle (아시아차)').replace('European vehicle','European Vehicle (유럽차)');
   return p+(c.customer?' · '+c.customer.split(/[ ,]/)[0]:'');
@@ -1292,7 +1294,7 @@ function ovRegionsHTML(C){
       +`<div class="sub2" style="margin:2px 0 4px">참여 고객 <b style="color:var(--ink)">${x.ncust.toLocaleString()}곳</b>${x.ncty?` · <b style="color:var(--ink)">${x.ncty}개국</b>`:''}${x.dup?`<span class="sub3"> · 중복 ${x.dup}곳 제외</span>`:''}</div>`
       +x.rn.slice().sort((p,q)=>campRank(p)-campRank(q)||campKPI(q).ord-campKPI(p).ord).map(c=>{const k=campKPI(c);
         return `<div style="padding:7px 0 6px;border-top:1px solid var(--ring)" title="${esc(k.t)}">`
-          +`<div class="sub3" style="font-size:13px;font-weight:700;color:var(--ink2)">${esc(k.name)}</div>`
+          +`<div class="sub3" style="font-size:13px;font-weight:700;color:var(--ink2)">${esc(k.name)}<span style="font-weight:500;color:var(--muted);font-size:12px"> · ${campCty(c)}개국 · 고객 ${(c.n_cust||0).toLocaleString()}곳</span></div>`
           +`<div style="display:flex;align-items:baseline;gap:8px;flex-wrap:wrap;margin-top:1px"><span style="font-size:clamp(21px,1.7vw,28px);font-weight:800;color:var(--brand);letter-spacing:-.01em">${k.big}</span><span class="sub3" style="font-size:12.5px">${k.bigLab}</span></div>`
           +(k.sub?`<div class="sub3" style="font-size:12.5px;line-height:1.5">${k.sub}</div>`:'')
           +`<div class="sub3" style="font-size:12.5px;margin-top:2px">전년 대비 ${c.yoy!=null&&c.a25>0?`<b style="${kTone(c.yoy)};font-size:14.5px">${fmtPC(c.yoy)}</b>`:'<b style="color:var(--brand)">신규</b>'}<span> · 연관 오더 ${fmtC(c.a25||0)} → <b style="color:var(--ink)">${fmtC(c.a26||0)}</b></span></div></div>`;}).join('')
