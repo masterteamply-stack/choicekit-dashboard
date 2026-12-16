@@ -1295,7 +1295,7 @@ function ovRegionsHTML(C){
           +`<div class="sub3" style="font-size:13px;font-weight:700;color:var(--ink2)">${esc(k.name)}</div>`
           +`<div style="display:flex;align-items:baseline;gap:8px;flex-wrap:wrap;margin-top:1px"><span style="font-size:clamp(21px,1.7vw,28px);font-weight:800;color:var(--brand);letter-spacing:-.01em">${k.big}</span><span class="sub3" style="font-size:12.5px">${k.bigLab}</span></div>`
           +(k.sub?`<div class="sub3" style="font-size:12.5px;line-height:1.5">${k.sub}</div>`:'')
-          +`<div class="sub3" style="font-size:12.5px;margin-top:2px">전년 대비 ${c.yoy!=null&&c.a25>0?`<b style="${kTone(c.yoy)};font-size:14.5px">${fmtPC(c.yoy)}</b>`:'<b style="color:var(--brand)">신규</b>'}<span> · 연관 오더</span></div></div>`;}).join('')
+          +`<div class="sub3" style="font-size:12.5px;margin-top:2px">전년 대비 ${c.yoy!=null&&c.a25>0?`<b style="${kTone(c.yoy)};font-size:14.5px">${fmtPC(c.yoy)}</b>`:'<b style="color:var(--brand)">신규</b>'}<span> · 연관 오더 ${fmtC(c.a25||0)} → <b style="color:var(--ink)">${fmtC(c.a26||0)}</b></span></div></div>`;}).join('')
       +(()=>{const f=regFin(x), R=f.R;
           return R?`<div class="sub3" style="margin-top:auto;padding-top:6px;border-top:1px dashed var(--ring);font-size:12px">권역 올해 매출 ${fmtC(R.a26)}${f.ry!=null?` <b style="${kTone(f.ry)}">${fmtPC(f.ry)}</b>`:''} · 전년 동기 ${fmtC(R.a25)}</div>`:'';})()
       +`</div>`).join('')
