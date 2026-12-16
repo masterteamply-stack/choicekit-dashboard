@@ -6955,6 +6955,23 @@ function cnChannelHTML(){
    +card('소셜미디어 · 반응',`${S.clicks.toLocaleString()}회`,`광고 클릭 (CTR ${S.ctr}%)<br>게시물 참여 ${S.engage.toLocaleString()}회<br>Facebook · Instagram 기준`)
    +`</div><p class="note sub3" style="font-size:11px;margin:0 0 2px">${CNCAMP.note_social}</p><p class="note sub3" style="font-size:11px;margin:0 0 4px">${CNCAMP.note}</p>`;
 }
+/* 11월 중국차 캠페인 뉴스레터 4종 — 썸네일은 원본 상단(헤더+첫 섹션) 900×860 을 잘라 씀 · 누르면 원본 전체 */
+const CNNEWS=[
+ {img:'nl1',no:'01',title:'Trusted Asian Vehicle Specialist',sub:'OE 공급 11개사 · 308 SKU · 28개 브랜드'},
+ {img:'nl2',no:'02',title:'Chinese models Covered by CTR',sub:'MENA · Top 10 차종별 CTR 품번 66종'},
+ {img:'nl3',no:'03',title:'Full Coverage for Top Chinese Models by 2028',sub:'개발 로드맵 · Design → Validation → Supply'},
+ {img:'nl4',no:'04',title:'See a Chinese car? Check CTR First.',sub:'OE · AM · Today · Next 요약'}];
+function cnNewsHTML(){
+  const base='images/cn_newsletter/';
+  return `<div style="margin:22px 0 8px;border-left:6px solid var(--brand);padding:3px 0 3px 12px"><span style="font-size:19px;font-weight:800">배포 뉴스레터</span> <span class="sub3" style="font-size:12px">· ${CNNEWS.length}종 · 이미지를 누르면 원본 전체가 열림</span></div>`
+   +`<div style="display:grid;grid-template-columns:repeat(${CNNEWS.length},minmax(0,1fr));gap:12px;margin-bottom:6px">`
+   +CNNEWS.map(n=>`<a href="${base}${n.img}.jpg" target="_blank" rel="noopener" class="card" style="display:block;padding:0;overflow:hidden;min-width:0;text-decoration:none;color:inherit">`
+     +`<div style="position:relative;aspect-ratio:900/860;background:#111"><img src="${base}${n.img}_thumb.jpg" alt="${esc(n.title)}" loading="lazy" style="width:100%;height:100%;object-fit:cover;object-position:top;display:block">`
+     +`<div style="position:absolute;left:0;right:0;bottom:0;height:22%;background:linear-gradient(to bottom,rgba(17,19,24,0),rgba(17,19,24,.92))"></div>`
+     +`<span style="position:absolute;right:10px;bottom:8px;font-size:11px;font-weight:700;color:#fff;background:rgba(0,0,0,.45);border-radius:10px;padding:2px 9px">원본 보기 ↗</span></div>`
+     +`<div style="padding:9px 12px 11px"><div style="font-size:11px;font-weight:800;color:var(--brand)">NEWSLETTER ${n.no}</div><div style="font-size:14px;font-weight:800;line-height:1.3;margin-top:2px">${esc(n.title)}</div><div class="sub3" style="font-size:11.5px;margin-top:3px">${esc(n.sub)}</div></div></a>`).join('')
+   +`</div>`;
+}
 /* 콘텐츠 배포 전후 권역 추이 — 한 줄에 세 권역 · 4월 카탈로그부터 11월까지 · 전체(①)로 그래프, 표에는 전체·전용 */
 function cnRegionTrend(reg){
   const ri=CNM.regions.indexOf(reg), ct=CNM.content_m[reg]||11, cat=CNM.catalog_m||4;
@@ -7023,7 +7040,7 @@ function cnOrderReport(){
     h+=`<div style="margin:26px 0 8px;border-left:6px solid var(--brand);padding:3px 0 3px 12px"><span style="font-size:19px;font-weight:800">콘텐츠 배포 이후 오더 추이</span> <span class="sub3" style="font-size:12px">· 4월 카탈로그 1차 배포 → 11월 CIS·LATAM·MENA 콘텐츠 배포 · ${CN_BASIS()}</span></div>`;
     h+=`<div style="display:grid;grid-template-columns:repeat(${trio.length},minmax(0,1fr));gap:12px">`+trio.map(cnRegionTrend).join('')+`</div>`
      +`<p class="note sub3" style="margin:6px 0 0;font-size:11px">4월 카탈로그 배포 달(빗금)부터 11월까지 · 막대 높이 = ① 커버 전체(공용 회색 + 전용 빨강) · 배포 전 월평균 = 5~10월 · 1~3월은 위 월별 비교표에서 봄.</p>`
-     +cnChannelHTML();
+     +cnChannelHTML()+cnNewsHTML();
   }
   /* 3 · 오더 분석 */
   const geoAll=reg==='ALL', geoLabel=geoAll?'권역':'국가';
