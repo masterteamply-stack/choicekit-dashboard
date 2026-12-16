@@ -1280,6 +1280,21 @@ function campKPI(c){
 function campRank(c){ const p=c.program||''; return /Chinese/.test(p)?2:(/SteerStar/.test(p)?1:0); }
 /* 캠페인 참여 국가 수 — countries 목록, 없으면 loc 의 'N개국', 그것도 없으면 loc 이 있을 때 1 */
 function campCty(c){ const n=(c.countries||[]).length; if(n) return n; const m=/(\d+)개국/.exec(c.loc||''); return m?+m[1]:(c.loc?1:0); }
+/* 전년 대비 하락 캠페인의 원인 코멘트 (사용자 2026-12-16) — 감소를 끌어낸 상위 고객사 vs 나머지 고객사.
+   top = 감소 폭 큰 순으로, 합이 캠페인 전체 감소를 넘을 때까지(최대 3곳). rest = 나머지 고객사 합 · 증가 고객 수 · 새로 오더한 고객 · 새 품번(고객별 '전년에 안 사고 올해 산 품번' 합).
+   CIS 아시아차 = CNEW(캠페인 대상 133종 · 03-02~11-26), 중국차 = 오더 마스터 B · 중국차 커버 448 BOM · 5~11월 고객사별(타일 금액과 1~2% 차이 있음).
+   why 는 사용자가 준 해석. 재생성 스크립트 없음 — 마스터 CSV 로 다시 셈. */
+const DECL={"CIS|Asian vehicle":{"top":[["PHAETON KZ LLP",651553,311726],["ROSSKO KZ",264552,154268]],"t25":916105,"t26":465994,"dd":-370958,"n":14,"r25":1007249,"r26":1086402,"up":7,"newc":["KULAN OIL"],"newsku":386,"newskuN":13,"why":"전년 대량 입고분이 소진되지 않아 재구매로 이어지지 않음","basis":"고객사별 캠페인 대상 133종 오더 · 03-02~11-26 · 오더 마스터 B"},"LATAM|Chinese Vehicle Promotion":{"top":[["RP INTERNATIONAL GROUP INC",64428,15561]],"t25":64428,"t26":15561,"dd":-41295,"n":43,"r25":390706,"r26":398278,"up":23,"newc":["Super Repuestos Honduras S.A. de C.V.","IMPRESSA S.A. de C.V.","UNIKO REPUESTO","ANTONIO CASTILLO","RENUSA","SELVIR IMPORTACIONES","RIDABX S.R.L.","Rios repuestos RG S.A.","SUISEI LTDA.","Grupo IS, S.A. (Autonova)","RURAL SANTA FE S.A.I.C.A."],"newsku":273,"newskuN":33,"why":"","basis":"중국차 커버 448 BOM · 고객사별 5~11월(~11-26) · 오더 마스터 B"},"MENA|Chinese Vehicle Promotion":{"top":[["AL BADEL ALJADEED COMPANY",18665,0],["EMERALD SPARE PARTS",28537,15981],["ARWANI MOTOR PARTS",12297,2954]],"t25":59500,"t26":18935,"dd":-35687,"n":24,"r25":219507,"r26":224385,"up":11,"newc":["AL ZAIM UNITED CO.,LTD","AUTO LUBUMBASHI","HAMADA-M5"],"newsku":84,"newskuN":16,"why":"","basis":"중국차 커버 448 BOM · 고객사별 5~11월(~11-26) · 오더 마스터 B"},"NA|Chinese Vehicle Promotion":{"top":[["WORLDWIDE PARTS & ACCESSORIES CO",77846,36803]],"t25":77846,"t26":36803,"dd":-17974,"n":7,"r25":31534,"r26":54604,"up":5,"newc":[],"newsku":8,"newskuN":3,"why":"","basis":"중국차 커버 448 BOM · 고객사별 5~11월(~11-26) · 오더 마스터 B"},"NA|Strategic Partner Program":{"single":true,"why":"셀인은 줄었지만 Sell-out은 목표의 144%로 판매는 이어짐"}};
+function declHTML(c){
+  const o=DECL[c.region+'|'+c.program]; if(!o||!(c.yoy<0)) return '';
+  const nm=x=>{const w=String(x).split(/[ ,(]+/).filter(Boolean); return esc(w[0].length<=3&&w[1]?w[0]+' '+w[1]:w[0]);}, dd=(c.a26||0)-(c.a25||0);
+  let t;
+  if(o.single) t=`▸ ${esc(o.why)}.`;
+  else { const g=o.r25>0?(o.r26-o.r25)/o.r25*100:null, td=o.t26-o.t25;
+    t=`▸ 상위 ${o.top.length}곳(${o.top.map(x=>nm(x[0])).join('·')}) ${fmtC(o.t25)} → ${fmtC(o.t26)} <b>(${td<0?'-':'+'}${fmtC(Math.abs(td))})</b>이 하락분 전체(-${fmtC(Math.abs(dd))})${Math.abs(td)>=Math.abs(dd)?'보다 큼':'의 대부분'}${o.why?` — ${esc(o.why)}`:''}.`
+     +`<br>▸ 나머지 ${o.n}곳 ${fmtC(o.r25)} → <b style="color:var(--ink)">${fmtC(o.r26)}</b>${g!=null?` <b style="${kTone(g)}">${fmtPC(g)}</b>`:''} · 증가 ${o.up}곳${o.newc.length?` · 새 고객 ${o.newc.length}곳${o.newc.length<=2?'('+o.newc.map(nm).join('·')+')':''}`:''}${o.newsku?` · ${o.newskuN}곳이 새 품번 오더(고객별 합 <b style="color:var(--brand)">${o.newsku.toLocaleString()}건</b>)`:''}.`; }
+  return `<div title="${esc(o.basis||'')}" style="margin-top:4px;padding:5px 8px;border-left:3px solid var(--muted);background:var(--panel);border-radius:0 5px 5px 0;font-size:11.5px;line-height:1.5;color:var(--ink2)">${t}</div>`;
+}
 function campShort(c){
   const p=(c.program||'').replace('Chinese Vehicle Promotion','중국차 프로모션').replace('SELL-OUT Promotion','Sell-out 프로모션').replace('Strategic Partner Program','Strategic Partner').replace('Asian vehicle','Asian Vehicle (아시아차)').replace('European vehicle','European Vehicle (유럽차)');
   return p+(c.customer?' · '+c.customer.split(/[ ,]/)[0]:'');
@@ -1297,7 +1312,7 @@ function ovRegionsHTML(C){
           +`<div class="sub3" style="font-size:13px;font-weight:700;color:var(--ink2)">${esc(k.name)}<span style="font-weight:500;color:var(--muted);font-size:12px"> · ${campCty(c)}개국 · 고객 ${(c.n_cust||0).toLocaleString()}곳</span></div>`
           +`<div style="display:flex;align-items:baseline;gap:8px;flex-wrap:wrap;margin-top:1px"><span style="font-size:clamp(21px,1.7vw,28px);font-weight:800;color:var(--brand);letter-spacing:-.01em">${k.big}</span><span class="sub3" style="font-size:12.5px">${k.bigLab}</span></div>`
           +(k.sub?`<div class="sub3" style="font-size:12.5px;line-height:1.5">${k.sub}</div>`:'')
-          +`<div class="sub3" style="font-size:12.5px;margin-top:2px">전년 대비 ${c.yoy!=null&&c.a25>0?`<b style="${kTone(c.yoy)};font-size:14.5px">${fmtPC(c.yoy)}</b>`:'<b style="color:var(--brand)">신규</b>'}<span> · 연관 오더 ${fmtC(c.a25||0)} → <b style="color:var(--ink)">${fmtC(c.a26||0)}</b></span></div></div>`;}).join('')
+          +`<div class="sub3" style="font-size:12.5px;margin-top:2px">전년 대비 ${c.yoy!=null&&c.a25>0?`<b style="${kTone(c.yoy)};font-size:14.5px">${fmtPC(c.yoy)}</b>`:'<b style="color:var(--brand)">신규</b>'}<span> · 연관 오더 ${fmtC(c.a25||0)} → <b style="color:var(--ink)">${fmtC(c.a26||0)}</b></span></div>${declHTML(c)}</div>`;}).join('')
       +(()=>{const f=regFin(x), R=f.R;
           return R?`<div class="sub3" style="margin-top:auto;padding-top:6px;border-top:1px dashed var(--ring);font-size:12px">권역 올해 매출 ${fmtC(R.a26)}${f.ry!=null?` <b style="${kTone(f.ry)}">${fmtPC(f.ry)}</b>`:''} · 전년 동기 ${fmtC(R.a25)}</div>`:'';})()
       +`</div>`).join('')
