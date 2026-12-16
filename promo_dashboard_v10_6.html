@@ -1117,6 +1117,18 @@ function campBasis(c){
   return {kind:'none',lab:c.noprev?'전년 미집계':'전년 없음 · 신규',t:0,r:c.a26||0,rate:null,src:''};
 }
 /* 대상 SKU 오더 전환율 — 캠페인 표(campTable)와 같은 규칙: MarketFit 은 MF 집계, sku_disp 의 'n / N종' 을 우선, 그다음 ord_sku/tgt_sku */
+/* 대상 SKU 오더 전환 — 화면 전체가 같은 숫자를 쓰도록 한 곳에서 셈 (2026-12-16 사용자 지적: 월간 리포트 타일 486/1,289 와
+   SKU 효과 블록 474/7,102 가 달랐음). 대상 품번이 정해진 캠페인: CIS 아시아차·유럽차, MENA Portfolio, LATAM MarketFit 은 skuConv(캠페인 표와 같은 값),
+   중국차는 448 BOM 하나의 목록이라 권역별로 더하지 않고 전 권역에서 2026년 오더가 난 BOM 수(CNM · B 실제 고객)로 한 번만 셈. */
+function skuTotals(){
+  const out=[]; const seen=new Set();
+  (D.campaigns||[]).filter(c=>c.started&&!/Chinese/.test(c.program||'')).forEach(c=>{const k=skuConv(c); if(!k||!(k.tgt>0)) return;
+    const key=c.region+'|'+c.program; if(seen.has(key)) return; seen.add(key); out.push({n:c.program,r:c.region,ord:k.ord,tgt:k.tgt});});
+  if(typeof CNM!=='undefined'&&CNM.oc){ const b=new Set(); CNM.oc.forEach(r=>{ if(r[3]===0&&r[4]>0) b.add(r[0]); });
+    out.push({n:'Chinese Vehicle Promotion',r:'전 권역',ord:b.size,tgt:448}); }   /* CNM.boms 는 오더가 난 BOM 만 있어 분모로 못 씀 — 대상 목록은 448 BOM */
+  const ord=out.reduce((t,x)=>t+x.ord,0), tgt=out.reduce((t,x)=>t+x.tgt,0);
+  return {rows:out,ord,tgt,rate:tgt?ord/tgt*100:null};
+}
 function skuConv(c){
   const rk=String(c.region||'')+'|'+String(c.program||'');
   if(rk==='LATAM|CTR MarketFit Campaign'&&typeof MF!=='undefined'&&MF.tot&&MF.tot.n) return {ord:MF.tot.hit,tgt:MF.tot.n};
@@ -5264,9 +5276,11 @@ function octMonth(A){
       sub:(_ryoy!=null?`두 해 다 있는 ${_rn2}곳 기준 · 자료가 있는 ${_rn}곳 전체는 ${fmtC(_rw)}`
                       :`매출 자료가 있는 ${_rn}곳 합계`)+` · 참여 고객 ${_ccode.size}곳`,
       sub2:(typeof REVM!=='undefined'&&REVM.note)?esc(REVM.note):''}:null,
-     _tc.length?{lab:'대상 SKU 오더 전환',
-      val:`${_s25} <span style="color:var(--muted);font-weight:400">→</span> ${_s26}<span style="font-size:15px;color:var(--muted);font-weight:400">종</span>`,
-      sub:`<span class="${cls(_s26-_s25)}">${_s25?((_s26-_s25)/_s25*100>=0?'+':'')+((_s26-_s25)/_s25*100).toFixed(0)+'%':'–'}</span> · 대상 ${_tsku.toLocaleString()}종 중 전환율 ${cvr(_s26/_tsku*100)}`}:null,
+     (()=>{const T=skuTotals(); if(!T.tgt) return null; const sh=x=>x.n.replace('Chinese Vehicle Promotion','중국차').replace('Portfolio Expansion Program','Portfolio').replace('CTR MarketFit Campaign','MarketFit').replace('Asian vehicle','아시아차').replace('European vehicle','유럽차');
+      return {lab:'대상 SKU 오더 전환',
+      val:`${T.ord.toLocaleString()}<span style="font-size:15px;color:var(--muted);font-weight:400"> / ${T.tgt.toLocaleString()}종</span>`,
+      sub:`전환율 <b>${cvr(T.rate)}</b> · 대상 SKU 캠페인 ${T.rows.length}건`,
+      sub2:T.rows.map(x=>`${sh(x)} ${x.ord.toLocaleString()}/${x.tgt.toLocaleString()}`).join(' · ')+' · 중국차는 448 BOM 전 권역 합집합(B)'};})(),
      (()=>{const _t=campSkuTile();
        return _t ? {lab:_t.lab, val:_t.n.toLocaleString()+'종', sub:_t.sub}
                  : {lab:'캠페인 연관 오더 발생 SKU', val:_gosku.toLocaleString()+'종',
@@ -6302,9 +6316,11 @@ function skuReportParts(S, X, SSM) {
 
   /* ── 종합 타일 ── */
   const tiles = '<div class="skui-tiles">'
-    + tile('A · 대상 품번 전환', N(convAll) + '<span style="font-size:14px;color:var(--muted,#8a8a8f);font-weight:400"> / ' + N(tgtAll) + '종</span>',
-           'ChoiceKit SKU 대상 프로모션 ' + N((S.by_camp || []).length + (X ? 1 : 0)) + '건 · 전환율 '
-           + (tgtAll ? cvr(convAll / tgtAll * 100) : '–'))
+    + (() => { const T = (typeof skuTotals === 'function') ? skuTotals() : null;
+        const cA = T && T.tgt ? T.ord : convAll, tA = T && T.tgt ? T.tgt : tgtAll, nA = T && T.tgt ? T.rows.length : (S.by_camp || []).length + (X ? 1 : 0);
+        return tile('A · 대상 품번 전환', N(cA) + '<span style="font-size:14px;color:var(--muted,#8a8a8f);font-weight:400"> / ' + N(tA) + '종</span>',
+           'ChoiceKit SKU 대상 프로모션 ' + N(nA) + '건 · 전환율 ' + (tA ? cvr(cA / tA * 100) : '–')
+           + ' <span class="skui-mut">· 월간 리포트 타일과 같은 집계</span>'); })()
     + tile('A · 집행 전 → 후', M(bAll) + ' → ' + M(aAll), P(yAll) + ' · ' + M(aAll - bAll)
            + ' <span class="skui-mut">· 확장형은 증가 · 주력형은 전년 기저가 커서 감소</span>')
     + tile('B · 미션 목록 전환', N(bConv) + '<span style="font-size:14px;color:var(--muted,#8a8a8f);font-weight:400"> / ' + N(bList) + '종</span>',
