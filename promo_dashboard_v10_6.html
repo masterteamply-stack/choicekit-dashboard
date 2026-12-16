@@ -5298,14 +5298,6 @@ function octMonth(A){
       val:`${T.ord.toLocaleString()}<span style="font-size:15px;color:var(--muted);font-weight:400"> / ${T.tgt.toLocaleString()}종</span>`,
       sub:`전환율 <b>${cvr(T.rate)}</b> · 품목 기반 확대 캠페인 ${T.rows.length}건(아시아차·유럽차·중국차·MarketFit·MENA Portfolio)${T.dup>0?` · 캠페인 간 중복 ${T.dup.toLocaleString()}종 제외`:''}`,
       sub2:T.rows.map(x=>`${sh(x)} ${x.ord.toLocaleString()}/${x.tgt.toLocaleString()}`).join(' · ')+' · 중국차는 448 BOM 전 권역 합집합(B) · 합계는 CTR 코드 합집합'};})(),
-     /* 품목 기반이 아닌 캠페인(고객사 Sell-out · 고객사 단위 Sell-in)의 오더 품번 — 대상 목록이 없어 전환율이 없고, 위 합계와 섞지 않고 따로 적음 (사용자 2026-12-16) */
-     (()=>{const L=(D.campaigns||[]).filter(c=>c.started&&!/Chinese|SteerStar/.test(c.program||'')&&!(skuConv(c)&&skuConv(c).tgt>0)&&c.program!=='Portfolio Expansion Program')
-        .map(c=>({c,n:c.s26||c.ord_sku||0})).filter(x=>x.n>0).sort((a,b)=>b.n-a.n); if(!L.length) return null;
-      const nm=c=>`${c.region} ${(c.program||'').replace('SELL-OUT Promotion','Sell-out').replace('Strategic Partner Program','Strategic Partner').replace('Mexico Awakening Campaign','Mexico')}${c.customer?' '+c.customer.split(/[ ,]/)[0]:''}`;
-      return {lab:'고객사 Sell-out · Sell-in 오더 SKU (별도)',
-        val:`${L.reduce((t,x)=>t+x.n,0).toLocaleString()}<span style="font-size:15px;color:var(--muted);font-weight:400">종</span>`,
-        sub:`대상 품번 목록이 없는 고객사 단위 캠페인 ${L.length}건 · 캠페인 기간 오더가 난 품번 수`,
-        sub2:L.map(x=>`${esc(nm(x.c))} ${x.n.toLocaleString()}`).join(' · ')+' · 캠페인별 합(캠페인 간 품번 중복 미제거) · 위 품목 기반 전환과 합치지 않음'};})(),
      (()=>{const _t=campSkuTile();
        return _t ? {lab:_t.lab, val:_t.n.toLocaleString()+'종', sub:_t.sub}
                  : {lab:'캠페인 연관 오더 발생 SKU', val:_gosku.toLocaleString()+'종',
@@ -6335,7 +6327,7 @@ function skuReportParts(S, X, SSM) {
     + skuAnchorBtn('sku-report', 'var(--text-2,#636366)')
     + '<span class="skui-mut" style="font-size:10.5px;margin-left:8px">· 위 드롭다운과 무관한 고정 집계</span>'
     + '<div class="skui-sub">성격이 다른 두 갈래로 나눠 봄 — '
-    + '<b>A. 초이스킷 효과 · 품목 기반 확대(포트폴리오 확장) 프로모션</b>(아시아차·유럽차·중국차·MarketFit·MENA Portfolio — 대상 품번을 잘 나가는 품번에 묶어 판 결과 · 고객사 Sell-out·Sell-in 오더 품번은 따로 적음) · '
+    + '<b>A. 초이스킷 효과 · 품목 기반 확대(포트폴리오 확장) 프로모션</b>(아시아차·유럽차·중국차·MarketFit·MENA Portfolio — 대상 품번을 잘 나가는 품번에 묶어 판 결과) · '
     + '<b>B. SteerStar SKU 기반 오더 미션</b>(고객사별 목록 품번 중 몇 종에서 오더가 났나). '
     + '<b>A 와 B 는 단순 합산하지 않음</b> — 합산 규칙은 B 표 아래 참고.</div></div></div>';
 
