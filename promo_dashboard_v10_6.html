@@ -4195,7 +4195,7 @@ function monthSummary(A){
     if(t[0]==='@sku'){ const f=(typeof F==='function')?F():{region:'ALL',program:'ALL'};
       if(f.region==='ALL'&&f.program==='ALL'&&typeof skuTotals==='function'){ const T=skuTotals();   /* 전체 보기에서는 캠페인 간 중복을 뺀 통합 집계와 같은 값 */
         return ['오더 전환 SKU · 전환 / 대상', nf(T.ord)+`<span style="font-size:.6em;color:var(--muted);font-weight:400"> / ${nf(T.tgt)}종</span>`,
-          '초이스킷 효과 · 풀셋 '+T.rows.length+'건 · 전환율 '+T.rate.toFixed(1)+'% · 캠페인 간 중복 '+nf(T.dup)+'종 제외'+(t[1]?' · '+t[1]:'')]; } }
+          '초이스킷 효과 · 품목 기반 확대 '+T.rows.length+'건 · 전환율 '+T.rate.toFixed(1)+'% · 캠페인 간 중복 '+nf(T.dup)+'종 제외'+(t[1]?' · '+t[1]:'')]; } }
     if(t[0]==='@sku') return ['오더 전환 SKU · 전환 / 대상',
       nf(_rk.s26)+`<span style="font-size:.6em;color:var(--muted);font-weight:400"> / ${nf(_rk.tgt)}종</span>`,
       '전환율 '+(_rk.tgt?(_rk.s26/_rk.tgt*100).toFixed(1):'–')+'% · 전년 '+nf(_rk.s25)+'종 · 대상 SKU 가 지정된 캠페인 '+_rk.n+'개의 합'+(t[1]?' · '+t[1]:'')];
@@ -5300,10 +5300,18 @@ function octMonth(A){
                       :`매출 자료가 있는 ${_rn}곳 합계`)+` · 참여 고객 ${_ccode.size}곳`,
       sub2:(typeof REVM!=='undefined'&&REVM.note)?esc(REVM.note):''}:null,
      (()=>{const T=skuTotals(); if(!T.tgt) return null; const sh=x=>x.n.replace('Chinese Vehicle Promotion','중국차').replace('Portfolio Expansion Program','Portfolio').replace('CTR MarketFit Campaign','MarketFit').replace('Asian vehicle','아시아차').replace('European vehicle','유럽차');
-      return {lab:'초이스킷 효과 · 풀셋 대상 SKU 오더 전환',
+      return {lab:'초이스킷 효과 · 품목 기반 확대(포트폴리오 확장) 프로모션 · 대상 SKU 오더 전환',
       val:`${T.ord.toLocaleString()}<span style="font-size:15px;color:var(--muted);font-weight:400"> / ${T.tgt.toLocaleString()}종</span>`,
-      sub:`전환율 <b>${cvr(T.rate)}</b> · 풀셋 캠페인 ${T.rows.length}건(아시아차·유럽차·중국차·MarketFit)${T.dup>0?` · 캠페인 간 중복 ${T.dup.toLocaleString()}종 제외`:''}`,
+      sub:`전환율 <b>${cvr(T.rate)}</b> · 품목 기반 확대 캠페인 ${T.rows.length}건(아시아차·유럽차·중국차·MarketFit)${T.dup>0?` · 캠페인 간 중복 ${T.dup.toLocaleString()}종 제외`:''}`,
       sub2:T.rows.map(x=>`${sh(x)} ${x.ord.toLocaleString()}/${x.tgt.toLocaleString()}`).join(' · ')+' · 중국차는 448 BOM 전 권역 합집합(B) · 합계는 CTR 코드 합집합'};})(),
+     /* 품목 기반이 아닌 캠페인(고객사 Sell-out · 고객사 단위 Sell-in)의 오더 품번 — 대상 목록이 없어 전환율이 없고, 위 합계와 섞지 않고 따로 적음 (사용자 2026-12-16) */
+     (()=>{const L=(D.campaigns||[]).filter(c=>c.started&&!/Chinese|SteerStar/.test(c.program||'')&&!(skuConv(c)&&skuConv(c).tgt>0)&&c.program!=='Portfolio Expansion Program')
+        .map(c=>({c,n:c.s26||c.ord_sku||0})).filter(x=>x.n>0).sort((a,b)=>b.n-a.n); if(!L.length) return null;
+      const nm=c=>`${c.region} ${(c.program||'').replace('SELL-OUT Promotion','Sell-out').replace('Strategic Partner Program','Strategic Partner').replace('Mexico Awakening Campaign','Mexico')}${c.customer?' '+c.customer.split(/[ ,]/)[0]:''}`;
+      return {lab:'고객사 Sell-out · Sell-in 오더 SKU (별도)',
+        val:`${L.reduce((t,x)=>t+x.n,0).toLocaleString()}<span style="font-size:15px;color:var(--muted);font-weight:400">종</span>`,
+        sub:`대상 품번 목록이 없는 고객사 단위 캠페인 ${L.length}건 · 캠페인 기간 오더가 난 품번 수`,
+        sub2:L.map(x=>`${esc(nm(x.c))} ${x.n.toLocaleString()}`).join(' · ')+' · 캠페인별 합(캠페인 간 품번 중복 미제거) · 위 품목 기반 전환과 합치지 않음'};})(),
      (()=>{const _t=campSkuTile();
        return _t ? {lab:_t.lab, val:_t.n.toLocaleString()+'종', sub:_t.sub}
                  : {lab:'캠페인 연관 오더 발생 SKU', val:_gosku.toLocaleString()+'종',
@@ -6333,7 +6341,7 @@ function skuReportParts(S, X, SSM) {
     + skuAnchorBtn('sku-report', 'var(--text-2,#636366)')
     + '<span class="skui-mut" style="font-size:10.5px;margin-left:8px">· 위 드롭다운과 무관한 고정 집계</span>'
     + '<div class="skui-sub">성격이 다른 두 갈래로 나눠 봄 — '
-    + '<b>A. 초이스킷 효과 · 풀셋 SKU 프로모션</b>(아시아차·유럽차·중국차·MarketFit — 대상 품번을 잘 나가는 품번에 묶어 판 결과 · MENA Portfolio 는 풀셋이 아니라 제외) · '
+    + '<b>A. 초이스킷 효과 · 품목 기반 확대(포트폴리오 확장) 프로모션</b>(아시아차·유럽차·중국차·MarketFit — 대상 품번을 잘 나가는 품번에 묶어 판 결과 · 고객사 Sell-out·Sell-in 오더 품번은 따로 적음) · '
     + '<b>B. SteerStar SKU 기반 오더 미션</b>(고객사별 목록 품번 중 몇 종에서 오더가 났나). '
     + '<b>A 와 B 는 단순 합산하지 않음</b> — 합산 규칙은 B 표 아래 참고.</div></div></div>';
 
@@ -6341,8 +6349,8 @@ function skuReportParts(S, X, SSM) {
   const tiles = '<div class="skui-tiles">'
     + (() => { const T = (typeof skuTotals === 'function') ? skuTotals() : null;
         const cA = T && T.tgt ? T.ord : convAll, tA = T && T.tgt ? T.tgt : tgtAll, nA = T && T.tgt ? T.rows.length : (S.by_camp || []).length + (X ? 1 : 0);
-        return tile('A · 초이스킷 효과 · 풀셋 대상 SKU 전환', N(cA) + '<span style="font-size:14px;color:var(--muted,#8a8a8f);font-weight:400"> / ' + N(tA) + '종</span>',
-           '풀셋 캠페인 ' + N(nA) + '건(아시아차·유럽차·중국차·MarketFit) · 전환율 ' + (tA ? cvr(cA / tA * 100) : '–')
+        return tile('A · 초이스킷 효과 · 품목 기반 확대 프로모션 대상 SKU 전환', N(cA) + '<span style="font-size:14px;color:var(--muted,#8a8a8f);font-weight:400"> / ' + N(tA) + '종</span>',
+           '품목 기반 확대 캠페인 ' + N(nA) + '건(아시아차·유럽차·중국차·MarketFit) · 전환율 ' + (tA ? cvr(cA / tA * 100) : '–')
            + (T && T.dup > 0 ? ' · 캠페인 간 중복 ' + N(T.dup) + '종 제외' : '') + ' <span class="skui-mut">· 월간 리포트 타일과 같은 집계</span>'); })()
     + tile('A · 집행 전 → 후', M(bAll) + ' → ' + M(aAll), P(yAll) + ' · ' + M(aAll - bAll)
            + ' <span class="skui-mut">· 확장형은 증가 · 주력형은 전년 기저가 커서 감소</span>')
@@ -6367,7 +6375,7 @@ function skuReportParts(S, X, SSM) {
   /* ── A 표 ── */
   const rows = (S.by_camp || []).slice().sort((a, b) => (b.after || 0) - (a.after || 0));
   const rowsAll = X ? rows.concat([X]) : rows;
-  let table = secHd('A', '초이스킷 효과 · 풀셋 SKU 프로모션',
+  let table = secHd('A', '초이스킷 효과 · 품목 기반 확대(포트폴리오 확장) 프로모션',
     '잘 나가는 품번에 안 팔리던 품번을 묶어(풀셋) 팔아 오더를 키우는 설계 · '
     + '대상 품번의 오더가 집행 전 대비 어떻게 변했나 · '
     + N(rowsAll.length) + '개 프로모션', COL_A, 'sku-track-a');
