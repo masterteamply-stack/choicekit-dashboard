@@ -44,6 +44,24 @@ W = range(first - 1, last)                                           # 두 해�
 sm = lambda a: sum(x or 0 for i, x in enumerate(a) if i in W)
 desc = lambda p: str(inv[p][ix('Desc')] or '').title() if p in inv else ''
 top = sorted(parts.items(), key=lambda kv: -sm(kv[1][2026]))[:10]
+# 차종(브랜드)별 판매 — ctr_data(ck_ctr_model)의 CTR 품번 → 대표 적용 차종. 품번당 1개 차종만 있어
+# 차종(모델) 단위는 뜻이 약하고 브랜드 단위로 본다. 품번 앞 'CTR' 을 떼고, 없으면 끝의 L/R 을 뗀 품번으로 찾음.
+import glob
+APP = {}
+for f in sorted(glob.glob(os.path.join(ROOT, 'ctr_data', 'chunk_*.json'))):
+    for r in json.load(open(f, encoding='utf-8')):
+        APP.setdefault(r['ctr_code'], (r.get('brand') or '', r.get('make_model') or ''))
+def app(pn):
+    c = pn[3:] if pn.startswith('CTR') else pn
+    return APP.get(c) or APP.get(c + '0C') or (APP.get(c[:-1]) if c[-1:] in 'LR' else None)
+JP = {'TOYOTA', 'HONDA', 'NISSAN', 'MAZDA', 'MITSUBISHI', 'SUBARU', 'ACURA', 'LEXUS', 'SUZUKI', 'INFINITI', 'ISUZU', 'DAIHATSU', 'SCION'}
+KR = {'HYUNDAI', 'KIA', 'GENESIS', 'DAEWOO', 'SSANGYONG', 'RENAULT SAMSUNG'}
+vb = collections.defaultdict(lambda: [0, 0]); vtyp = collections.Counter()
+for p_, d in parts.items():
+    b = (app(p_) or ('', ''))[0] or '미확인'
+    vb[b][0] += sm(d[2025]); vb[b][1] += sm(d[2026])
+for p_, d in parts.items():
+    vtyp[desc(p_) or '기타'] += sm(d[2026])
 stocked = [r for r in inv.values() if num(r[ix('Free (QTY on Hand)')]) > 0]
 out = {
     'src': re.sub(r'^[0-9a-f]{8}-', '', os.path.basename(args[0])),   # 업로드 때 붙는 임시 접두어 제거
@@ -55,6 +73,8 @@ out = {
     'n25': sum(1 for d in parts.values() if sm(d[2025]) > 0), 'n26': sum(1 for d in parts.values() if sm(d[2026]) > 0),
     'top': [{'p': p, 'ctr': str(inv[p][ix('CTR Part #')] or '') if p in inv else '', 'd': desc(p), 'g': d['g'],
              'q25': sm(d[2025]), 'q26': sm(d[2026])} for p, d in top],
+    'veh': [{'k': k, 'q25': x[0], 'q26': x[1], 'o': 'JP' if k in JP else 'KR' if k in KR else ''} for k, x in sorted(vb.items(), key=lambda kv: -kv[1][1])],
+    'typ': [{'k': k, 'q26': v_} for k, v_ in vtyp.most_common(5)],
     'inv': {'listed': len(inv), 'stocked': len(stocked),
             'qoh': int(sum(num(r[ix('Free (QTY on Hand)')]) for r in inv.values())),
             'val': round(sum(num(r[ix('TCost Inc C')]) for r in inv.values())),
