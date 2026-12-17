@@ -1294,7 +1294,7 @@ function campKPI(c){
   /* Sell-out 이 타깃인데 금액 목표가 없는 LATAM Sell-out: PLUSCAR 프로모션 기간(8~10월) Sell-out 수량 전년 대비가 대표 성과 */
   if(/SELL-OUT/i.test(c.program||'')&&c.region==='LATAM'&&typeof PLRPT!=='undefined'&&PLRPT.monthly){
     const y=PLRPT.monthly.y, s26=y[2026].reduce((t,v)=>t+v,0), s25=y[2025].reduce((t,v)=>t+v,0), g=(s26-s25)/s25*100;
-    return {name:sh,big:`<span style="${kTone(g)}">${fmtPC(g)}</span>`,bigLab:'Sell-out 수량 전년 대비',sub:`PLUSCAR 8~10월 Sell-out ${s25.toLocaleString()} → <b style="color:var(--ink)">${s26.toLocaleString()} pcs</b> · 금액 목표 없음<br>Super Repuestos 8~10월 Sell-out $32,107 → <b style="color:var(--ink)">$28,356</b> <b style="${kTone(-11.7)}">-11.7%</b>`,ord:2,t:'PLUSCAR 월별 Sell-out (PLRPT)'};
+    return {name:sh,big:`<span style="${kTone(g)}">${fmtPC(g)}</span>`,bigLab:'Sell-out 수량 전년 대비',sub:`PLUSCAR 8~10월 Sell-out ${s25.toLocaleString()} → <b style="color:var(--ink)">${s26.toLocaleString()} pcs</b><br>Super Repuestos 8~10월 Sell-out $32,107 → <b style="color:var(--ink)">$28,356</b> <b style="${kTone(-11.7)}">-11.7%</b>`,ord:2,t:'PLUSCAR 월별 Sell-out (PLRPT)'};
   }
   if(sk&&sk.tgt>0) return {name:sh,big:`${sk.ord.toLocaleString()}<span style="font-size:.6em;font-weight:600;color:var(--muted)"> / ${sk.tgt.toLocaleString()}종</span>`,bigLab:`대상 SKU 오더 전환 ${(sk.ord/sk.tgt*100).toFixed(0)}%`,sub:skuTrend,ord:4,t:'대상 품번 중 캠페인 기간에 오더가 난 품번'};
   const n=c.s26||c.ord_sku||0;
